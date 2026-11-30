@@ -118,13 +118,6 @@ if (peek && finePointer && !reduced && matchMedia("(min-width: 48rem)").matches)
   });
 }
 
-/* Coordinate readout, like a design tool */
-const readout = $<HTMLElement>(".readout");
-if (readout && finePointer) {
-  const pad = (n: number) => String(Math.max(0, Math.round(n))).padStart(4, "0");
-  addEventListener("pointermove", (e) => { readout.textContent = `X ${pad(e.pageX)} · Y ${pad(e.pageY)}`; }, { passive: true });
-}
-
 /* Hero role text: types out the focus areas, then loops */
 const role = $<HTMLElement>("[data-typed]");
 if (role) {

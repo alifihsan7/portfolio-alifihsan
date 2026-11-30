@@ -230,7 +230,7 @@ Typography establishes an editorial cadence. Three distinct typefaces are loaded
 
 - **Display (`--font-display`):** `"Bricolage Grotesque"`, `"Segoe UI"`, system-ui, sans-serif. Used for the prominent reactive hero name, section headings (`h2`), and modal titles. Characterized by tight letter-spacing and structural personality.
 - **Body (`--font-body`):** `"Figtree"`, `"Segoe UI"`, system-ui, sans-serif. Clean, humanist geometric sans-serif engineered for effortless long-form reading and clear legibility at 14px–19px sizes.
-- **Monospace (`--font-mono`):** `"JetBrains Mono"`, ui-monospace, Menlo, monospace. Used for technical metadata, career dates, eyebrow chips, telemetry readouts, and section tags. Features tabular figures for precise numeric alignment.
+- **Monospace (`--font-mono`):** `"JetBrains Mono"`, ui-monospace, Menlo, monospace. Used for technical metadata, career dates, eyebrow chips, and section tags. Features tabular figures for precise numeric alignment.
 
 ### Type Hierarchy Scale
 
@@ -267,7 +267,7 @@ The layout uses a single-column editorial stream bounded by a maximum measure of
 
 - **Desktop (>= 64rem / 1024px)**:
   - Multi-column editorial grid for hero (`minmax(0, 1fr) minmax(0, 32rem)`).
-  - Ambient cursor spotlight (`.spot`) and fixed corner coordinates readout (`.readout`) activated.
+  - Ambient cursor spotlight (`.spot`) activated.
   - Interactive hover row expansion reveals floating thumbnail cards (`.r-mini` / `.peek`).
 - **Tablet (40rem to 63.99rem)**:
   - Fluid two-column masonry galleries and multi-column facts.
@@ -304,7 +304,7 @@ Shapes balance strict geometric precision with organic pill curves for interacti
 - `none` (`0px`): Raw images, full bleed layout containers, and text navigation anchors.
 - `xs` (`2px`): Focus-visible bounding rings (`border-radius: 2px`) and timeline legend color swatches.
 - `sm` (`4px`): Timeline track bars (`border-radius: 4px`).
-- `md` (`6px`): Telemetry coordinates readout badge (`.readout`) and career timeline hover lanes (`.lane`).
+- `md` (`6px`): Career timeline hover lanes (`.lane`).
 - `lg` (`8px`): In-row image miniatures (`.r-mini`), zoom figure containers, and lightbox stages.
 - `xl` (`12px`): Floating hover peek cards (`.peek`), 3D showcase deck slides (`.deck .s`), stats metric containers, and mobile phone showcases.
 - `xxl` (`18px`): Contact module callout card (`.contact-box`).

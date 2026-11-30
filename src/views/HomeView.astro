@@ -11,6 +11,8 @@ const t = useT(lang);
 const projects = getProjects(lang);
 const cat = (c: string) => t.categories[c] ?? c;
 
+// The animated letters are drawn from data-c by CSS, so each word exists only once as real text
+// (screen readers and text extractors would otherwise see it twice, or without the space).
 const name = "Alif Ihsan".split(" ");
 // Filter chips, each with its project count. A project can belong to more than one category.
 const categories = ["All", ...new Set(projects.flatMap((p) => p.category))];
@@ -31,13 +33,14 @@ const slides = projects.filter((p) => p.assets?.[0]);
       <p class="eyebrow">{t.eyebrow}</p>
       <p class="hello">
         <span class="vh">{t.hi}</span>
-        <span class="hello-t" aria-hidden="true">{[...t.hi].map((c, i) => <span class="hc" style={"--i:" + i}>{c}</span>)}</span>
+        <span class="hello-t" aria-hidden="true">{[...t.hi].map((c, i) => <span class="hc" data-c={c} style={"--i:" + i} />)}</span>
         <span class="wave" aria-hidden="true">👋</span>
       </p>
       <div class="name">
-        <h1 aria-label="Alif Ihsan">
+        <h1>
+          <span class="vh">{name.join(" ")}</span>
           {name.map((w, wi) => (
-            <span class="word" aria-hidden="true">{[...w].map((c, ci) => <span class="ch" style={"--i:" + (wi * 5 + ci)}>{c}</span>)}</span>
+            <span class="word" aria-hidden="true">{[...w].map((c, ci) => <span class="ch" data-c={c} style={"--i:" + (wi * 5 + ci)} />)}</span>
           ))}
         </h1>
       </div>
@@ -48,6 +51,7 @@ const slides = projects.filter((p) => p.assets?.[0]);
       <div class="cta">
         <a class="btn primary" href="#work">{t.viewWork} <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn" href="#experience">{t.seeExperience}</a>
+        <a class="btn" href="/CV_Alif_Ihsan.pdf" download>{t.downloadCv} <span class="arr" aria-hidden="true">↓</span></a>
       </div>
     </div>
 
@@ -66,7 +70,7 @@ const slides = projects.filter((p) => p.assets?.[0]);
               >
                 <img
                   src={p.assets[0]}
-                  alt={p.name + t.preview}
+                  alt={p.thumbAlt || p.name + t.preview}
                   width="1280"
                   height="800"
                   loading={i === 0 ? "eager" : "lazy"}

@@ -29,7 +29,13 @@ export function getProjects(lang: Lang): Project[] {
       gallery: mergeList(p.gallery, o.gallery),
       links: mergeList(p.links, o.links),
       ...("stats" in p ? { stats: mergeList(p.stats, o.stats) } : {}),
-      sections: o.sections ?? ("sections" in p ? p.sections : []),
+      // Section pictures live in the English file; the overlay only translates their alt text and caption.
+      sections: o.sections
+        ? (o.sections as Overlay[]).map((s, i) => {
+            const images = ((p.sections ?? []) as Overlay[])[i]?.images as Overlay[] | undefined;
+            return images ? { ...s, images: mergeList(images, s.images) } : s;
+          })
+        : (p.sections ?? []),
     } as Project;
   });
 }

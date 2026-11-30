@@ -71,7 +71,8 @@
           "Aplikasi ini dipakai di perusahaan."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "Dashboard eksekutif Digi Money Manager berisi total nilai proyek, pemasukan, pengeluaran, dan selisih, grafik batang arus kas bulanan, serta ringkasan pengajuan."
   },
   "cyclefy": {
     "description": "Platform web yang mendukung ekonomi sirkular di kalangan mahasiswa lewat layanan donasi, barter, peminjaman, daur ulang, dan perbaikan.",
@@ -169,7 +170,8 @@
         "v": "Best Project",
         "n": "ASE Lab Internship Program"
       }
-    ]
+    ],
+    "thumbAlt": "Halaman utama Cyclefy dengan bilah navigasi hijau dan banner sambutan bergambar tempat sampah daur ulang."
   },
   "myuu7ikku": {
     "description": "Antarmuka pemutar musik yang saya desain sebagai latihan mandiri, terinspirasi dari Spotify, untuk desktop dan mobile.",
@@ -216,7 +218,8 @@
           "Merek, lagu, dan artisnya fiktif, dan fotonya adalah gambar stok."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "Layar utama streaming musik Myuu7ikku bertema gelap berisi banner trending, playlist, lagu hits hari ini, dan panel now playing."
   },
   "laundryapp": {
     "description": "Antarmuka aplikasi mobile untuk mencari dan memesan layanan laundry, dibuat sebagai latihan dan eksplorasi desain.",
@@ -247,7 +250,8 @@
           "Nama dan rating penyedia bersifat fiktif."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "Tiga layar mobile LaundryApp: daftar penyedia laundry terdekat, layar utama, dan pemilihan layanan di satu penyedia."
   },
   "moneytime": {
     "description": "Aplikasi web yang menyatukan pencatatan uang dan pengelolaan jadwal dalam satu dashboard, dibuat sebagai proyek kelompok untuk mata kuliah implementasi dan pengujian perangkat lunak.",
@@ -296,7 +300,8 @@
           "Semua fitur berfungsi kecuali sinkronisasi Google Calendar, yang belum berfungsi. Transaksi dan jumlah di tangkapan layar adalah data contoh."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "Dashboard MoneyTime berisi kartu pemasukan bulanan, pengeluaran, saldo, dan jadwal mendatang di atas daftar transaksi dan jadwal tugas."
   },
   "wealthwise": {
     "description": "Aplikasi web keuangan pribadi dengan AI: membaca kuitansi dari foto, menjawab pertanyaan tentang keuangan Anda sendiri, dan memberi skor kesehatan finansial.",
@@ -389,7 +394,8 @@
         "k": "Fitur AI",
         "n": "pemindai kuitansi, chatbot, dan insight harian"
       }
-    ]
+    ],
+    "thumbAlt": "Dashboard WealthWise bertema gelap berisi total kekayaan bersih, grafik pengeluaran, aksi cepat, dan tabel transaksi."
   },
   "caliber-dashboard": {
     "description": "Prototipe awal dashboard terpadu untuk kompetisi manufaktur: kerugian, kesehatan peralatan, dan antrean aksi dalam empat halaman. Tidak dikirim.",
@@ -461,7 +467,8 @@
         "v": "Tidak dikirim",
         "n": "prototipe awal, tidak dikembangkan lebih lanjut"
       }
-    ]
+    ],
+    "thumbAlt": "Ringkasan dashboard manufaktur dengan data contoh: kartu total kerugian, downtime, dan insiden, kerugian per pabrik, dan tabel penyebab teratas."
   },
   "tillfold": {
     "description": "Pencatat keuangan pribadi: catat transaksi lewat chat ke bot Telegram, lalu pantau anggaran dan arus kas di dashboard web.",
@@ -522,7 +529,8 @@
       {
         "label": "Lihat kode di GitHub"
       }
-    ]
+    ],
+    "thumbAlt": "Halaman ringkasan Tillfold berisi total saldo kas, penunjuk batas belanja harian, arus kas, dan transaksi terbaru."
   },
   "zenula": {
     "description": "Dynamic island untuk Windows: titik kecil di atas layar yang melebar saat musik atau timer berjalan dan membuka panel saat disorot.",
@@ -579,7 +587,8 @@
       {
         "label": "Lihat kode di GitHub"
       }
-    ]
+    ],
+    "thumbAlt": "Situs Zenula dengan judul “Your screen's top edge, finally useful”, tombol unduh, dan pratinjau panel timer."
   },
   "ai-candidate-screening": {
     "description": "Aplikasi web yang membantu recruiter menyaring dan meranking pelamar dengan aturan penilaian yang sama untuk semua kandidat.",
@@ -633,6 +642,7 @@
         "caption": "Detail kandidat: skor, ringkasan, kelebihan, kekurangan, dan perubahan tahap oleh recruiter."
       }
     ],
-    "links": []
+    "links": [],
+    "thumbAlt": "Daftar kandidat untuk recruiter berisi jumlah kandidat per tingkat skor, bilah sebaran kategori, dan filter."
   }
 }

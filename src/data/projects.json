@@ -102,7 +102,8 @@
           "The application is in use at the company."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "Digi Money Manager executive dashboard with project value, income, expense and net totals, a monthly cash flow bar chart and approval summaries."
   },
   {
     "id": "cyclefy",
@@ -231,7 +232,8 @@
         "v": "Best Project",
         "n": "ASE Lab Internship Program"
       }
-    ]
+    ],
+    "thumbAlt": "Cyclefy home page with a green navigation bar and a welcome banner showing a recycling bin."
   },
   {
     "id": "tillfold",
@@ -328,7 +330,8 @@
         ]
       }
     ],
-    "stats": []
+    "stats": [],
+    "thumbAlt": "Tillfold summary page in Indonesian with total cash balance, a daily spending limit gauge, cash flow and recent transactions."
   },
   {
     "id": "zenula",
@@ -417,7 +420,8 @@
         ]
       }
     ],
-    "stats": []
+    "stats": [],
+    "thumbAlt": "Zenula website with the headline “Your screen's top edge, finally useful”, download buttons and a preview of the timer panel."
   },
   {
     "id": "ai-candidate-screening",
@@ -502,7 +506,8 @@
         ]
       }
     ],
-    "stats": []
+    "stats": [],
+    "thumbAlt": "Recruiter candidate list in Indonesian with candidate counts by score level, a category distribution bar and filters."
   },
   {
     "id": "myuu7ikku",
@@ -585,7 +590,8 @@
           "The brand, songs and artists are fictional, and the photos are stock images."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "Myuu7ikku music streaming home screen in a dark theme with a trending banner, playlists, today's hits and a now playing panel."
   },
   {
     "id": "laundryapp",
@@ -647,7 +653,8 @@
           "The provider names and ratings are fictional."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "Three LaundryApp mobile screens: nearby laundry providers, the home screen and a provider's service selection."
   },
   {
     "id": "moneytime",
@@ -726,7 +733,8 @@
           "All features work except Google Calendar sync, which is not functional. The transactions and amounts in the screenshots are sample data."
         ]
       }
-    ]
+    ],
+    "thumbAlt": "MoneyTime dashboard with monthly income, expenses, balance and upcoming schedule cards above a transaction list and a task schedule."
   },
   {
     "id": "wealthwise",
@@ -855,7 +863,8 @@
         "v": "3",
         "n": "receipt scanner, chatbot and daily insights"
       }
-    ]
+    ],
+    "thumbAlt": "WealthWise dashboard in a dark theme with total net worth, a spending chart, quick actions and a transaction table."
   },
   {
     "id": "caliber-dashboard",
@@ -957,6 +966,7 @@
         "v": "Not submitted",
         "n": "an early prototype, not developed further"
       }
-    ]
+    ],
+    "thumbAlt": "Manufacturing dashboard overview showing sample data: total loss, downtime and incident cards, loss by plant and a table of top bad actors."
   }
 ]

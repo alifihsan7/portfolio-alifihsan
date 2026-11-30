@@ -1,21 +1,21 @@
 {
   "ASE Lab": {
-    "note": "Telkom University · 1 thn 4 bln",
+    "note": "Telkom University",
     "roles": [
       {
         "title": "Anggota",
         "kind": "Anggota lab",
-        "dates": "Okt 2025 – Sekarang",
-        "pending": "Detail belum tersedia."
+        "dates": "Okt 2025 – Sekarang"
       },
       {
         "title": "UI/UX Designer",
         "kind": "Magang · Hybrid",
         "dates": "Jul 2025 – Okt 2025",
         "bullets": [
-          "Merancang pengalaman pengguna untuk Cyclefy, platform web yang mendorong ekonomi sirkular di kalangan mahasiswa, mencakup layanan donasi, barter, peminjaman, daur ulang, dan perbaikan.",
-          "Menjalankan usability testing dan mengiterasi desain berdasarkan masukan pengguna.",
-          "Bekerja dengan front-end developer dalam serah terima desain."
+          "Mendesain Cyclefy, platform web untuk ekonomi sirkular di kalangan mahasiswa.",
+          "Menjalankan survei (10 responden), menyusun tiga persona, dan memetakan user flow sebelum membuat wireframe dan prototype interaktif.",
+          "Menguji usability bersama 10 mahasiswa: rata-rata SUS 83, predikat Excellent (Grade A).",
+          "Menyerahkan desain ke front-end developer."
         ],
         "honor": "Meraih Best Project di ASE Lab Internship Program untuk Cyclefy."
       }
@@ -25,14 +25,14 @@
     "note": "Cimahi, Jawa Barat",
     "roles": [
       {
-        "title": "Web Developer",
+        "title": "UI/UX Designer & Web Developer",
         "kind": "Magang · Hybrid",
         "dates": "Jun 2026 – Agu 2026",
         "bullets": [
-          "Bekerja dalam tim tujuh orang untuk Digi Money Manager, sistem keuangan proyek berbasis web untuk reimbursement dan catatan keuangan proyek, dengan Rapid Application Development (RAD).",
-          "Mendesain semua layar di Figma sendiri, untuk lima peran pengguna.",
-          "Membangun modul front-end dan endpoint pendukung bersama anggota tim lain.",
-          "Memperbaiki temuan QA di modul saya dan menulis buku panduan pengguna bersama tim."
+          "Mendesain sendiri semua layar Digi Money Manager di Figma, sistem keuangan proyek dengan lima peran pengguna yang menggantikan reimbursement lewat WhatsApp dan spreadsheet.",
+          "Membangun modul front-end dan endpoint pendukung bersama anggota tim lain dengan Next.js, TypeScript, dan Tailwind CSS.",
+          "Memperbaiki temuan QA di modul saya dan menulis buku panduan pengguna bersama tim.",
+          "Sistem ini dibangun tim berisi tujuh orang dan dipakai di perusahaan."
         ]
       }
     ]
@@ -41,42 +41,27 @@
     "note": "Organisasi mahasiswa",
     "roles": [
       {
-        "title": "Kepala Divisi Informasi dan Komunikasi",
+        "title": "Kepala Divisi Komunikasi dan Informasi",
         "kind": "Organisasi · Hybrid",
         "dates": "Des 2024 – Sep 2026",
         "bullets": [
-          "Mengelola akun media sosial organisasi, termasuk perencanaan konten, penjadwalan, dan publikasi.",
-          "Mendesain konten media sosial seperti postingan feed, story, dan poster acara untuk mempromosikan acara dan program.",
+          "Mengelola komunikasi, media, dan hubungan masyarakat.",
           "Mengawasi tim media dan mengoordinasikan kerja sama antardivisi."
         ]
       }
     ]
   },
   "Al-Fath": {
-    "note": "Kabupaten Bandung · 2 thn",
+    "note": "Kabupaten Bandung",
     "roles": [
       {
         "title": "Staf Departemen Media dan Komunikasi (Generasi 12)",
         "kind": "Organisasi",
         "dates": "Feb 2025 – Des 2025",
-        "pending": "Detail belum tersedia."
-      },
-      {
-        "title": "Staf Divisi Media, Fakultas Informatika (Generasi 11)",
-        "kind": "Organisasi",
-        "dates": "Jan 2024 – Jan 2025",
-        "pending": "Detail belum tersedia."
-      }
-    ]
-  },
-  "PMB I-Fest": {
-    "note": "Kabupaten Bandung",
-    "roles": [
-      {
-        "title": "Staf Media",
-        "kind": "Acara",
-        "dates": "Agu 2024 – Sep 2024",
-        "pending": "Detail belum tersedia."
+        "bullets": [
+          "Mendesain media promosi (feed, story, banner) dari awal sampai jadi untuk acara besar organisasi.",
+          "Bekerja sama dengan divisi acara untuk menerjemahkan konsep acara menjadi visual."
+        ]
       }
     ]
   }

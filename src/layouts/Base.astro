@@ -104,7 +104,6 @@ const personSchema = {
     <div class="progress" aria-hidden="true"></div>
     <div class="spot" aria-hidden="true"></div>
     <div class="guides" aria-hidden="true"></div>
-    <div class="readout" aria-hidden="true">X 0000 · Y 0000</div>
     <div class="peek" aria-hidden="true"><img alt="" /></div>
 
     <header class="top">
@@ -133,16 +132,6 @@ const personSchema = {
         <a class="to-top" href="#main">{t.toTop}</a>
       </footer>
     </main>
-
-    <dialog class="lb" id="lightbox" aria-label={t.lightbox.label}>
-      <div class="lb-in">
-        <div class="lb-stage"><img alt="" /></div>
-        <p class="lb-cap"></p>
-      </div>
-      <button class="x" type="button" aria-label={t.lightbox.close}>✕</button>
-      <button class="p" type="button" aria-label={t.lightbox.prev}>←</button>
-      <button class="n" type="button" aria-label={t.lightbox.next}>→</button>
-    </dialog>
 
     <script>
       import "../scripts/ui";

@@ -32,6 +32,6 @@ const meta = [p.category.map((c) => t.categories[c] ?? c).join(" / "), p.role ||
     <span class="r-desc">{p.description || t.na}</span>
     <span class="r-meta">{meta.map((t) => <span>{t}</span>)}</span>
     <span class="tech">{projectTech(p) || t.na}</span>
-    {thumb && <span class="r-thumb"><img src={thumb} alt={p.name + t.preview} loading="lazy" decoding="async" width="1280" height="800" /></span>}
+    {thumb && <span class="r-thumb"><img src={thumb} alt={p.thumbAlt || p.name + t.preview} loading="lazy" decoding="async" width="1280" height="800" /></span>}
   </span>
 </a>
