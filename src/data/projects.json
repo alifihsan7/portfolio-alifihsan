@@ -262,7 +262,7 @@
     "result": "",
     "reflection": "",
     "assets": [
-      "/img/tillfold-thumb.webp"
+      "/img/tillfold-app-thumb.webp"
     ],
     "links": [
       {
@@ -281,19 +281,24 @@
     "lede": "A personal finance app for logging a transaction in one chat message. A Telegram bot records it, and a web dashboard shows how much is safe to spend each day until the pay cycle ends.",
     "gallery": [
       {
-        "src": "/img/tillfold-landing.webp",
-        "alt": "Tillfold landing page in Indonesian with the headline about recording transactions and managing salary, next to a sample dashboard with total balance, daily limit and a daily cash flow chart.",
-        "caption": "Landing page, with a sample dashboard: total balance, daily limit and daily cash flow."
+        "src": "/img/tillfold-app-summary.webp",
+        "alt": "Tillfold summary page showing total cash balance, a daily spending limit gauge, cash flow, recent transactions and accounts.",
+        "caption": "Summary: total balance, daily spending limit, cash flow and recent transactions."
       },
       {
-        "src": "/img/tillfold-demos.webp",
-        "alt": "Three demo cards: a simulated chat message, a salary split of 2,400,000 rupiah into four purposes, and a daily cash flow bar chart.",
-        "caption": "Interactive demos on the landing page with sample data: chat input, salary split and daily spending."
+        "src": "/img/tillfold-app-transactions.webp",
+        "alt": "Transactions page with search, account filters, filters for type, category and date range, and a transaction table.",
+        "caption": "Transactions: search and filter the history by account, type, category and date."
       },
       {
-        "src": "/img/tillfold-start.webp",
-        "alt": "A dark panel titled how to start using Tillfold next to four numbered steps: create an account, add accounts, record the first transaction and set the salary split.",
-        "caption": "Onboarding in four steps, from creating an account to splitting the salary."
+        "src": "/img/tillfold-app-goals.webp",
+        "alt": "Plans page with total savings progress and one card with a progress bar for each savings goal.",
+        "caption": "Plans: savings goals and their progress, with a tab for bills."
+      },
+      {
+        "src": "/img/tillfold-app-reports.webp",
+        "alt": "Reports page with the difference between income and expenses for the period and a daily cash flow bar chart.",
+        "caption": "Reports: the period result and daily cash flow."
       }
     ],
     "sections": [
@@ -319,7 +324,7 @@
       {
         "h": "About the screenshots",
         "p": [
-          "The screenshots come from the public landing page. The interface is in Indonesian and the amounts shown are sample data."
+          "The screenshots show the signed-in app, run locally from the repository with a demo account. All accounts, transactions and amounts are made up. The interface is in Indonesian."
         ]
       }
     ],
@@ -441,12 +446,35 @@
     "myContribution": "I developed the web app. The repository is private.",
     "result": "",
     "reflection": "",
-    "assets": [],
+    "assets": [
+      "/img/screening-thumb.webp"
+    ],
     "links": [],
-    "format": "PROJECT CARD",
+    "format": "PROJECT SHOWCASE",
     "status": "PUBLISHED",
     "lede": "A web app that helps recruiters screen and rank applicants. Applicants check the data read from their CV before sending it, AI scores each one against the vacancy, and a recruiter makes the decision.",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/img/screening-apply.webp",
+        "alt": "Applicant portal with a three step progress bar and a card for each open vacancy.",
+        "caption": "Applicant: choose an open vacancy before uploading a CV."
+      },
+      {
+        "src": "/img/screening-overview.webp",
+        "alt": "Recruiter page with candidate counts, a bar showing how candidates split into high, medium and low categories, and filters.",
+        "caption": "Recruiter: candidate counts, category spread and filters."
+      },
+      {
+        "src": "/img/screening-ranking.webp",
+        "alt": "Candidate table sorted by score, showing application code, score, category, campus tier, stage and strengths without names.",
+        "caption": "Ranking: sorted by score, with application codes in place of names."
+      },
+      {
+        "src": "/img/screening-detail.webp",
+        "alt": "Candidate detail page with an overall score of 90, the current stage, a summary, strengths, weaknesses and a form to change the stage.",
+        "caption": "Candidate detail: score, summary, strengths, weaknesses and a manual stage change."
+      }
+    ],
     "sections": [
       {
         "h": "How it works",
@@ -465,6 +493,12 @@
         "h": "Tech stack",
         "p": [
           "The back end uses Python and FastAPI with PostgreSQL, and the front end uses React, TypeScript and Tailwind CSS. Docling reads the CV files, Gemini organizes the fields and writes the explanations, and Jev from TypeSafe produces the scores."
+        ]
+      },
+      {
+        "h": "About the screenshots",
+        "p": [
+          "The screenshots come from a local copy with made-up applicants and vacancies. A stand-in scorer replaced the AI, so the scores and results shown are examples, and the summary uses the built-in system text. The company name is removed. The interface is in Indonesian."
         ]
       }
     ],

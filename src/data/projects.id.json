@@ -493,22 +493,26 @@
       {
         "h": "Tentang gambar",
         "p": [
-          "Gambar diambil dari landing page publik. Angka yang tampil adalah data contoh."
+          "Gambar menampilkan aplikasi setelah login, dijalankan lokal dari repositori dengan akun demo. Semua rekening, transaksi, dan angka adalah karangan."
         ]
       }
     ],
     "gallery": [
       {
-        "alt": "Landing page Tillfold dengan judul tentang mencatat transaksi dan mengatur gaji, di samping contoh dashboard berisi total saldo, batas harian, dan grafik arus kas harian.",
-        "caption": "Landing page dengan contoh dashboard: total saldo, batas harian, dan arus kas harian."
+        "alt": "Halaman ringkasan Tillfold berisi total saldo kas, meter batas belanja harian, arus kas, transaksi terbaru, dan rekening.",
+        "caption": "Ringkasan: total saldo, batas belanja harian, arus kas, dan transaksi terbaru."
       },
       {
-        "alt": "Tiga kartu demo: simulasi pesan chat, pembagian gaji 2.400.000 rupiah ke empat kebutuhan, dan diagram batang arus kas harian.",
-        "caption": "Demo interaktif di landing page dengan data contoh: input chat, pembagian gaji, dan belanja harian."
+        "alt": "Halaman transaksi dengan pencarian, filter rekening, filter tipe, kategori, dan rentang waktu, serta tabel transaksi.",
+        "caption": "Transaksi: cari dan saring riwayat berdasarkan rekening, tipe, kategori, dan waktu."
       },
       {
-        "alt": "Panel gelap berjudul cara mulai pakai Tillfold di samping empat langkah bernomor: buat akun, tambah rekening, catat transaksi pertama, dan atur pembagian gaji.",
-        "caption": "Empat langkah memulai, dari membuat akun sampai membagi gaji."
+        "alt": "Halaman rencana berisi progres total tabungan dan satu kartu dengan bar progres untuk tiap target.",
+        "caption": "Rencana: target tabungan beserta progresnya, dengan tab tagihan."
+      },
+      {
+        "alt": "Halaman laporan berisi selisih pemasukan dan pengeluaran periode ini serta diagram batang arus kas harian.",
+        "caption": "Laporan: hasil periode dan arus kas harian."
       }
     ],
     "links": [
@@ -603,9 +607,32 @@
         "p": [
           "Back end memakai Python dan FastAPI dengan PostgreSQL, front end memakai React, TypeScript, dan Tailwind CSS. Docling membaca file CV, Gemini menyusun isian dan menulis penjelasan, dan Jev dari TypeSafe memberi skor."
         ]
+      },
+      {
+        "h": "Tentang gambar",
+        "p": [
+          "Gambar diambil dari salinan lokal dengan pelamar dan lowongan karangan. AI diganti penilai tiruan, jadi skor dan hasil yang tampil hanya contoh, dan ringkasannya memakai teks bawaan sistem. Nama perusahaan dihilangkan."
+        ]
       }
     ],
-    "gallery": [],
+    "gallery": [
+      {
+        "alt": "Portal pelamar dengan bar progres tiga langkah dan satu kartu untuk tiap lowongan yang dibuka.",
+        "caption": "Pelamar: memilih lowongan sebelum mengunggah CV."
+      },
+      {
+        "alt": "Halaman recruiter berisi jumlah kandidat, bar sebaran kategori tinggi, sedang, dan rendah, serta filter.",
+        "caption": "Recruiter: jumlah kandidat, sebaran kategori, dan filter."
+      },
+      {
+        "alt": "Tabel kandidat berurut skor, menampilkan kode lamaran, skor, kategori, tier kampus, tahap, dan kelebihan tanpa nama.",
+        "caption": "Ranking: diurutkan menurut skor, memakai kode lamaran sebagai pengganti nama."
+      },
+      {
+        "alt": "Halaman detail kandidat dengan skor 90, tahap saat ini, ringkasan, kelebihan, kekurangan, dan formulir ubah tahap.",
+        "caption": "Detail kandidat: skor, ringkasan, kelebihan, kekurangan, dan perubahan tahap oleh recruiter."
+      }
+    ],
     "links": []
   }
 }
