@@ -103,6 +103,7 @@ export const dict = {
     categories: {
       "UI/UX": "UI/UX",
       "Web Development": "Web Development",
+      "Desktop App": "Desktop App",
       "Full-Stack": "Full-Stack",
       "Personal Finance": "Personal Finance",
     } as Record<string, string>,
@@ -205,6 +206,7 @@ export const dict = {
     categories: {
       "UI/UX": "UI/UX",
       "Web Development": "Pengembangan Web",
+      "Desktop App": "Aplikasi Desktop",
       "Full-Stack": "Full-Stack",
       "Personal Finance": "Keuangan Pribadi",
     } as Record<string, string>,

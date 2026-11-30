@@ -234,6 +234,243 @@
     ]
   },
   {
+    "id": "tillfold",
+    "name": "Tillfold",
+    "year": 2026,
+    "category": [
+      "UI/UX",
+      "Web Development"
+    ],
+    "type": "Personal project",
+    "description": "A personal money tracker: log transactions by chatting with a Telegram bot, then check budgets and cash flow in a web dashboard.",
+    "role": "Designer and Developer",
+    "team": "Personal project",
+    "platform": "Web and Telegram",
+    "tools": [],
+    "technology": [
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "TypeScript",
+      "Python"
+    ],
+    "problem": "",
+    "goal": "",
+    "process": "",
+    "myContribution": "I built it as a personal project, including the Telegram bot, the back end and the web dashboard.",
+    "result": "",
+    "reflection": "",
+    "assets": [
+      "/img/tillfold-thumb.webp"
+    ],
+    "links": [
+      {
+        "label": "Visit the live site",
+        "url": "https://tillfold.alifihsan.my.id/",
+        "public": true
+      },
+      {
+        "label": "View the code on GitHub",
+        "url": "https://github.com/alifihsan7/tillfold",
+        "public": true
+      }
+    ],
+    "format": "PROJECT SHOWCASE",
+    "status": "PUBLISHED",
+    "lede": "A personal finance app for logging a transaction in one chat message. A Telegram bot records it, and a web dashboard shows how much is safe to spend each day until the pay cycle ends.",
+    "gallery": [
+      {
+        "src": "/img/tillfold-landing.webp",
+        "alt": "Tillfold landing page in Indonesian with the headline about recording transactions and managing salary, next to a sample dashboard with total balance, daily limit and a daily cash flow chart.",
+        "caption": "Landing page, with a sample dashboard: total balance, daily limit and daily cash flow."
+      },
+      {
+        "src": "/img/tillfold-demos.webp",
+        "alt": "Three demo cards: a simulated chat message, a salary split of 2,400,000 rupiah into four purposes, and a daily cash flow bar chart.",
+        "caption": "Interactive demos on the landing page with sample data: chat input, salary split and daily spending."
+      },
+      {
+        "src": "/img/tillfold-start.webp",
+        "alt": "A dark panel titled how to start using Tillfold next to four numbered steps: create an account, add accounts, record the first transaction and set the salary split.",
+        "caption": "Onboarding in four steps, from creating an account to splitting the salary."
+      }
+    ],
+    "sections": [
+      {
+        "h": "Overview",
+        "p": [
+          "Tillfold records personal income and spending. A message such as \"kopi 25k mandiri\" sent to the bot is read as an expense of Rp25,000 from the Mandiri account, filed under a category. The web dashboard works on the same data."
+        ]
+      },
+      {
+        "h": "Features",
+        "p": [
+          "The app shows a safe daily spending limit based on the days left in a 7, 14 or 30 day pay cycle, and says whether spending is on pace.",
+          "It also has a Telegram Mini App with automatic sign-in, a monthly transaction calendar, search across all periods, balance reconciliation, bill reminders and JSON backup and restore."
+        ]
+      },
+      {
+        "h": "Tech stack",
+        "p": [
+          "The front end uses Next.js 14, TypeScript and Tailwind CSS. The back end is a FastAPI server with SQLAlchemy and PostgreSQL. The code is open source under the MIT license."
+        ]
+      },
+      {
+        "h": "About the screenshots",
+        "p": [
+          "The screenshots come from the public landing page. The interface is in Indonesian and the amounts shown are sample data."
+        ]
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "zenula",
+    "name": "Zenula",
+    "year": 2026,
+    "category": [
+      "Desktop App"
+    ],
+    "type": "Personal project",
+    "description": "A dynamic island for Windows: a small dot at the top of the screen that grows while music or a timer runs and opens a panel on hover.",
+    "role": "Developer",
+    "team": "Personal project",
+    "platform": "Windows (x64)",
+    "tools": [],
+    "technology": [
+      "C++20",
+      "Win32",
+      "Direct2D",
+      "C++/WinRT"
+    ],
+    "problem": "",
+    "goal": "",
+    "process": "",
+    "myContribution": "I built it as a personal project and released version 1.0.0 on GitHub.",
+    "result": "",
+    "reflection": "",
+    "assets": [
+      "/img/zenula-thumb.webp"
+    ],
+    "links": [
+      {
+        "label": "Visit the website",
+        "url": "https://alifihsan7.github.io/Zenula/",
+        "public": true
+      },
+      {
+        "label": "View the code on GitHub",
+        "url": "https://github.com/alifihsan7/Zenula",
+        "public": true
+      }
+    ],
+    "format": "PROJECT SHOWCASE",
+    "status": "PUBLISHED",
+    "lede": "A dynamic island for Windows. It sits at the top center of the screen as a small dot, grows into a pill while music or a timer runs, and opens a panel when you hover it.",
+    "gallery": [
+      {
+        "src": "/img/zenula-panels.webp",
+        "alt": "Five panel cards: Now Playing with a waveform, Prayer with a day arc of prayer times, Home with a clock, Timers with a countdown and Scratchpad with notes.",
+        "caption": "Now Playing, Prayer, Home, Timers and Scratchpad."
+      },
+      {
+        "src": "/img/zenula-system.webp",
+        "alt": "The System panel with brightness, volume and PC usage, next to the Drop Zone panel holding files and text.",
+        "caption": "System and Drop Zone."
+      },
+      {
+        "src": "/img/zenula-details.webp",
+        "alt": "Two cards showing notification bubbles and accent colors taken from album art, above four figures about memory, CPU, panels and prayer time locations.",
+        "caption": "Notification bubbles, accent colors from album art and the figures stated on the website."
+      }
+    ],
+    "sections": [
+      {
+        "h": "Overview",
+        "p": [
+          "Zenula has seven panels: Home, Now Playing with synced lyrics, Timers with Focus sessions, Scratchpad, Drop Zone for files and text, System, and Prayer times from SIHAT Kemenag RI for 517 regencies and cities.",
+          "Short notices such as copied text, charger, low battery and Caps Lock appear as a bubble beside the pill."
+        ]
+      },
+      {
+        "h": "How it is built",
+        "p": [
+          "It is one native process written in C++20 with Win32, Direct2D and C++/WinRT. Nothing animates or polls while the island is idle. The project README puts it at about 15 MB of memory and near zero CPU."
+        ]
+      },
+      {
+        "h": "Data and privacy",
+        "p": [
+          "Notes, tasks and Focus history stay on the PC. The app goes online only for lyrics from LRCLIB and for prayer times."
+        ]
+      },
+      {
+        "h": "About the screenshots",
+        "p": [
+          "The images come from the project website, which recreates the app layout with made-up data. The app is not code-signed yet, so Windows may show a warning on first launch."
+        ]
+      }
+    ],
+    "stats": []
+  },
+  {
+    "id": "ai-candidate-screening",
+    "name": "AI Candidate Screening",
+    "year": 2026,
+    "category": [
+      "Web Development"
+    ],
+    "type": "",
+    "description": "A web app that helps recruiters screen and rank job applicants with the same scoring rules for every candidate.",
+    "role": "Developer",
+    "team": "",
+    "platform": "Web",
+    "tools": [],
+    "technology": [
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL"
+    ],
+    "problem": "",
+    "goal": "",
+    "process": "",
+    "myContribution": "I developed the web app. The repository is private.",
+    "result": "",
+    "reflection": "",
+    "assets": [],
+    "links": [],
+    "format": "PROJECT CARD",
+    "status": "PUBLISHED",
+    "lede": "A web app that helps recruiters screen and rank applicants. Applicants check the data read from their CV before sending it, AI scores each one against the vacancy, and a recruiter makes the decision.",
+    "gallery": [],
+    "sections": [
+      {
+        "h": "How it works",
+        "p": [
+          "A recruiter creates a vacancy and sets the scoring weights. An applicant uploads a CV, the system fills in a form from it, and the applicant corrects and sends the form. Fields that are not found in the CV stay empty.",
+          "Candidates are then ranked for each vacancy. The recruiter opens a candidate to read a summary and the answer for each criterion, and moves the candidate between stages."
+        ]
+      },
+      {
+        "h": "Fairness and privacy",
+        "p": [
+          "Names, contact details, addresses and age are removed before AI processing. Contact details are encrypted in the database, and each time a recruiter opens them it is logged. The AI does not reject anyone: stage changes are made by a person."
+        ]
+      },
+      {
+        "h": "Tech stack",
+        "p": [
+          "The back end uses Python and FastAPI with PostgreSQL, and the front end uses React, TypeScript and Tailwind CSS. Docling reads the CV files, Gemini organizes the fields and writes the explanations, and Jev from TypeSafe produces the scores."
+        ]
+      }
+    ],
+    "stats": []
+  },
+  {
     "id": "myuu7ikku",
     "name": "MYUU7IKKU",
     "year": 2024,

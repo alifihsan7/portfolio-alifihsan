@@ -462,5 +462,150 @@
         "n": "prototipe awal, tidak dikembangkan lebih lanjut"
       }
     ]
+  },
+  "tillfold": {
+    "description": "Pencatat keuangan pribadi: catat transaksi lewat chat ke bot Telegram, lalu pantau anggaran dan arus kas di dashboard web.",
+    "role": "Desainer dan Developer",
+    "team": "Proyek pribadi",
+    "platform": "Web dan Telegram",
+    "myContribution": "Saya membangunnya sebagai proyek pribadi, mencakup bot Telegram, back end, dan dashboard web.",
+    "lede": "Aplikasi keuangan pribadi untuk mencatat transaksi lewat satu pesan chat. Bot Telegram mencatatnya, dan dashboard web menunjukkan batas belanja harian yang aman sampai siklus gaji berakhir.",
+    "sections": [
+      {
+        "h": "Gambaran umum",
+        "p": [
+          "Tillfold mencatat pemasukan dan pengeluaran pribadi. Pesan seperti \"kopi 25k mandiri\" ke bot dibaca sebagai pengeluaran Rp25.000 dari rekening Mandiri, lengkap dengan kategorinya. Dashboard web memakai data yang sama."
+        ]
+      },
+      {
+        "h": "Fitur",
+        "p": [
+          "Aplikasi menampilkan batas belanja harian yang aman berdasarkan sisa hari pada siklus gaji 7, 14, atau 30 hari, beserta apakah laju belanja masih sesuai.",
+          "Ada juga Telegram Mini App dengan masuk otomatis, kalender transaksi bulanan, pencarian lintas periode, rekonsiliasi saldo, pengingat tagihan, serta cadangan dan pemulihan JSON."
+        ]
+      },
+      {
+        "h": "Teknologi",
+        "p": [
+          "Front end memakai Next.js 14, TypeScript, dan Tailwind CSS. Back end berupa server FastAPI dengan SQLAlchemy dan PostgreSQL. Kodenya terbuka dengan lisensi MIT."
+        ]
+      },
+      {
+        "h": "Tentang gambar",
+        "p": [
+          "Gambar diambil dari landing page publik. Angka yang tampil adalah data contoh."
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "alt": "Landing page Tillfold dengan judul tentang mencatat transaksi dan mengatur gaji, di samping contoh dashboard berisi total saldo, batas harian, dan grafik arus kas harian.",
+        "caption": "Landing page dengan contoh dashboard: total saldo, batas harian, dan arus kas harian."
+      },
+      {
+        "alt": "Tiga kartu demo: simulasi pesan chat, pembagian gaji 2.400.000 rupiah ke empat kebutuhan, dan diagram batang arus kas harian.",
+        "caption": "Demo interaktif di landing page dengan data contoh: input chat, pembagian gaji, dan belanja harian."
+      },
+      {
+        "alt": "Panel gelap berjudul cara mulai pakai Tillfold di samping empat langkah bernomor: buat akun, tambah rekening, catat transaksi pertama, dan atur pembagian gaji.",
+        "caption": "Empat langkah memulai, dari membuat akun sampai membagi gaji."
+      }
+    ],
+    "links": [
+      {
+        "label": "Buka situsnya"
+      },
+      {
+        "label": "Lihat kode di GitHub"
+      }
+    ]
+  },
+  "zenula": {
+    "description": "Dynamic island untuk Windows: titik kecil di atas layar yang melebar saat musik atau timer berjalan dan membuka panel saat disorot.",
+    "role": "Developer",
+    "team": "Proyek pribadi",
+    "platform": "Windows (x64)",
+    "myContribution": "Saya membangunnya sebagai proyek pribadi dan merilis versi 1.0.0 di GitHub.",
+    "lede": "Dynamic island untuk Windows. Posisinya di tengah atas layar sebagai titik kecil, melebar menjadi pil saat musik atau timer berjalan, dan membuka panel saat kursor diarahkan ke sana.",
+    "sections": [
+      {
+        "h": "Gambaran umum",
+        "p": [
+          "Zenula punya tujuh panel: Home, Now Playing dengan lirik tersinkron, Timers dengan sesi Fokus, Scratchpad, Drop Zone untuk file dan teks, System, serta jadwal salat SIHAT Kemenag RI untuk 517 kabupaten dan kota.",
+          "Pemberitahuan singkat seperti teks tersalin, pengisi daya, baterai lemah, dan Caps Lock muncul sebagai gelembung di samping pil."
+        ]
+      },
+      {
+        "h": "Cara dibangun",
+        "p": [
+          "Aplikasinya satu proses native yang ditulis dengan C++20, Win32, Direct2D, dan C++/WinRT. Saat island diam, tidak ada animasi atau polling. README proyek menyebut pemakaiannya sekitar 15 MB memori dan CPU mendekati nol."
+        ]
+      },
+      {
+        "h": "Data dan privasi",
+        "p": [
+          "Catatan, tugas, dan riwayat Fokus disimpan di PC. Aplikasi hanya online untuk lirik dari LRCLIB dan jadwal salat."
+        ]
+      },
+      {
+        "h": "Tentang gambar",
+        "p": [
+          "Gambar diambil dari website proyek, yang meniru tata letak aplikasi dengan data karangan. Aplikasi belum ditandatangani secara digital, jadi Windows bisa menampilkan peringatan saat pertama dibuka."
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "alt": "Lima kartu panel: Now Playing dengan gelombang suara, Prayer dengan busur waktu salat, Home dengan jam, Timers dengan hitung mundur, dan Scratchpad berisi catatan.",
+        "caption": "Now Playing, Prayer, Home, Timers, dan Scratchpad."
+      },
+      {
+        "alt": "Panel System berisi kecerahan, volume, dan pemakaian PC, di samping panel Drop Zone berisi file dan teks.",
+        "caption": "System dan Drop Zone."
+      },
+      {
+        "alt": "Dua kartu tentang gelembung notifikasi dan warna aksen dari sampul album, di atas empat angka soal memori, CPU, panel, dan lokasi jadwal salat.",
+        "caption": "Gelembung notifikasi, warna aksen dari sampul album, dan angka yang tertulis di website."
+      }
+    ],
+    "links": [
+      {
+        "label": "Buka website"
+      },
+      {
+        "label": "Lihat kode di GitHub"
+      }
+    ]
+  },
+  "ai-candidate-screening": {
+    "description": "Aplikasi web yang membantu recruiter menyaring dan meranking pelamar dengan aturan penilaian yang sama untuk semua kandidat.",
+    "role": "Developer",
+    "team": "",
+    "platform": "Web",
+    "myContribution": "Saya mengembangkan aplikasi webnya. Repositorinya privat.",
+    "lede": "Aplikasi web yang membantu recruiter menyaring dan meranking pelamar. Pelamar mengecek data hasil bacaan CV sebelum mengirim, AI menilai tiap pelamar terhadap lowongan, dan keputusan tetap di tangan recruiter.",
+    "sections": [
+      {
+        "h": "Cara kerja",
+        "p": [
+          "Recruiter membuat lowongan dan mengatur bobot penilaian. Pelamar mengunggah CV, sistem mengisi formulir dari CV tersebut, lalu pelamar memperbaiki dan mengirimnya. Kolom yang tidak ditemukan di CV dibiarkan kosong.",
+          "Setelah itu kandidat diurutkan per lowongan. Recruiter membuka detail kandidat untuk membaca ringkasan dan jawaban tiap kriteria, lalu memindahkan kandidat antar tahap."
+        ]
+      },
+      {
+        "h": "Keadilan dan privasi",
+        "p": [
+          "Nama, kontak, alamat, dan usia dibuang sebelum diproses AI. Data kontak dienkripsi di database, dan setiap kali recruiter membukanya tercatat. AI tidak menolak siapa pun: perpindahan tahap dilakukan oleh orang."
+        ]
+      },
+      {
+        "h": "Teknologi",
+        "p": [
+          "Back end memakai Python dan FastAPI dengan PostgreSQL, front end memakai React, TypeScript, dan Tailwind CSS. Docling membaca file CV, Gemini menyusun isian dan menulis penjelasan, dan Jev dari TypeSafe memberi skor."
+        ]
+      }
+    ],
+    "gallery": [],
+    "links": []
   }
 }

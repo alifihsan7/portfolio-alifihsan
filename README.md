@@ -14,6 +14,9 @@ Member of the Advanced Software Engineering Laboratory (ASE Lab), Telkom Univers
 
 - **Digi Money Manager** (2026): a web-based project finance system for PT Metanouva Informatika. UI/UX design and front-end development.
 - **Cyclefy** (2025): a web platform for the circular economy among university students. UI/UX design. Awarded Best Project of the ASE Lab Internship Program.
+- **Tillfold** (2026): a personal money tracker with a Telegram bot and a web dashboard. Personal project.
+- **Zenula** (2026): a dynamic island for Windows, written in C++. Personal project.
+- **AI Candidate Screening** (2026): a web app that helps recruiters screen and rank job applicants.
 - **MYUU7IKKU** (2024): a music player interface for desktop and mobile. Personal design practice.
 - **LaundryApp** (2024): a mobile app interface for booking laundry services. Personal design practice.
 - **MoneyTime** (2025): a web app that combines money tracking and schedules. Academic group project.
