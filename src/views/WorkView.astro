@@ -54,7 +54,8 @@ const showPager = projects.length > 1;
 
   <article class="detail">
     <header class="intro-row">
-      <div class="frame hero-frame" style={`view-transition-name: hero-${p.id}`}>
+      {/* Same name as the card's picture with its window bar, so opening a card grows one into the other. */}
+      <div class="frame hero-frame" style={`view-transition-name: hero-${p.id}; view-transition-class: hero`}>
         <span class="window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
         {p.assets?.[0] ? (
           <img src={p.assets[0]} srcset={srcset(p.assets[0])} sizes="(min-width: 56rem) 40rem, 100vw" alt={p.thumbAlt || p.name + t.preview} width="1200" height="750" fetchpriority="high" />

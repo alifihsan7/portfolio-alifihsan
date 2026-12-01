@@ -102,6 +102,27 @@ const personSchema = {
         var t = localStorage.getItem("theme");
         if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
+      // Back from a project page: the card for that project, if it is on screen, takes the names of the page's main
+      // picture so it shrinks back into place. It has to be set here, before the first frame of the new page.
+      addEventListener("pagereveal", function (e) {
+        var vt = e.viewTransition, nav = window.navigation;
+        var from = vt && nav && nav.activation && nav.activation.from;
+        var id = from && from.url && (new URL(from.url).pathname.match(/\/work\/([^/]+)\/?$/) || [])[1];
+        if (!id) return;
+        var links = document.querySelectorAll("[data-gallery] li a, [data-ring-items] li a");
+        for (var i = 0; i < links.length; i++) {
+          var a = links[i];
+          if ((a.pathname.match(/\/work\/([^/]+)\/?$/) || [])[1] !== id) continue;
+          var r = a.getBoundingClientRect();
+          if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+          var shot = a.querySelector(".shot");
+          if (!shot) return;
+          shot.style.setProperty("view-transition-name", "hero-" + id);
+          shot.style.setProperty("view-transition-class", "hero");
+          vt.finished.finally(function () { shot.style.removeProperty("view-transition-name"); });
+          return;
+        }
+      });
     </script>
   </head>
   <body data-lang={lang} data-home={home}>

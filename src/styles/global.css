@@ -6,11 +6,20 @@
 .window-bar i { width: 9px; height: 9px; border-radius: 50%; background: #5b5c64; }
 
 /* Switching between the two project views. The header keeps its own layer so moving pictures pass under it. */
-html.switching .top { view-transition-name: site-header; }
+.top { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 10; }
 html.switching::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
 html.switching::view-transition-old(*), html.switching::view-transition-new(*) { height: 100%; object-fit: cover; }
 html.switching::view-transition-old(root), html.switching::view-transition-new(root) { height: auto; animation-duration: .35s; }
-html.switching::view-transition-group(site-header) { z-index: 10; }
+
+/* Opening a project: the card's picture and window bar grow into the project page's main picture (and back again),
+   the header stays still, and the rest of the page swaps quickly instead of showing both pages on top of each other. */
+::view-transition-group(*.hero) { z-index: 5; animation-duration: .55s; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
+::view-transition-old(*.hero), ::view-transition-new(*.hero) { height: 100%; object-fit: cover; }
+html:not(.switching)::view-transition-old(root) { animation: vt-out .18s ease-out both; }
+html:not(.switching)::view-transition-new(root) { animation: vt-in .4s .12s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; translate: 0 1.25rem; } }
 
 :root {
   --bg: #fbfbfb; --bg-raised: #ffffff; --bg-soft: #f0f0f2; --fg: #141417; --muted: #54555c;

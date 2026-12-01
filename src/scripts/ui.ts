@@ -355,10 +355,14 @@ if (homeFacets && board) {
 startParallax();
 
 
-/* Smart animate into a project page: the card being opened takes the name the page's main picture already has,
-   so supporting browsers grow one into the other. Only one element may hold a name, so it is set on click. */
-let opening: HTMLElement | null = null;
-const releaseOpening = () => { opening?.style.removeProperty("view-transition-name"); opening = null; };
+/* Smart animate into a project page: the card's picture with its window bar takes the name the project page's main
+   picture already has, so supporting browsers grow one into the other. Only one element may hold a name, so it is set on click.
+   The way back is handled in Base.astro, which must run before the first frame. */
+let opening: HTMLElement[] = [];
+const releaseOpening = () => {
+  opening.forEach((el) => el.style.removeProperty("view-transition-name"));
+  opening = [];
+};
 addEventListener("click", (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || reduced) return;
   const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
@@ -368,8 +372,12 @@ addEventListener("click", (e) => {
   const id = link.pathname.match(/\/work\/([^/]+)\/?$/)?.[1];
   if (!id) return;
   releaseOpening();
-  opening = link;
-  opening?.style.setProperty("view-transition-name", "hero-" + id);
+  const shot = link.querySelector<HTMLElement>(".shot");
+  if (shot) {
+    shot.style.setProperty("view-transition-name", "hero-" + id);
+    shot.style.setProperty("view-transition-class", "hero");
+    opening.push(shot);
+  }
 });
 // Coming back from the browser's page cache must not leave the name behind.
 addEventListener("pageshow", releaseOpening);

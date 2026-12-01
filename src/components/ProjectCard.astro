@@ -12,6 +12,8 @@ const stack = (info[p.id].stack ?? p.technology ?? []).slice(0, 3);
 ---
 
 {/* The inside of a project card, identical in both home views so one can morph into the other. The parent supplies the link. */}
+{/* Bar and picture travel together when the card grows into a project page, so they share one wrapper. */}
+<span class="shot">
 <span class="window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
 <span class="media">
   {p.assets?.[0] ? (
@@ -19,6 +21,7 @@ const stack = (info[p.id].stack ?? p.technology ?? []).slice(0, 3);
   ) : (
     <span class="no-shot">{t.noShot}</span>
   )}
+</span>
 </span>
 <span class="text">
   <strong>{p.name}</strong>
@@ -29,7 +32,7 @@ const stack = (info[p.id].stack ?? p.technology ?? []).slice(0, 3);
 
 <style>
   /* The frame stays put while the picture inside it grows on hover. */
-  .media { display: block; overflow: hidden; }
+  .shot, .media { display: block; overflow: hidden; }
   img { transition: scale .45s var(--ease); }
   @media (hover: hover) {
     :global(a:hover) img { scale: 1.07; }
