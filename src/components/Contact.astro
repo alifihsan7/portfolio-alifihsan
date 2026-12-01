@@ -49,12 +49,11 @@ const marks: Record<string, { d: string; line?: boolean }> = {
 
   .logos { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.5rem; }
   .logos a { display: grid; justify-items: center; gap: .55rem; min-width: 5rem; text-decoration: none; border-radius: 20px; }
-  .tile { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 20px; background: var(--bg-raised); border: 1px solid var(--line); box-shadow: 0 16px 30px -22px rgb(20 20 28 / .5); transition: scale .25s var(--ease), translate .25s var(--ease), background-color .2s, color .2s; }
+  .tile { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 20px; background: var(--bg-raised); border: 1px solid var(--line); transition: background-color .2s, color .2s, border-color .2s; }
   svg { width: 2rem; height: 2rem; }
   .caption { font-size: .82rem; font-weight: 700; color: var(--muted); }
-  .logos a:hover .tile, .logos a:focus-visible .tile { background: var(--fg); color: var(--bg); translate: 0 -4px; scale: 1.05; }
+  .logos a:hover .tile, .logos a:focus-visible .tile { background: var(--fg); color: var(--bg); border-color: var(--fg); }
   .logos a:hover .caption { color: var(--fg); }
-  .logos a:active .tile { translate: 0 -1px; }
 
   @media (max-width: 29.99rem) {
     .logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; justify-self: stretch; }

@@ -27,7 +27,7 @@ export const dict = {
     langAria: "Bahasa Indonesia",
     langShort: "ID",
     location: "Bandung, Indonesia",
-    toTop: "Back to top ↑",
+    toTop: "Back to top",
     lightbox: { label: "Image viewer", close: "Close", prev: "Previous image", next: "Next image" },
 
     badgeLabel: "Alif Ihsan's ID card. Drag to swing it, press to flip it.",
@@ -93,8 +93,8 @@ export const dict = {
     mobileVersion: "Mobile version",
     enlarge: "Enlarge image: ",
     morePager: "More projects",
-    prev: "← Previous",
-    next: "Next →",
+    prev: "Previous project",
+    next: "Next project",
     factLabels: { role: "Role", year: "Year", team: "Team", platform: "Platform", tools: "Tools" },
     categories: {
       "AI Engineering": "AI Engineering",
@@ -128,7 +128,7 @@ export const dict = {
     langAria: "English",
     langShort: "EN",
     location: "Bandung, Indonesia",
-    toTop: "Kembali ke atas ↑",
+    toTop: "Kembali ke atas",
     lightbox: { label: "Penampil gambar", close: "Tutup", prev: "Gambar sebelumnya", next: "Gambar berikutnya" },
 
     badgeLabel: "Kartu identitas Alif Ihsan. Seret untuk mengayunkan, tekan untuk membalik.",
@@ -194,8 +194,8 @@ export const dict = {
     mobileVersion: "Versi mobile",
     enlarge: "Perbesar gambar: ",
     morePager: "Proyek lainnya",
-    prev: "← Sebelumnya",
-    next: "Berikutnya →",
+    prev: "Proyek sebelumnya",
+    next: "Proyek berikutnya",
     factLabels: { role: "Peran", year: "Tahun", team: "Tim", platform: "Platform", tools: "Perangkat" },
     categories: {
       "AI Engineering": "Rekayasa AI",

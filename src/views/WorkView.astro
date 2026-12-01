@@ -50,7 +50,7 @@ const showPager = projects.length > 1;
 ---
 
 <Base title={`${p.name} · Alif Ihsan`} description={p.lede || p.description} ogType="article">
-  <a class="back" href={href(lang, "/") + "#work"}><span aria-hidden="true">←</span> {t.back}</a>
+  <a class="back" href={href(lang, "/") + "#work"}><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg> {t.back}</a>
 
   <article class="detail">
     <header class="intro-row">
@@ -73,7 +73,7 @@ const showPager = projects.length > 1;
         {links.length > 0 && (
           <div class="cta">
             {links.map((l) => (
-              <a class="btn primary" href={l.url} target="_blank" rel="noopener">{l.label} <span class="arr" aria-hidden="true">↗</span></a>
+              <a class="btn primary" href={l.url} target="_blank" rel="noopener">{l.label} <svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M10 8h6v6"/></svg></a>
             ))}
           </div>
         )}

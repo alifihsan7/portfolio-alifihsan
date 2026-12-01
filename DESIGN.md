@@ -121,6 +121,8 @@ Project cards grow slightly and their picture zooms inside its frame. In the 3D 
 
 Shadows are soft and tinted, and only on the hero tiles, which sit above the page. Cards are separated by a hairline border.
 
+Buttons and icon tiles are flat: no shadow, no glow, no lift. Hover fills them (`--bg-soft`), darkens the primary one, or inverts the contact tiles. Labels carry no arrow characters. Direction controls (3D previous/next, "All work") use a short drawn chevron, and the one external link ("Visit the live site") a small drawn north-east mark, since it opens another site in a new tab.
+
 ## Shapes
 
 13px for pictures, 18px for cards, 20px for large panels, full pill for buttons and tags.

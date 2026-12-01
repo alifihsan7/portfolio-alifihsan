@@ -131,12 +131,12 @@ button, a[href], summary { cursor: pointer; }
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font-family: inherit; font-weight: 600; font-size: .95rem;
   padding: .75rem 1.3rem; border-radius: 99px; border: 1px solid var(--line); background: none; color: var(--fg); cursor: pointer;
-  transition: transform .25s var(--ease), border-color .2s, background .2s, box-shadow .25s; }
-.btn:hover { border-color: var(--muted); transform: translateY(-2px); }
+  transition: border-color .2s, background-color .2s; }
+/* Buttons stay flat: hover darkens or fills them, with no lift and no glow. */
+.btn:hover { border-color: var(--muted); background: var(--bg-soft); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn.primary:hover { box-shadow: 0 8px 26px -8px var(--accent); }
-.btn .arr { transition: transform .25s var(--ease); }
-.btn:hover .arr { transform: translate(3px, -3px); }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 84%, var(--fg)); border-color: color-mix(in srgb, var(--accent) 84%, var(--fg)); }
+.btn .ext { width: 1rem; height: 1rem; flex: none; }
 .cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 
 /* Hero: copy on the left, a tilted wall of project screens on the right that flattens as the page scrolls */
@@ -178,10 +178,10 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; let
 
 /* Project detail */
 .meta { font: 400 .84rem var(--font-body); color: var(--muted); display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
-.back { display: inline-flex; gap: .5rem; font: 500 .8rem var(--font-body); color: var(--muted); text-decoration: none; margin: 2.25rem 0 1.5rem; transition: color .2s; }
+.back { display: inline-flex; align-items: center; gap: .35rem; font: 500 .8rem var(--font-body); color: var(--muted); text-decoration: none; margin: 2.25rem 0 1.5rem; transition: color .2s; }
 .back:hover { color: var(--fg); }
-.back span { transition: transform .25s var(--ease); }
-.back:hover span { transform: translateX(-4px); }
+.back .chev { width: 1rem; height: 1rem; transition: translate .25s var(--ease); }
+.back:hover .chev { translate: -3px 0; }
 .detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-bottom: 2rem; }
 .zoom { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 13px; overflow: hidden; position: relative; }
 .zoom::after { content: "Enlarge"; position: absolute; right: .6rem; bottom: .6rem; font: 700 .82rem var(--font-body);
@@ -208,8 +208,8 @@ h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; let
 .stat-k { font: 700 .82rem var(--font-body); color: var(--muted); margin-bottom: .5rem; }
 .stat-n { color: var(--muted); font-size: .9rem; margin-top: .45rem; }
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-.pager a { display: grid; gap: .3rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .25s, transform .3s var(--ease), background .25s; }
-.pager a:hover { border-color: var(--accent); transform: translateY(-3px); background: var(--bg-soft); }
+.pager a { display: grid; gap: .3rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .25s, background .25s; }
+.pager a:hover { border-color: var(--accent); background: var(--bg-soft); }
 .pager .dir { font: 700 .82rem var(--font-body); color: var(--muted); }
 .pager .nm { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; }
 .pager .next { text-align: right; }

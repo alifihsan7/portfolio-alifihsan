@@ -23,8 +23,8 @@ const projects = getProjects(lang);
     </ul>
   </div>
   <div class="controls">
-    <button type="button" class="arrow" data-ring-prev aria-label={t.prevProject}>&#8592;</button>
-    <button type="button" class="arrow" data-ring-next aria-label={t.nextProject}>&#8594;</button>
+    <button type="button" class="arrow" data-ring-prev aria-label={t.prevProject}><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+    <button type="button" class="arrow" data-ring-next aria-label={t.nextProject}><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <p class="vh" aria-live="polite" data-ring-name></p>
 </div>
@@ -46,8 +46,9 @@ const projects = getProjects(lang);
   .dragging .ring, .dragging li { transition: none; }
   .instant .ring, .instant li { transition: none; }
   .controls { display: flex; align-items: center; justify-content: center; gap: 1rem; padding-inline: 1rem; }
-  .arrow { flex: none; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-raised); color: var(--fg); font-size: 1.2rem; }
-  .arrow:hover { border-color: var(--muted); }
+  .arrow { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-raised); color: var(--fg); transition: border-color .2s, background-color .2s; }
+  .arrow .chev { width: 1.15rem; height: 1.15rem; }
+  .arrow:hover { border-color: var(--muted); background: var(--bg-soft); }
   .arrow:active { translate: 0 1px; }
   .arrow:disabled { opacity: .4; cursor: not-allowed; }
 </style>
