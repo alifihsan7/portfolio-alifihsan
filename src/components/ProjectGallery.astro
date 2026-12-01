@@ -1,0 +1,105 @@
+---
+import { getProjects } from "../data";
+import { tracksOf, contextOf } from "../data/tracks";
+import { useT, href, type Lang } from "../i18n/ui";
+import ProjectRing from "./ProjectRing.astro";
+import ProjectCard from "./ProjectCard.astro";
+import ProjectFilters from "./ProjectFilters.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const projects = getProjects(lang);
+
+// Enough copies for the loop to stay seamless on wide screens.
+const copies = [0, 1, 2, 3];
+const half = Math.ceil(projects.length / 2);
+const rows = [projects.slice(0, half), projects.slice(half)];
+---
+
+<ProjectFilters lang={lang} id="project-filter" />
+<div class="views" role="group" aria-label={t.viewLabel} data-views hidden>
+  <button type="button" data-view="rows" aria-pressed="true" aria-label={t.viewRows} title={t.viewRows}>
+    {/* Two rows of cards. */}
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <rect x="2.5" y="4.5" width="8.5" height="6" rx="1.5" /><rect x="13" y="4.5" width="8.5" height="6" rx="1.5" />
+      <rect x="2.5" y="13.5" width="8.5" height="6" rx="1.5" /><rect x="13" y="13.5" width="8.5" height="6" rx="1.5" />
+    </svg>
+  </button>
+  <button type="button" data-view="ring" aria-pressed="false" aria-label={t.viewRing} title={t.viewRing}>
+    {/* One card in front, two turned away at the sides: the 3D circle. */}
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <rect x="7.5" y="4.5" width="9" height="15" rx="1.5" />
+      <path d="M2.5 8 L5 9 V15 L2.5 16 Z" /><path d="M21.5 8 L19 9 V15 L21.5 16 Z" />
+    </svg>
+  </button>
+</div>
+<p class="vh" role="status" aria-live="polite" data-quick-status data-template={t.showing}></p>
+
+<div data-scene="projects">
+  <div class="bleed" data-gallery>
+    <div class="tilt">
+      {rows.map((row) => (
+        <div class="lane-strip">
+          {copies.map((copy) => (
+            <ul class:list={["group", { copy: copy > 0 }]} aria-hidden={copy > 0 ? "true" : undefined}>
+              {row.map((p) => (
+                <li data-id={p.id} data-tracks={tracksOf(p.id).join(" ")} data-context={contextOf(p.type)}>
+                  <a href={href(lang, "/work/" + p.id)} tabindex={copy > 0 ? -1 : undefined}>
+                    <ProjectCard project={p} lang={lang} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <ProjectRing lang={lang} />
+</div>
+
+{/* Empty shells the script clones, so rebuilt rows keep this component's styles. */}
+<template data-shell="drift"><div class="tilt"><div class="lane-strip"><ul class="group"></ul></div></div></template>
+<template data-shell="still"><div class="still"><div class="lane-still"><ul class="group"></ul></div></div></template>
+
+<div class="strip-tools">
+  <button class="btn" type="button" data-motion data-pause={t.pause} data-resume={t.resume} hidden>{t.pause}</button>
+</div>
+
+<style>
+  [hidden] { display: none !important; }
+  .bleed[hidden] { display: none !important; }
+  .views { display: flex; width: fit-content; margin: 1rem auto 0; padding: .25rem; gap: .25rem; border: 1px solid var(--line); border-radius: 99px; background: var(--bg-soft); }
+  .views button { display: grid; place-items: center; width: 3.5rem; height: 2.75rem; padding: 0; border: 0; border-radius: 99px; background: none; color: var(--fg); }
+  .views button:hover:not([aria-pressed="true"]) { background: var(--bg-raised); }
+  .views button:active { translate: 0 1px; }
+  .views svg { width: 1.5rem; height: 1.5rem; }
+  .views button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+  /* Runs to both edges of the screen. */
+  /* The tilt makes the rows taller than their box, so the box clips only sideways. */
+  .bleed { margin-inline: calc(50% - 50vw); overflow-x: clip; padding-block: 2.5rem 1.75rem; }
+  .tilt { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; rotate: 2deg; margin-inline: -2rem; }
+  .lane-strip { display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-block: .9rem; }
+  .lane-strip::-webkit-scrollbar { display: none; }
+  .group { display: flex; flex: none; gap: 1rem; margin: 0; padding: 0 1rem 0 0; list-style: none; }
+  /* The copies only exist so the drift can loop; without it each lane is one plain swipeable row. */
+  .copy { display: none; }
+  li { flex: none; width: clamp(14rem, 22vw, 18rem); }
+  .still { padding-inline: 1.25rem; }
+  .lane-still .group { flex-wrap: wrap; justify-content: center; max-width: 76rem; margin-inline: auto; padding: 0; }
+  .lane-still li { width: min(18rem, 100%); }
+  .group a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: var(--bg-raised); text-decoration: none; }
+  .group a { transition: scale .3s var(--ease), box-shadow .3s, border-color .2s; }
+  @media (hover: hover) { .group a:hover { scale: 1.045; box-shadow: 0 18px 32px -20px rgb(20 16 40 / .55); } }
+  .group a:focus-visible { scale: 1.03; }
+  .group a:hover :global(strong) { color: var(--blue); }
+  .group a:focus-visible { outline-offset: -3px; }
+
+  .strip-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; margin-top: 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .copy { display: flex; }
+  }
+</style>

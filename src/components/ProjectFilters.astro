@@ -1,0 +1,55 @@
+---
+import { getProjects } from "../data";
+import { TRACKS, CONTEXTS, tracksOf, contextOf } from "../data/tracks";
+import { useT, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang; id?: string }
+const { lang, id } = Astro.props;
+const t = useT(lang);
+const projects = getProjects(lang);
+
+const groups = [
+  {
+    facet: "kind",
+    aria: t.filterAria,
+    options: [
+      { key: "all", label: t.all, n: projects.length },
+      ...TRACKS.map((k) => ({ ...k, n: projects.filter((p) => tracksOf(p.id).includes(k.key)).length })),
+    ],
+  },
+  {
+    facet: "context",
+    aria: t.contextAria,
+    options: [
+      { key: "all", label: t.contexts.all, n: projects.length },
+      ...CONTEXTS.map((key) => ({ key, label: t.contexts[key], n: projects.filter((p) => contextOf(p.type) === key).length })),
+    ],
+  },
+];
+---
+
+<div class="facets" id={id} data-facets hidden>
+  {groups.map((g) => (
+    <div class:list={["facet-row", g.facet]} role="group" aria-label={g.aria}>
+      {g.options.map((o) => (
+        <button type="button" data-facet={g.facet} data-key={o.key} data-label={o.label} aria-pressed={o.key === "all" ? "true" : "false"}>
+          {o.label} <span class="n">{o.n}</span>
+        </button>
+      ))}
+    </div>
+  ))}
+</div>
+
+<style>
+  [hidden] { display: none !important; }
+  .facets { display: grid; gap: .6rem; scroll-margin-top: .75rem; }
+  .facet-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  button { min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--bg-raised); color: var(--fg); font: 700 .9rem var(--font-body); }
+  /* The second row is the quieter one: smaller text, no fill until chosen. */
+  .context button { padding: 0 .85rem; background: none; font-size: .8rem; color: var(--muted); }
+  button:hover:enabled { border-color: var(--muted); }
+  button:active:enabled { translate: 0 1px; }
+  button:disabled { opacity: .38; cursor: not-allowed; }
+  button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .n { font: 500 .76rem "JetBrains Mono", ui-monospace, monospace; margin-left: .35rem; }
+</style>

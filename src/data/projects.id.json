@@ -56,7 +56,7 @@
       {
         "h": "Alur persetujuan",
         "p": [
-          "Setiap reimbursement ditampilkan kepada pengguna dalam empat langkah: diajukan, divalidasi project manager, diverifikasi finance, dan dicairkan. Layar-layar di atas mengikuti jalur itu, dan layar finance menampilkan pratinjau jurnal akuntansi yang dibuat saat permintaan dicairkan."
+          "Setiap reimbursement ditampilkan kepada pengguna dalam empat langkah: diajukan, divalidasi project manager, diverifikasi finance, dan dicairkan. Layar-layar di bawah mengikuti jalur itu, dan layar finance menampilkan pratinjau jurnal akuntansi yang dibuat saat permintaan dicairkan."
         ]
       },
       {
@@ -72,7 +72,12 @@
         ]
       }
     ],
-    "thumbAlt": "Dashboard eksekutif Digi Money Manager berisi total nilai proyek, pemasukan, pengeluaran, dan selisih, grafik batang arus kas bulanan, serta ringkasan pengajuan."
+    "thumbAlt": "Dashboard eksekutif Digi Money Manager berisi total nilai proyek, pemasukan, pengeluaran, dan selisih, grafik batang arus kas bulanan, serta ringkasan pengajuan.",
+    "links": [
+      {
+        "label": "Lihat kode di GitHub"
+      }
+    ]
   },
   "cyclefy": {
     "description": "Platform web yang mendukung ekonomi sirkular di kalangan mahasiswa lewat layanan donasi, barter, peminjaman, daur ulang, dan perbaikan.",
@@ -472,7 +477,7 @@
   },
   "tillfold": {
     "description": "Pencatat keuangan pribadi: catat transaksi lewat chat ke bot Telegram, lalu pantau anggaran dan arus kas di dashboard web.",
-    "role": "Desainer dan Developer",
+    "role": "Developer",
     "team": "Proyek pribadi",
     "platform": "Web dan Telegram",
     "myContribution": "Saya membangunnya sebagai proyek pribadi, mencakup bot Telegram, back end, dan dashboard web.",
@@ -642,7 +647,31 @@
         "caption": "Detail kandidat: skor, ringkasan, kelebihan, kekurangan, dan perubahan tahap oleh recruiter."
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Kunjungi situsnya"
+      }
+    ],
     "thumbAlt": "Daftar kandidat untuk recruiter berisi jumlah kandidat per tingkat skor, bilah sebaran kategori, dan filter."
+  },
+  "agentic-data-scientist": {
+    "description": "Sistem kolaborasi manusia dan AI untuk HR analytics dengan pipeline empat agent.",
+    "lede": "Tugas akhir saya: sistem multi-agent berbasis kolaborasi manusia dan AI untuk HR analytics, mencakup pengembangan dan retensi karyawan.",
+    "sections": [
+      {
+        "h": "Rancangan pipeline",
+        "p": [
+          "Saya merancang pipeline empat agent: Data Enrichment, Validation, Knowledge Transformation, dan Analytics, dengan checkpoint human-in-the-loop."
+        ]
+      },
+      {
+        "h": "Detail proyek",
+        "p": [
+          "TODO: masalah, status implementasi, dan tautan."
+        ]
+      }
+    ],
+    "role": "Mengusulkan sistem dan merancang pipeline agent",
+    "thumbAlt": "Diagram pipeline empat agent untuk HR analytics: Data Enrichment, Validation, Knowledge Transformation, dan Analytics, dengan checkpoint human-in-the-loop."
   }
 }

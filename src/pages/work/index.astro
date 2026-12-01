@@ -1,0 +1,23 @@
+---
+// There is no separate project list any more: the projects live on the home page. This keeps old and typed
+// addresses working, and carries ?track= and ?type= along so a filtered link still opens filtered.
+const target = "/#work";
+const title = "Work · Alif Ihsan";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL("/", Astro.site)} />
+    <script is:inline define:vars={{ home: "/" }}>
+      location.replace(home + location.search + "#work");
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0;url=${target}`} /></noscript>
+  </head>
+  <body>
+    <p><a href={target}>Go to the projects</a></p>
+  </body>
+</html>

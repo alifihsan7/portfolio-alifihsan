@@ -1,0 +1,68 @@
+---
+import { useT, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const email = "alifihsan077@gmail.com";
+
+// To add an account, add a line here and its mark to "marks" below.
+const accounts = [
+  { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/alifihsan7/" },
+  { name: "GitHub", icon: "github", url: "https://github.com/alifihsan7" },
+  { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/alifihsan7/" },
+  { name: t.email, icon: "email", url: `mailto:${email}` },
+];
+const marks: Record<string, { d: string; line?: boolean }> = {
+  linkedin: { d: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75ZM9.5 9.75h3.8v1.55h.06c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.55 4.76 5.87V21h-4v-5.12c0-1.22-.02-2.8-1.75-2.8-1.75 0-2.02 1.33-2.02 2.71V21h-4V9.75Z" },
+  github: { d: "M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.9c-2.78.62-3.37-1.22-3.37-1.22-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.64-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9l-.01 2.81c0 .27.18.6.69.49A10.2 10.2 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" },
+  email: { d: "M3.5 5.5h17a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1ZM3 6.5l9 6.5 9-6.5", line: true },
+  instagram: { d: "M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.500 4.500h-9A4.500 4.500 0 0 1 3 16.500v-9A4.500 4.500 0 0 1 7.500 3ZM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM17.200 6.750h.010", line: true },
+};
+---
+
+<div class="closing" data-scene="contact">
+  <h2 id="contact-h">{t.contactHeading[0]} <span class="accent-blue">{t.contactHeading[1]}</span></h2>
+  <p class="lead">{t.contactBig}</p>
+
+  <ul class="logos">
+    {accounts.map((a) => (
+      <li>
+        <a href={a.url} aria-label={a.name} target={a.url.startsWith("http") ? "_blank" : undefined} rel={a.url.startsWith("http") ? "noopener" : undefined}>
+          <span class="tile">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill={marks[a.icon].line ? "none" : "currentColor"} stroke={marks[a.icon].line ? "currentColor" : "none"} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d={marks[a.icon].d} />
+            </svg>
+          </span>
+          <span class="caption" aria-hidden="true">{a.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+</div>
+
+<style>
+  .closing { display: grid; justify-items: center; gap: 1.5rem; padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem); border-radius: 20px; text-align: center; background: linear-gradient(115deg, var(--bg-soft) 35%, color-mix(in srgb, var(--blue) 14%, var(--bg-soft))); }
+  h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+  .lead { margin: 0; max-width: 30rem; color: var(--muted); font-size: 1.05rem; }
+
+  .logos { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.5rem; }
+  .logos a { display: grid; justify-items: center; gap: .55rem; min-width: 5rem; text-decoration: none; border-radius: 20px; }
+  .tile { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 20px; background: var(--bg-raised); border: 1px solid var(--line); box-shadow: 0 16px 30px -22px rgb(35 27 60 / .55); transition: scale .25s var(--ease), translate .25s var(--ease), background-color .2s, color .2s; }
+  svg { width: 2rem; height: 2rem; }
+  .caption { font-size: .82rem; font-weight: 700; color: var(--muted); }
+  .logos a:hover .tile, .logos a:focus-visible .tile { background: var(--fg); color: var(--bg); translate: 0 -4px; scale: 1.05; }
+  .logos a:hover .caption { color: var(--fg); }
+  .logos a:active .tile { translate: 0 -1px; }
+
+  @media (max-width: 29.99rem) {
+    .logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; justify-self: stretch; }
+    .logos a { min-width: 0; }
+    .logos .tile { width: min(4rem, 100%); height: auto; aspect-ratio: 1; }
+  }
+  :global(html.parallax) .closing > * { translate: 0 calc((1 - var(--in, 1)) * 2rem); opacity: var(--in, 1); }
+  :global(html.parallax) .logos li { --q: clamp(0, var(--in, 1) * 1.5, 1); translate: 0 calc((1 - var(--q)) * 2.5rem); scale: calc(.7 + var(--q) * .3); }
+  :global(html.parallax) .logos li:nth-child(2) { --q: clamp(0, var(--in, 1) * 1.5 - .2, 1); }
+  :global(html.parallax) .logos li:nth-child(n+3) { --q: clamp(0, var(--in, 1) * 1.5 - .4, 1); }
+</style>

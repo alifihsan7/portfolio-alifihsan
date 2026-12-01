@@ -1,0 +1,45 @@
+---
+import cards from "../data/cards.json";
+import type { Project } from "../data";
+import { srcset } from "../data/images";
+import { useT, type Lang } from "../i18n/ui";
+
+interface Props { project: Project; lang: Lang }
+const { project: p, lang } = Astro.props;
+const t = useT(lang);
+const info = cards as unknown as Record<string, { stack?: string[] }>;
+const stack = (info[p.id].stack ?? p.technology ?? []).slice(0, 3);
+---
+
+{/* The inside of a project card, identical in both home views so one can morph into the other. The parent supplies the link. */}
+<span class="window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+<span class="media">
+  {p.assets?.[0] ? (
+    <img src={p.assets[0]} srcset={srcset(p.assets[0])} sizes="(min-width: 60rem) 22rem, 70vw" alt="" width="1200" height="750" loading="lazy" decoding="async" draggable="false" />
+  ) : (
+    <span class="no-shot">{t.noShot}</span>
+  )}
+</span>
+<span class="text">
+  <strong>{p.name}</strong>
+  {p.type && <span class="context">{t.types[p.type] ?? p.type}</span>}
+  <span class="role">{p.role}</span>
+  <span class="stack">{stack.join(", ")}</span>
+</span>
+
+<style>
+  /* The frame stays put while the picture inside it grows on hover. */
+  .media { display: block; overflow: hidden; }
+  img { transition: scale .45s var(--ease); }
+  @media (hover: hover) {
+    :global(a:hover) img { scale: 1.07; }
+  }
+  :global(a:focus-visible) img { scale: 1.07; }
+  img, .no-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--bg-soft); }
+  .no-shot { display: grid; place-items: center; font: 500 .75rem "JetBrains Mono", ui-monospace, monospace; color: var(--muted); }
+  .text { display: grid; gap: .2rem; align-content: start; padding: .75rem .9rem 1rem; min-width: 0; text-align: left; }
+  strong { line-height: 1.35; }
+  .context { justify-self: start; padding: .05rem .55rem; border: 1px solid var(--line); border-radius: 99px; font-size: .7rem; font-weight: 700; color: var(--muted); }
+  .role { font-size: .84rem; line-height: 1.45; color: var(--muted); }
+  .stack { font: 500 .73rem "JetBrains Mono", ui-monospace, monospace; line-height: 1.6; color: var(--muted); }
+</style>

@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import { getProjects } from "../data";
+import cards from "../data/cards.json";
+import { srcset } from "../data/images";
 import { useT, href, type Lang } from "../i18n/ui";
 
 interface Props { lang: Lang; id: string }
@@ -19,11 +21,25 @@ const cat = (c: string) => t.categories[c] ?? c;
 const tools = [...(p.tools ?? []), ...(p.technology ?? [])].join(", ");
 const facts = [
   [t.factLabels.role, p.role],
-  [t.factLabels.year, p.year],
   [t.factLabels.team, p.team],
+  [t.factLabels.year, p.year],
   [t.factLabels.platform, p.platform],
-  [t.factLabels.tools, tools],
-].filter(([, v]) => v);
+].filter(([, v]) => v && v !== "TODO");
+// The short answers at the top come from the same card copy as the Work page. Unwritten ones are left out.
+type Text = { problem: string | null; built: string; result?: string };
+const card = (cards as unknown as Record<string, { designOnly?: boolean; en?: Text; id?: Text }>)[p.id];
+const text = card?.[lang];
+const summary = text
+  ? ([
+      [t.card.problem, text.problem],
+      [card.designOnly ? t.card.designed : t.card.built, text.built],
+      [t.card.result, text.result],
+    ].filter(([, v]) => v) as [string, string][])
+  : [];
+// Notes still marked TODO in the data are not published on the page.
+const sections = (p.sections ?? [])
+  .map((s) => ({ ...s, p: s.p.filter((x) => !x.startsWith("TODO")) }))
+  .filter((s) => s.p.length > 0);
 const links = (p.links ?? []).filter((l) => l.public); // private links stay hidden
 const shots = (p.gallery ?? []).filter((g) => !("phone" in g && g.phone));
 const phones = (p.gallery ?? []).filter((g) => "phone" in g && g.phone);
@@ -37,44 +53,80 @@ const showPager = projects.length > 1;
   <a class="back" href={href(lang, "/") + "#work"}><span aria-hidden="true">←</span> {t.back}</a>
 
   <article class="detail">
-    <header class="detail-head">
-      <div class="meta">
-        <span>{p.category.map(cat).join(" / ")}</span>
-        {p.type && <span>{t.types[p.type] ?? p.type}</span>}
-        {p.year && <span>{p.year}</span>}
+    <header class="intro-row">
+      <div class="frame hero-frame" style={`view-transition-name: hero-${p.id}`}>
+        <span class="window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        {p.assets?.[0] ? (
+          <img src={p.assets[0]} srcset={srcset(p.assets[0])} sizes="(min-width: 56rem) 40rem, 100vw" alt={p.thumbAlt || p.name + t.preview} width="1200" height="750" fetchpriority="high" />
+        ) : (
+          <div class="no-shot">{t.noShot}</div>
+        )}
       </div>
-      <h1 class="title">{p.name}</h1>
-      <p class="lede">{p.lede || p.description}</p>
-      {links.length > 0 && (
-        <div class="cta">
-          {links.map((l) => (
-            <a class="btn primary" href={l.url} target="_blank" rel="noopener">{l.label} <span class="arr" aria-hidden="true">↗</span></a>
-          ))}
+      <div class="intro-text">
+        <div class="meta">
+          <span>{p.category.map(cat).join(" / ")}</span>
+          {p.type && <span class="context">{t.types[p.type] ?? p.type}</span>}
         </div>
-      )}
-      <dl class="facts">
-        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
+        <h1 class="title">{p.name}</h1>
+        <p class="lede">{p.lede || p.description}</p>
+        {links.length > 0 && (
+          <div class="cta">
+            {links.map((l) => (
+              <a class="btn primary" href={l.url} target="_blank" rel="noopener">{l.label} <span class="arr" aria-hidden="true">↗</span></a>
+            ))}
+          </div>
+        )}
+        <dl class="quick-facts">
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        {tools && (
+          <ul class="tool-list" aria-label={t.factLabels.tools}>
+            {tools.split(", ").map((x) => <li>{x}</li>)}
+          </ul>
+        )}
+      </div>
     </header>
 
-    {shots.length > 0 && (
-      <div class="gallery">
-        {shots.map((g, i) => (
-          <figure class="reveal" style={`--d:${i % 2}`}>
-            <button class="zoom" type="button" data-zoom data-caption={g.caption} aria-label={`${t.enlarge}${g.alt}`}>
-              <img
-                src={g.src}
-                alt={g.alt}
-                width="1280"
-                height="800"
-                loading={i === 0 ? "eager" : "lazy"}
-                decoding="async"
-              />
-            </button>
-            <figcaption>{g.caption}</figcaption>
-          </figure>
-        ))}
+    {summary.length > 0 && (
+      <dl class="summary-band" data-scene="band">
+        {summary.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    )}
+
+    {sections.map((s) => (
+      <div class="prose reveal">
+        <h2>{s.h}</h2>
+        <div>
+          {s.p.map((t) => <p>{t}</p>)}
+          {((s as { images?: SectionImage[] }).images ?? []).map((g) => (
+            <figure class="prose-fig">
+              <button class="zoom" type="button" data-zoom data-caption={g.caption} aria-label={`${t.enlarge}${g.alt}`}>
+                <img src={g.src} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" />
+              </button>
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
+    ))}
+
+    {shots.length > 0 && (
+      <section class="flow" aria-labelledby="screens-h">
+        <h2 id="screens-h">{t.screens}</h2>
+        <ol>
+          {shots.map((g) => (
+            <li data-scene="shot">
+              <figure>
+                <button class="zoom frame" type="button" data-zoom data-caption={g.caption} aria-label={`${t.enlarge}${g.alt}`}>
+                  <span class="window-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <img src={g.src} alt={g.alt} width="1280" height="800" loading="lazy" decoding="async" />
+                </button>
+                <figcaption>{g.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
+      </section>
     )}
 
     {phones.length > 0 && (
@@ -99,23 +151,6 @@ const showPager = projects.length > 1;
         </div>
       </div>
     )}
-
-    {(p.sections ?? []).map((s) => (
-      <div class="prose reveal">
-        <h2>{s.h}</h2>
-        <div>
-          {s.p.map((t) => <p>{t}</p>)}
-          {((s as { images?: SectionImage[] }).images ?? []).map((g) => (
-            <figure class="prose-fig">
-              <button class="zoom" type="button" data-zoom data-caption={g.caption} aria-label={`${t.enlarge}${g.alt}`}>
-                <img src={g.src} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" />
-              </button>
-              <figcaption>{g.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    ))}
 
     {stats.length > 0 && (
       <div class="stats">
@@ -155,3 +190,47 @@ const showPager = projects.length > 1;
     </dialog>
   )}
 </Base>
+
+<style>
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  .frame { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--bg-raised); }
+  .window-bar { display: flex; }
+  .frame img { display: block; width: 100%; height: auto; }
+
+  /* Picture on the left, words on the right, all the way down the page. */
+  .intro-row { display: grid; gap: 1.75rem; align-items: start; }
+  .hero-frame img { aspect-ratio: 16 / 10; object-fit: cover; }
+  .no-shot { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--bg-soft); color: var(--muted); font-size: .9rem; }
+  .intro-text { display: grid; gap: 1.1rem; min-width: 0; }
+  .title { font-size: clamp(2.2rem, 4vw, 3.2rem); overflow-wrap: anywhere; }
+  .context { padding: .1rem .6rem; border: 1px solid var(--line); border-radius: 99px; font-size: .74rem; font-weight: 700; }
+  .quick-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.25rem; margin: 0; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  dt { font-size: .8rem; font-weight: 700; color: var(--muted); }
+  dd { margin: .2rem 0 0; font-size: .95rem; overflow-wrap: anywhere; }
+  .tool-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tool-list li { font: 500 .76rem "JetBrains Mono", ui-monospace, monospace; padding: .2rem .5rem; border-radius: 6px; background: var(--bg-soft); }
+
+  .summary-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1.5rem 2.5rem; margin: 0; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 18px; background: var(--bg-soft); }
+  .summary-band dd { font-size: 1rem; margin-top: .4rem; }
+
+  .flow { padding-block: 1rem 0; }
+  .flow h2 { margin-bottom: 1.75rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .flow ol { display: grid; gap: 3rem; counter-reset: shot; }
+  .flow figure { display: grid; gap: 1rem; margin: 0; align-items: center; }
+  .flow li { counter-increment: shot; }
+  .flow button { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+  .flow figcaption { color: var(--muted); max-width: 30rem; }
+  .flow figcaption::before { content: counter(shot, decimal-leading-zero); display: block; margin-bottom: .5rem; font: 500 .8rem "JetBrains Mono", ui-monospace, monospace; color: var(--blue); }
+
+  @media (min-width: 56rem) {
+    .intro-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; }
+    .flow figure { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem; }
+  }
+
+  :global(html.parallax) .summary-band > div { translate: 0 calc((1 - var(--in, 1)) * 2.5rem); opacity: var(--in, 1); }
+  :global(html.parallax) .flow .frame { translate: calc((1 - var(--in, 1)) * -3.5rem) 0; opacity: var(--in, 1); }
+  :global(html.parallax) .flow figcaption { translate: calc((1 - var(--in, 1)) * 3.5rem) 0; opacity: var(--in, 1); }
+  @media (max-width: 55.99rem) {
+    :global(html.parallax) .flow .frame, :global(html.parallax) .flow figcaption { translate: 0 calc((1 - var(--in, 1)) * 2rem); }
+  }
+</style>

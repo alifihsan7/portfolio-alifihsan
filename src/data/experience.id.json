@@ -5,7 +5,11 @@
       {
         "title": "Anggota",
         "kind": "Anggota lab",
-        "dates": "Okt 2025 – Sekarang"
+        "dates": "Okt 2025 – Sekarang",
+        "bullets": [
+          "Mendesain pengalaman pengguna dari awal sampai akhir untuk platform web.",
+          "Mengelola design system agar kerja tim efisien dan konsisten."
+        ]
       },
       {
         "title": "UI/UX Designer",
@@ -32,7 +36,8 @@
           "Mendesain sendiri semua layar Digi Money Manager di Figma, sistem keuangan proyek dengan lima peran pengguna yang menggantikan reimbursement lewat WhatsApp dan spreadsheet.",
           "Membangun modul front-end dan endpoint pendukung bersama anggota tim lain dengan Next.js, TypeScript, dan Tailwind CSS.",
           "Memperbaiki temuan QA di modul saya dan menulis buku panduan pengguna bersama tim.",
-          "Sistem ini dibangun tim berisi tujuh orang dan dipakai di perusahaan."
+          "Sistem ini dibangun tim berisi tujuh orang dan dipakai di perusahaan.",
+          "Bekerja dalam sprint Scrum dan melakukan QA manual pada fitur sebelum rilis."
         ]
       }
     ]
@@ -46,7 +51,8 @@
         "dates": "Des 2024 – Sep 2026",
         "bullets": [
           "Mengelola komunikasi, media, dan hubungan masyarakat.",
-          "Mengawasi tim media dan mengoordinasikan kerja sama antardivisi."
+          "Mengawasi tim media dan mengoordinasikan kerja sama antardivisi.",
+          "Mengelola akun media sosial organisasi, termasuk perencanaan, penjadwalan, dan publikasi konten."
         ]
       }
     ]
@@ -62,6 +68,28 @@
           "Mendesain media promosi (feed, story, banner) dari awal sampai jadi untuk acara besar organisasi.",
           "Bekerja sama dengan divisi acara untuk menerjemahkan konsep acara menjadi visual."
         ]
+      },
+      {
+        "title": "Staf Divisi Media, Fakultas Informatika (Generasi 11)",
+        "kind": "Organisasi",
+        "dates": "Jan 2024 – Jan 2025",
+        "bullets": [
+          "Membuat konten visual untuk mendukung branding komunitas.",
+          "Menjalankan rencana komunikasi digital yang meningkatkan partisipasi acara."
+        ]
+      }
+    ]
+  },
+  "Telkomsel": {
+    "note": "Virtuship · Remote",
+    "roles": [
+      {
+        "title": "Data Management Intern",
+        "dates": "Okt 2026 – Sekarang",
+        "bullets": [
+          "TODO: tambahkan apa yang saya kerjakan di peran ini."
+        ],
+        "kind": "Magang"
       }
     ]
   }

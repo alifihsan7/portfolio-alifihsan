@@ -15,7 +15,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       // /print is the layout used to export the PDF portfolio; keep it out of the sitemap.
-      filter: (page) => !page.includes("/print"),
+      // /work/ only forwards to the projects on the home page.
+      filter: (page) => !page.includes("/print") && !/\/work\/$/.test(page),
       i18n: { defaultLocale: "en", locales: { en: "en", id: "id" } },
     }),
   ],

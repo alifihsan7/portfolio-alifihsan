@@ -27,12 +27,13 @@ const personSchema = {
   "@type": "Person",
   name: "Alif Ihsan",
   url: siteUrl,
-  jobTitle: lang === "id" ? "Desainer UI/UX & Mahasiswa Informatika" : "UI/UX Designer & Informatics Student",
+  jobTitle: ["AI & Software Engineer", "UI/UX Designer"],
   description: description,
-  email: "mailto:aliffihsann@gmail.com",
+  email: "mailto:alifihsan077@gmail.com",
   sameAs: [
     "https://www.linkedin.com/in/alifihsan7/",
-    "https://github.com/alifihsan7"
+    "https://github.com/alifihsan7",
+    "https://www.instagram.com/alifihsan7/"
   ],
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -43,8 +44,11 @@ const personSchema = {
     name: "Advanced Software Engineering Laboratory"
   },
   knowsAbout: [
+    "Large language models",
+    "Multi-agent systems",
     "UI/UX Design",
-    "Frontend Development",
+    "Web Development",
+    "FastAPI",
     "TypeScript",
     "Python",
     "Figma"
@@ -65,7 +69,8 @@ const personSchema = {
     <link rel="alternate" hreflang="x-default" href={enUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0b1426" />
+    <meta name="theme-color" content="#fffefd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151521" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
@@ -88,7 +93,7 @@ const personSchema = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
     />
 
     <script is:inline>
@@ -102,9 +107,6 @@ const personSchema = {
   <body data-lang={lang} data-home={home}>
     <a class="skip" href="#main">{t.skip}</a>
     <div class="progress" aria-hidden="true"></div>
-    <div class="spot" aria-hidden="true"></div>
-    <div class="guides" aria-hidden="true"></div>
-    <div class="peek" aria-hidden="true"><img alt="" /></div>
 
     <header class="top">
       <div class="wrap">
@@ -129,6 +131,7 @@ const personSchema = {
       <footer>
         <span>© 2026 Alif Ihsan</span>
         <span>{t.location}</span>
+        <a class="foot-mail" href="mailto:alifihsan077@gmail.com">alifihsan077@gmail.com</a>
         <a class="to-top" href="#main">{t.toTop}</a>
       </footer>
     </main>

@@ -32,8 +32,7 @@ Member of the Advanced Software Engineering Laboratory (ASE Lab), Telkom Univers
 ## Contact
 
 - LinkedIn: [alifihsan7](https://www.linkedin.com/in/alifihsan7/)
-- Email: [aliffihsann@gmail.com](mailto:aliffihsann@gmail.com)
-- University email: [alifihsan@student.telkomuniversity.ac.id](mailto:alifihsan@student.telkomuniversity.ac.id)
+- Email: [alifihsan077@gmail.com](mailto:alifihsan077@gmail.com)
 
 ---
 

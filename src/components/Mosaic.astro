@@ -1,0 +1,67 @@
+---
+import { getProjects } from "../data";
+import { small } from "../data/images";
+import type { Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Decorative: every project here is also linked, with its name, in the project list below.
+const thumbs = getProjects(lang).map((p) => p.assets?.[0]).filter(Boolean) as string[];
+const shots = [...thumbs, "/img/tillfold-app-reports.webp", "/img/wealthwise-dashboard.webp"];
+const columns = [0, 1, 2].map((c) => shots.filter((_, i) => i % 3 === c));
+---
+
+<div class="mosaic" aria-hidden="true">
+  <div class="wall">
+    {columns.map((column, c) => (
+      <div class="col">
+        {column.map((src, i) => (
+          <img
+            src={small(src)}
+            alt=""
+            width="1200"
+            height="750"
+            loading="eager"
+            fetchpriority={c === 0 && i === 1 ? "high" : undefined}
+          />
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .mosaic {
+    position: relative; height: 18rem; margin-inline: -1.25rem; overflow: hidden; pointer-events: none;
+    order: 2; perspective: 1100px;
+    mask-image: linear-gradient(180deg, transparent, #000 16%, #000 82%, transparent);
+  }
+  .wall {
+    position: absolute; left: 50%; top: 50%; width: 52rem;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; align-items: center;
+    transform:
+      translate(-50%, -50%)
+      rotateX(calc(20deg - var(--u, 0) * 17deg))
+      rotateY(calc(-22deg + var(--u, 0) * 19deg))
+      rotateZ(calc(-11deg + var(--u, 0) * 7deg));
+  }
+  .col { display: grid; gap: .85rem; }
+  .col:nth-child(1) { translate: 0 calc(var(--u, 0) * -11rem); }
+  .col:nth-child(2) { translate: 0 calc(-3rem + var(--u, 0) * 13rem); }
+  .col:nth-child(3) { translate: 0 calc(2rem - var(--u, 0) * 13rem); }
+  img {
+    width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--bg-soft);
+    box-shadow: 0 18px 36px -22px rgb(35 27 60 / .45);
+  }
+  @media (min-width: 64rem) {
+    .mosaic {
+      position: absolute; inset: 0 calc(36rem - 50vw) 0 46%; height: auto; margin: 0;
+      mask-image: linear-gradient(90deg, transparent, #000 18%), linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+      mask-composite: intersect;
+    }
+    .wall { width: 60rem; left: 56%; gap: 1.1rem; }
+    .col { gap: 1.1rem; }
+  }
+</style>

@@ -2,6 +2,26 @@
   "monthsTotal": 34,
   "orgs": [
     {
+      "name": "Telkomsel",
+      "short": "Telkomsel",
+      "note": "Virtuship · Remote",
+      "roles": [
+        {
+          "title": "Data Management Intern",
+          "kind": "Internship",
+          "dates": "Oct 2026 – Present",
+          "span": [
+            33,
+            33
+          ],
+          "work": true,
+          "bullets": [
+            "TODO: add what I do in this role."
+          ]
+        }
+      ]
+    },
+    {
       "name": "Advanced Software Engineering Laboratory",
       "short": "ASE Lab",
       "note": "Telkom University",
@@ -15,7 +35,10 @@
             33
           ],
           "work": true,
-          "bullets": []
+          "bullets": [
+            "Designed end-to-end user experiences for web platforms.",
+            "Managed design systems to keep the team efficient and consistent."
+          ]
         },
         {
           "title": "UI/UX Designer",
@@ -56,7 +79,8 @@
             "Designed all screens in Figma on my own for Digi Money Manager, a project finance system with five user roles that replaced reimbursements handled over WhatsApp and spreadsheets.",
             "Built front-end modules and supporting endpoints together with other team members, using Next.js, TypeScript and Tailwind CSS.",
             "Fixed QA findings in my modules and wrote the user manual with the team.",
-            "The system was built by a team of seven and is in use at the company."
+            "The system was built by a team of seven and is in use at the company.",
+            "Worked in Scrum sprints and ran manual QA on features before release."
           ],
           "used": "Figma, Next.js, TypeScript, Tailwind CSS",
           "project": "digi-money-manager"
@@ -79,7 +103,8 @@
           "work": false,
           "bullets": [
             "Managed communication, media and public relations.",
-            "Supervised the media team and coordinated collaboration across divisions."
+            "Supervised the media team and coordinated collaboration across divisions.",
+            "Managed the organization's social media accounts, including content planning, scheduling and publishing."
           ]
         }
       ]
@@ -103,6 +128,21 @@
             "Worked with event divisions to turn event concepts into visuals."
           ],
           "used": "Canva, Figma"
+        },
+        {
+          "title": "Media Division Staff, Faculty of Informatics (11th Gen)",
+          "kind": "Organization",
+          "dates": "Jan 2024 – Jan 2025",
+          "span": [
+            0,
+            0
+          ],
+          "work": false,
+          "bullets": [
+            "Produced visual content to support the community's branding.",
+            "Carried out digital communication plans that increased event participation."
+          ],
+          "used": "Canva, Adobe Illustrator"
         }
       ]
     }

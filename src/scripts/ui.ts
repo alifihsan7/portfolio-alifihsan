@@ -1,4 +1,7 @@
 /* Progressive enhancement: the site reads fine without any of this. */
+import { makeFacets, matches, readItem } from "./facets";
+import { startParallax } from "./parallax";
+
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 
@@ -49,94 +52,328 @@ const io = new IntersectionObserver((entries) => {
     io.unobserve(el);
   }
 }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-$$(".reveal, .chart").forEach((el) => io.observe(el));
+$$(".reveal").forEach((el) => io.observe(el));
 
-/* Cursor spotlight (fine pointers only) */
-const spot = $(".spot");
-if (spot && finePointer && !reduced) {
-  addEventListener("pointermove", (e) => {
-    spot.style.setProperty("--sx", e.clientX + "px");
-    spot.style.setProperty("--sy", e.clientY + "px");
-    spot.classList.add("on");
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => spot.classList.remove("on"));
-}
-
-
-/* Hero: the stack tilts in 3D toward the pointer, and the buttons lean toward it */
-const heroEl = $<HTMLElement>("[data-hero]");
-const deckEl = $<HTMLElement>(".deck");
-if (heroEl && finePointer && !reduced) {
-  if (deckEl) {
-    heroEl.addEventListener("pointermove", (e) => {
-      const r = heroEl.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      deckEl.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
-      deckEl.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
-    });
-    heroEl.addEventListener("pointerleave", () => {
-      deckEl.style.setProperty("--ry", "0deg");
-      deckEl.style.setProperty("--rx", "0deg");
-    });
-  }
-  $$<HTMLElement>(".hero .btn").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) / r.width;
-      const y = (e.clientY - r.top - r.height / 2) / r.height;
-      btn.style.transform = "translate(" + (x * 12).toFixed(1) + "px, " + (y * 9).toFixed(1) + "px)";
-    });
-    btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
-  });
-}
-
-/* Work rows: a preview follows the pointer */
-const peek = $<HTMLElement>(".peek");
-if (peek && finePointer && !reduced && matchMedia("(min-width: 48rem)").matches) {
-  const pimg = $<HTMLImageElement>("img", peek)!;
-  let tx = 0, ty = 0, x = 0, y = 0, active = false, raf = 0;
-  const loop = () => {
-    x += (tx - x) * 0.16;
-    y += (ty - y) * 0.16;
-    const w = peek.offsetWidth, h = peek.offsetHeight;
-    const left = tx > innerWidth * 0.6 ? x - w - 28 : x + 28;
-    const tilt = Math.max(-7, Math.min(7, (tx - x) * 0.06));
-    peek.style.transform = `translate3d(${left.toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
-    raf = active || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
+/* Hero mosaic: --u goes from 0 to 1 as the hero scrolls away. The page itself scrolls normally. */
+const hero = $<HTMLElement>("[data-hero]");
+if (hero && !reduced) {
+  const unfurl = () => {
+    const u = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1)));
+    hero.style.setProperty("--u", u.toFixed(3));
   };
-  $$<HTMLElement>(".row[data-peek]").forEach((row) => {
-    row.addEventListener("pointerenter", (e) => {
-      pimg.src = row.dataset.peek || "";
-      if (!active) { x = tx = e.clientX; y = ty = e.clientY; }
-      active = true;
-      peek.classList.add("on");
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    row.addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
-    row.addEventListener("pointerleave", () => { active = false; peek.classList.remove("on"); });
+  addEventListener("scroll", unfurl, { passive: true });
+  unfurl();
+}
+
+/* Project gallery: two rows drift in opposite directions. It waits while someone points at a card,
+   tabs into it or swipes it, and it stops entirely with the pause button or reduced motion. */
+const gallery = $<HTMLElement>("[data-gallery]");
+const motionBtn = $<HTMLButtonElement>("[data-motion]");
+if (gallery && motionBtn && !reduced) {
+  motionBtn.hidden = false;
+  type Track = { lane: HTMLElement; dir: number; pos: number; resumeAt: number };
+  const known = new WeakMap<HTMLElement, Track>();
+  const tracks = () => $$<HTMLElement>(".lane-strip", gallery).map((lane, i) => {
+    let track = known.get(lane);
+    if (!track) known.set(lane, (track = { lane, dir: i % 2 ? -1 : 1, pos: -1, resumeAt: 0 }));
+    return track;
+  });
+  let paused = false, visible = false, last = 0, raf = 0;
+  const tick = (now: number) => {
+    const elapsed = last ? Math.min(now - last, 48) : 0;
+    last = now;
+    // Only a card under the mouse holds the rows. The gaps around the cards do not.
+    const onCard = finePointer && !!gallery.querySelector(".group a:hover");
+    for (const t of tracks()) {
+      const period = (t.lane.firstElementChild as HTMLElement).offsetWidth;
+      if (!period) continue;
+      if (t.pos < 0) { t.pos = t.dir > 0 ? 0 : period; t.lane.scrollLeft = t.pos; }
+      // A scroll the loop did not make came from the visitor: follow it, then wait.
+      if (Math.abs(t.lane.scrollLeft - t.pos) > 2) { t.pos = t.lane.scrollLeft; t.resumeAt = now + 1500; }
+      if (now < t.resumeAt || onCard || gallery.matches(":focus-within")) continue;
+      t.pos = (t.pos + t.dir * elapsed * 0.03 + period) % period;
+      t.lane.scrollLeft = t.pos;
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  const sync = () => {
+    cancelAnimationFrame(raf);
+    last = 0;
+    if (visible && !paused) raf = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(gallery);
+  motionBtn.addEventListener("click", () => {
+    paused = !paused;
+    motionBtn.textContent = (paused ? motionBtn.dataset.resume : motionBtn.dataset.pause) || "";
+    sync();
   });
 }
 
-/* Hero role text: types out the focus areas, then loops */
-const role = $<HTMLElement>("[data-typed]");
-if (role) {
-  const words = (role.dataset.typed || "").split("|").filter(Boolean);
-  const out = $<HTMLElement>(".t", role);
-  if (out && words.length && !reduced) {
-    let w = 0, i = 0, del = false;
-    const step = () => {
-      const word = words[w];
-      i += del ? -1 : 1;
-      out.textContent = word.slice(0, i);
-      let wait = del ? 35 : 75;
-      if (!del && i === word.length) { del = true; wait = 1600; }
-      else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 350; }
-      setTimeout(step, wait);
-    };
-    step();
-  }
+
+/* 3D view: the projects stand in a circle. Nothing turns until the visitor drags, presses an arrow or picks a card. */
+const ringRoot = $<HTMLElement>("[data-ring]");
+const makeRing = (root: HTMLElement) => {
+  const SLOTS = 9;
+  const stage = $<HTMLElement>("[data-stage]", root)!;
+  const ring = $<HTMLElement>("[data-ring-items]", root)!;
+  const all = $$<HTMLElement>("li", ring);
+  let items = all, turn = 0, drag = 0, startX = 0, pressed = false, moved = false, radius = 0;
+  const index = () => ((turn % items.length) + items.length) % items.length;
+  const draw = () => {
+    if (root.hidden) return;
+    const n = items.length;
+    /* From eight cards up they close a full circle. With fewer, a full circle would push the neighbours behind
+       the viewer, so the angle between cards stays fixed and they form an arc around the front one. */
+    const arc = n < SLOTS - 1;
+    const step = 360 / (arc ? SLOTS : n);
+    const width = all.find((li) => !li.hidden)?.offsetWidth || 400;
+    // The extra gap leaves room for the enlarged front card.
+    radius = Math.round((width / 2 + width * 0.2) / Math.tan(Math.PI / (arc ? SLOTS : n)));
+    const angle = arc ? 0 : -turn * step + drag;
+    const zoom = Number(getComputedStyle(stage).getPropertyValue("--zoom")) || 1;
+    const depth = parseFloat(getComputedStyle(stage).perspective) || 1600;
+    const lift = Math.round(depth * (1 - 1 / zoom));
+    ring.style.transform = `translateZ(${-radius}px) rotateY(${angle}deg)`;
+    items.forEach((li, i) => {
+      // Places from the front: negative is left, positive is right.
+      let place = (((i - index()) % n) + n) % n;
+      if (place > n / 2) place -= n;
+      const own = arc ? place * step + drag : i * step;
+      const away = Math.abs(((((own + angle) % 360) + 540) % 360) - 180);
+      const front = i === index();
+      // In an arc a card can wrap from one end to the other. It reappears there instead of sweeping across the front.
+      const wrapped = arc && li.dataset.place !== undefined && Math.abs(place - Number(li.dataset.place)) > 1 && Math.sign(place) !== Math.sign(Number(li.dataset.place));
+      if (arc) li.dataset.place = String(place);
+      else delete li.dataset.place;
+      if (wrapped) li.style.transition = "none";
+      // The front card steps toward the viewer and perspective enlarges it. Scaling it instead left it clipped.
+      li.style.transform = `rotateY(${own}deg) translateZ(${radius + (front ? lift : 0)}px)`;
+      li.style.visibility = away > 95 ? "hidden" : "visible";
+      li.classList.toggle("front", front);
+      const opacity = away < step / 2 ? 1 : away < step * 1.5 ? 0.75 : 0.45;
+      li.style.opacity = String(opacity);
+      if (wrapped) {
+        void li.offsetWidth; // apply the jump before easing comes back
+        li.style.removeProperty("transition");
+        if (!reduced) li.animate([{ opacity: 0 }, { opacity }], 450);
+      }
+      li.querySelector("a")!.tabIndex = front ? 0 : -1;
+    });
+    const name = $("[data-ring-name]", root)!;
+    const current = items[index()].dataset.name || "";
+    if (name.textContent !== current) name.textContent = current;
+    // Cards differ a little in height: give them all the tallest one's, then size the stage around the front card.
+    all.forEach((li) => { li.querySelector("a")!.style.minHeight = ""; });
+    const tallest = Math.max(...items.map((li) => li.offsetHeight));
+    items.forEach((li) => { li.querySelector("a")!.style.minHeight = tallest + "px"; });
+    stage.style.height = Math.ceil(tallest * zoom) + 56 + "px";
+  };
+  const go = (by: number) => { turn += by; draw(); };
+  const bring = (i: number) => {
+    let by = (i - index() + items.length) % items.length;
+    if (by > items.length / 2) by -= items.length;
+    go(by);
+  };
+  $("[data-ring-prev]", root)?.addEventListener("click", () => go(-1));
+  $("[data-ring-next]", root)?.addEventListener("click", () => go(1));
+  stage.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    go(e.key === "ArrowLeft" ? -1 : 1);
+    stage.focus({ preventScroll: true });
+  });
+  // A click on a side card turns it to the front. A click on the front card opens it.
+  all.forEach((li) => li.querySelector("a")!.addEventListener("click", (e) => {
+    if (moved && e.detail !== 0) { e.preventDefault(); return; }
+    const i = items.indexOf(li);
+    if (i !== index()) { e.preventDefault(); bring(i); }
+  }));
+  stage.addEventListener("pointerdown", (e) => { if (e.button === 0) { pressed = true; moved = false; startX = e.clientX; } });
+  stage.addEventListener("pointermove", (e) => {
+    if (!pressed) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) { moved = true; stage.setPointerCapture(e.pointerId); stage.classList.add("dragging"); }
+    if (moved) { drag = dx * 0.18; draw(); }
+  });
+  const release = () => {
+    if (!pressed) return;
+    pressed = false;
+    stage.classList.remove("dragging");
+    if (moved) { turn -= Math.round(drag / (360 / Math.max(items.length, SLOTS))); drag = 0; draw(); }
+  };
+  stage.addEventListener("pointerup", release);
+  stage.addEventListener("pointercancel", release);
+  stage.addEventListener("pointerleave", () => { if (!moved) pressed = false; });
+  addEventListener("resize", draw, { passive: true });
+  return {
+    draw,
+    setItems(ids: Set<string>) {
+      all.forEach((li) => { li.hidden = !ids.has(li.dataset.id || ""); });
+      items = all.filter((li) => !li.hidden);
+      all.forEach((li) => { delete li.dataset.place; li.classList.remove("front"); });
+      turn = 0;
+      $$<HTMLButtonElement>("[data-ring-prev], [data-ring-next]", root).forEach((b) => { b.disabled = items.length < 2; });
+      draw();
+    },
+  };
+};
+const ringView = ringRoot ? makeRing(ringRoot) : null;
+const syncPause = () => {
+  const button = $<HTMLButtonElement>("[data-motion]");
+  if (button) button.hidden = reduced || !ringRoot?.hidden || !$("[data-gallery] .lane-strip");
+};
+
+/* Home: the visitor chooses between the two slow rows and the 3D circle. The choice is remembered. */
+const views = $<HTMLElement>("[data-views]");
+if (views && ringRoot && ringView) {
+  views.hidden = false;
+  const buttons = $$<HTMLButtonElement>("button[data-view]", views);
+  const rows = $<HTMLElement>("[data-gallery]")!;
+  const pause = $<HTMLButtonElement>("[data-motion]");
+  const apply = (ringOn: boolean) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.view === "ring") === ringOn)));
+    rows.hidden = ringOn;
+    ringRoot.hidden = !ringOn;
+    syncPause();
+    if (ringOn) ringView.draw();
+  };
+
+  /* Smart animate: a project's card in one view gets the same transition name as its card in
+     the other, so the browser moves and resizes it from one place to the other. Everything else cross-fades. */
+  const pictures = (ringOn: boolean) => {
+    const links = ringOn
+      ? $$<HTMLAnchorElement>("li", ringRoot).filter((li) => !li.hidden && li.style.visibility !== "hidden").map((li) => $<HTMLAnchorElement>("a", li)!)
+      : $$<HTMLAnchorElement>("li a", rows);
+    // The rows repeat each project to loop, and a name may be used once: keep the copy nearest the middle of the screen.
+    const best = new Map<string, { el: HTMLElement; distance: number }>();
+    for (const link of links) {
+      const el = link;
+      const r = el.getBoundingClientRect();
+      if (r.right < 0 || r.left > innerWidth || r.bottom < 0 || r.top > innerHeight) continue;
+      const id = link.pathname.split("/").filter(Boolean).pop()!;
+      const distance = Math.abs(r.left + r.width / 2 - innerWidth / 2);
+      const held = best.get(id);
+      if (!held || distance < held.distance) best.set(id, { el, distance });
+    }
+    return best;
+  };
+  const named = new Set<HTMLElement>();
+  const unname = () => { named.forEach((el) => el.style.removeProperty("view-transition-name")); named.clear(); };
+  const name = (ringOn: boolean) => pictures(ringOn).forEach(({ el }, id) => {
+    el.style.setProperty("view-transition-name", "shot-" + id);
+    named.add(el);
+  });
+  let latest = 0;
+  const animate = (ringOn: boolean) => {
+    const doc = document as Document & { startViewTransition?: (update: () => Promise<void>) => { finished: Promise<void>; ready: Promise<void> } };
+    if (reduced || !doc.startViewTransition || ringRoot.hidden !== ringOn) return apply(ringOn);
+    const run = ++latest;
+    const root = document.documentElement;
+    root.classList.add("switching");
+    unname();
+    name(!ringOn);
+    const transition = doc.startViewTransition(async () => {
+      unname();
+      // The ring's own easing waits, so the browser measures where each picture ends up.
+      ringRoot.classList.add("instant");
+      apply(ringOn);
+      name(ringOn);
+      // Pictures in the view that was hidden may not be decoded yet. Wait briefly so they do not arrive blank.
+      const loading = [...named].flatMap((el) => $$<HTMLImageElement>("img", el)).map((img) => {
+        img.loading = "eager";
+        return img.decode().catch(() => {});
+      });
+      await Promise.race([Promise.all(loading), new Promise((done) => setTimeout(done, 400))]);
+    });
+    // A quick second click skips the running transition; only the newest one cleans up.
+    transition.ready.catch(() => {});
+    transition.finished.catch(() => {}).finally(() => {
+      if (run !== latest) return;
+      unname();
+      root.classList.remove("switching");
+      ringRoot.classList.remove("instant");
+    });
+  };
+  const pick = (view: string) => {
+    animate(view === "ring");
+    try { localStorage.setItem("view", view === "ring" ? "ring" : "rows"); } catch { /* storage may be blocked */ }
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => pick(b.dataset.view!)));
+  let saved: string | null = null;
+  try { saved = localStorage.getItem("view"); } catch { /* storage may be blocked */ }
+  if (saved === "ring") apply(true);
 }
+
+/* Home: the filters above the cards. */
+const homeFacets = $<HTMLElement>("[data-facets]");
+const board = $<HTMLElement>("[data-gallery]");
+if (homeFacets && board) {
+  homeFacets.hidden = false;
+  /* Rows hold each card several times so they can loop; keep one original of each, in project order. */
+  const cards = $$<HTMLElement>(".group:not(.copy) li", board).map((li) => ({ li, id: li.dataset.id!, ...readItem(li) }));
+  const DRIFT_FROM = 7;
+  let showing = cards.map((c) => c.id).join();
+  const build = (list: typeof cards) => {
+    const drifts = list.length >= DRIFT_FROM;
+    const shell = $<HTMLTemplateElement>(`template[data-shell="${drifts ? "drift" : "still"}"]`)!;
+    const set = (shell.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+    const lane = set.firstElementChild as HTMLElement;
+    const group = lane.firstElementChild as HTMLElement;
+    group.remove();
+    const half = Math.ceil(list.length / 2);
+    const parts = drifts ? [list.slice(0, half), list.slice(half)] : [list];
+    parts.forEach((part, row) => {
+      const strip = row === 0 ? lane : (set.appendChild(lane.cloneNode(false)) as HTMLElement);
+      for (let copy = 0; copy < (drifts ? 4 : 1); copy++) {
+        const ul = group.cloneNode(false) as HTMLElement;
+        if (copy) { ul.classList.add("copy"); ul.setAttribute("aria-hidden", "true"); }
+        part.forEach((card) => {
+          const li = card.li.cloneNode(true) as HTMLElement;
+          const link = li.querySelector("a")!;
+          link.style.removeProperty("view-transition-name");
+          if (copy) link.tabIndex = -1;
+          else link.removeAttribute("tabindex");
+          ul.appendChild(li);
+        });
+        strip.appendChild(ul);
+      }
+    });
+    board.replaceChildren(set);
+  };
+  const facets = makeFacets(homeFacets, cards, $("[data-quick-status]"), (state) => {
+    const list = cards.filter((card) => matches(card, state));
+    const ids = list.map((card) => card.id);
+    if (ids.join() === showing) return;
+    showing = ids.join();
+    build(list);
+    ringView?.setItems(new Set(ids));
+    syncPause();
+  });
+  if (facets.fromAddress) homeFacets.scrollIntoView({ behavior: "auto" });
+}
+
+startParallax();
+
+
+/* Smart animate into a project page: the card being opened takes the name the page's main picture already has,
+   so supporting browsers grow one into the other. Only one element may hold a name, so it is set on click. */
+let opening: HTMLElement | null = null;
+const releaseOpening = () => { opening?.style.removeProperty("view-transition-name"); opening = null; };
+addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || reduced) return;
+  const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+  if (!link || link.target) return;
+  const card = link.closest<HTMLElement>("[data-gallery] li, [data-ring-items] li");
+  if (!card) return;
+  const id = link.pathname.match(/\/work\/([^/]+)\/?$/)?.[1];
+  if (!id) return;
+  releaseOpening();
+  opening = link;
+  opening?.style.setProperty("view-transition-name", "hero-" + id);
+});
+// Coming back from the browser's page cache must not leave the name behind.
+addEventListener("pageshow", releaseOpening);
+
 
 /* Active nav link while scrolling the home page */
 const navLinks = $$<HTMLAnchorElement>("[data-nav]");
@@ -155,101 +392,6 @@ if (location.pathname === homePath && sections.length) {
     }
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach((s) => nav.observe(s));
-}
-
-/* Work filters: show matching rows, renumber them, and replay a short entrance */
-const chips = $$<HTMLButtonElement>(".chip[data-c]");
-const rowsAll = $$<HTMLElement>(".row[data-cats]");
-const status = $<HTMLElement>("[data-filter-status]");
-const applyFilter = (cat: string) => {
-  chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.c === cat)));
-  let shown = 0;
-  rowsAll.forEach((row) => {
-    const match = cat === "All" || (row.dataset.cats || "").split("|").includes(cat);
-    row.hidden = !match;
-    if (!match) return;
-    row.classList.add("is-in", "settled");
-    const num = $<HTMLElement>(".r-num", row);
-    if (num) num.textContent = String(shown + 1).padStart(2, "0");
-    if (!reduced) {
-      row.style.setProperty("--k", String(shown));
-      row.classList.remove("pop");
-      void row.offsetWidth; // restart the animation
-      row.classList.add("pop");
-    }
-    shown++;
-  });
-  if (status) {
-    const d = status.dataset;
-    const unit = (shown === 1 ? d.one : d.many) || "";
-    const label = chips.find((c) => c.dataset.c === cat)?.dataset.label || cat;
-    status.textContent = (cat === "All" ? d.all || "" : d.some || "")
-      .replace("{n}", String(shown)).replace("{cat}", label).replace("{unit}", unit);
-  }
-};
-chips.forEach((chip) => chip.addEventListener("click", () => applyFilter(chip.dataset.c || "All")));
-
-/* Timeline lanes and experience rows highlight each other */
-const setOrg = (id: string, on: boolean) => {
-  $$(`[data-org="${id}"]`).forEach((el) => el.classList.toggle("hl", on));
-};
-$$<HTMLElement>(".lane, .org").forEach((el) => {
-  const id = el.dataset.org || "";
-  el.addEventListener("pointerenter", () => setOrg(id, true));
-  el.addEventListener("pointerleave", () => setOrg(id, false));
-  el.addEventListener("focusin", () => setOrg(id, true));
-  el.addEventListener("focusout", () => setOrg(id, false));
-});
-$$<HTMLElement>(".lane").forEach((lane) => lane.addEventListener("click", () => {
-  const org = document.getElementById("org-" + lane.dataset.org);
-  if (org instanceof HTMLDetailsElement) org.open = true;
-  org?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-}));
-
-/* Experience: expand or collapse every organization */
-const orgs = $$<HTMLDetailsElement>("details.org");
-const allBtn = $<HTMLButtonElement>("[data-org-all]");
-const syncAll = () => {
-  if (!allBtn) return;
-  const everyOpen = orgs.every((o) => o.open);
-  allBtn.textContent = (everyOpen ? allBtn.dataset.collapse : allBtn.dataset.expand) || "";
-  allBtn.setAttribute("aria-pressed", String(everyOpen));
-};
-allBtn?.addEventListener("click", () => {
-  const open = !orgs.every((o) => o.open);
-  orgs.forEach((o) => { o.open = open; });
-  syncAll();
-});
-orgs.forEach((o) => o.addEventListener("toggle", syncAll));
-syncAll();
-
-/* Hero showcase: the front screen goes to the back every few seconds */
-const showcase = $<HTMLElement>("[data-showcase]");
-if (showcase) {
-  const cards = $$<HTMLAnchorElement>(".s", showcase);
-  const dots = $$<HTMLElement>(".dots i", showcase);
-  const label = $<HTMLElement>("[data-showcase-name]", showcase);
-  const n = cards.length;
-  let cur = 0, timer = 0;
-  const caption = (i: number) => { if (label) label.textContent = String(i + 1).padStart(2, "0") + " · " + (cards[i].dataset.name || ""); };
-  const show = (to: number) => {
-    cur = (to + n) % n;
-    cards.forEach((a, i) => {
-      const pos = (i - cur + n) % n;
-      a.style.setProperty("--pos", String(Math.min(pos, 3)));
-      a.tabIndex = pos === 0 ? 0 : -1;
-    });
-    dots.forEach((d, i) => d.classList.toggle("on", i === cur));
-    caption(cur);
-  };
-  const play = () => { if (!reduced && n > 1) timer = window.setInterval(() => show(cur + 1), 4200); };
-  const stop = () => window.clearInterval(timer);
-  play();
-  showcase.addEventListener("pointerenter", stop);
-  showcase.addEventListener("pointerleave", () => { stop(); play(); caption(cur); });
-  showcase.addEventListener("focusin", stop);
-  showcase.addEventListener("focusout", () => { stop(); play(); });
-  cards.forEach((a, i) => a.addEventListener("pointerenter", () => caption(i)));
 }
 
 /* Lightbox for project galleries */
@@ -276,3 +418,8 @@ if (dlg && zooms.length) {
     if (e.key === "ArrowRight") show(idx + 1);
   });
 }
+
+$<HTMLAnchorElement>("[data-lang-switch]")?.addEventListener("click", (e) => {
+  const a = e.currentTarget as HTMLAnchorElement;
+  a.search = location.search;
+});

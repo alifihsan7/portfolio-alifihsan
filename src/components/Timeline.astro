@@ -6,88 +6,90 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const projects = getProjects(lang);
-const { monthsTotal, orgs } = getExperience(lang);
-const pct = (n: number) => `${((n / monthsTotal) * 100).toFixed(3)}%`;
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-const ticks: [string, number][] = [["2024", 0], ["2025", 12], ["2026", 24]];
+const { orgs } = getExperience(lang);
+// Initials stand in for portraits; no organisation logos are used.
+const initials: Record<string, string> = { Telkomsel: "T", "ASE Lab": "AS", Metanouva: "M", "IMK Bandung": "IB", "Al-Fath": "AF" };
+// Plate colour and tilt, one pair per card.
+const looks = [
+  ["-8deg", "repeating-linear-gradient(35deg, #e7dff7 0 9px, #dcd2f0 9px 11px)"],
+  ["6deg", "#f4d9e0"],
+  ["-5deg", "#f1e6d1"],
+  ["8deg", "repeating-linear-gradient(-35deg, #f4ecbf 0 9px, #eae0a9 9px 11px)"],
+  ["-6deg", "#d8e6f8"],
+];
+// Notes still marked TODO in the data are not published.
+const written = (bullets: string[]) => bullets.filter((b) => !b.startsWith("TODO"));
 ---
 
-<div class="chart" aria-hidden="true">
-  <div class="chart-in">
-    <div class="axis">
-      <span></span>
-      <div class="axis-track">
-        {ticks.map(([y, i]) => <span class="tick" style={`left:${pct(i)}`}>{y}</span>)}
-      </div>
-    </div>
-    {orgs.map((o, oi) => (
-      <div class="lane" data-org={slug(o.short)}>
-        <span class="lane-name">{o.short}</span>
-        <div class="track">
-          {o.roles.map((r) => (
-            <span
-              class={`bar ${r.work ? "work" : ""}`}
-              style={`--l:${pct(r.span[0])};--w:${pct(r.span[1] - r.span[0] + 1)};--i:${oi}`}
-              title={`${r.title}, ${r.dates}`}
-            />
-          ))}
-        </div>
-      </div>
-    ))}
-    <div class="legend">
-      <span><i style="background:var(--accent)"></i>{t.legendWork}</span>
-      <span><i style="background:var(--bar-org)"></i>{t.legendOrg}</span>
-    </div>
-  </div>
-</div>
-
-<div class="org-tools">
-  <button class="chip" type="button" data-org-all aria-pressed="false" data-expand={t.expandAll} data-collapse={t.collapseAll}>{t.expandAll}</button>
-</div>
-
-<div>
-  {orgs.map((o, oi) => (
-    <details
-      class="org reveal"
-      id={`org-${slug(o.short)}`}
-      data-org={slug(o.short)}
-      style={`--d:${oi % 2}`}
-      open={o.roles.some((r) => r.work)}
-    >
-      <summary>
-        <span class="org-head">
-          <span class="org-name">{o.name}</span>
-          <span class="org-note">{o.note}</span>
+<ol class="journey">
+  {orgs.map((o, i) => (
+    <li class="stop" data-scene="experience" style={`--tilt: ${looks[i % looks.length][0]}; --plate: ${looks[i % looks.length][1]}`}>
+      <div class="plate" aria-hidden="true">
+        <span class="back-plate"></span>
+        <span class="paper">
+          <span class="avatar">{initials[o.short] ?? o.short[0]}</span>
+          <strong>{o.short}</strong>
         </span>
-        <span class="org-roles">
-          {o.roles.map((r) => (
-            <span class="org-role-line"><span>{r.title}</span><span class="dates">{r.dates}</span></span>
-          ))}
-        </span>
-        <span class="chev" aria-hidden="true"></span>
-      </summary>
-      <div class="org-body">
-        <div class="roles">
-          {o.roles.map((r) => {
-            const proj = "project" in r && r.project ? projects.find((p) => p.id === r.project) : undefined;
-            return (
-              <div class="role">
-                <div class="role-top">
-                  <h3>{r.title}</h3>
-                  <span class="dates">{r.dates}</span>
-                </div>
-                <div class="tag">{r.kind}</div>
-                {r.bullets.length > 0 && <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul>}
-                {"honor" in r && r.honor && <p class="honor">{r.honor}</p>}
-                {"used" in r && r.used && <p class="used">{t.tools}{r.used}</p>}
-                {proj && (
-                  <p class="used"><a class="projlink" href={href(lang, `/work/${proj.id}`)}>{t.viewProject}{proj.name} →</a></p>
-                )}
-              </div>
-            );
-          })}
-        </div>
       </div>
-    </details>
+      <div class="about-stop">
+        <h3>{o.name}</h3>
+        <p class="muted">{o.note}</p>
+        {o.roles.map((r) => {
+          const proj = "project" in r && r.project ? projects.find((p) => p.id === r.project) : undefined;
+          const bullets = written(r.bullets);
+          return (
+            <div class="role">
+              <h4>{r.title}</h4>
+              <p class="muted">{r.dates}, {r.kind}</p>
+              {bullets.length > 0 && <ul>{bullets.map((b) => <li>{b}</li>)}</ul>}
+              {"honor" in r && r.honor && <p class="honor">{r.honor}</p>}
+              {"used" in r && r.used && <p class="muted">{t.tools}{r.used}</p>}
+              {proj && <p><a class="projlink" href={href(lang, `/work/${proj.id}`)}>{t.viewProject}{proj.name}</a></p>}
+            </div>
+          );
+        })}
+      </div>
+    </li>
   ))}
-</div>
+</ol>
+
+<style>
+  .journey { position: relative; isolation: isolate; list-style: none; margin: 0 auto; padding: 0; max-width: 62rem; display: grid; gap: 3.5rem; }
+  .stop { display: grid; gap: 1.5rem; min-width: 0; }
+  .plate { position: relative; width: min(11rem, 55%); aspect-ratio: 1; justify-self: center; }
+  .back-plate { position: absolute; inset: 0; border-radius: 28%; rotate: var(--tilt); background: var(--plate); transition: rotate .35s var(--ease); }
+  /* The white card keeps dark text in both themes. */
+  .paper { position: absolute; inset: 9% 10%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: .35rem; border-radius: 17px; background: #fffefa; color: #252336; text-align: center; box-shadow: 0 8px 18px rgb(54 40 56 / .1); }
+  .avatar { display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--plate); font-weight: 800; font-size: 1.1rem; }
+  .paper strong { font-size: .86rem; line-height: 1.3; }
+  @media (hover: hover) { .stop:hover .back-plate { rotate: calc(var(--tilt) * -1); } }
+
+  .about-stop { min-width: 0; overflow-wrap: anywhere; }
+  h3 { font-size: 1.3rem; }
+  h4 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
+  p { margin: 0; }
+  .muted { margin-top: .2rem; font-size: .87rem; color: var(--muted); }
+  .role { display: grid; gap: .45rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  .role ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .95rem; }
+  .honor { font-weight: 700; font-size: .95rem; }
+  .projlink { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; font-size: .92rem; color: var(--blue); }
+
+  /* Wide screens: plate on the left, words on the right, with one thread running down through the plates. */
+  @media (min-width: 48rem) {
+    .journey::before {
+      content: ""; position: absolute; z-index: -1; top: 1rem; bottom: 1rem; left: 4.5rem; width: 4rem;
+      background: color-mix(in srgb, var(--blue) 32%, var(--bg));
+      /* A repeating S-curve, 1.5px wide. */
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 240'%3E%3Cpath d='M32 0 C72 60 -8 180 32 240' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center top / 4rem 15rem repeat-y;
+    }
+    .stop { grid-template-columns: 13rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+    .plate { width: 100%; }
+  }
+
+  :global(html.parallax) .stop .plate { translate: calc((1 - var(--in, 1)) * -5rem) 0; scale: calc(.78 + var(--in, 1) * .22); opacity: var(--in, 1); }
+  :global(html.parallax) .stop .back-plate { transform: rotate(calc((1 - var(--in, 1)) * 28deg)); }
+  :global(html.parallax) .stop .about-stop { translate: calc((1 - var(--in, 1)) * 4rem) 0; opacity: var(--in, 1); }
+  @media (max-width: 47.99rem) {
+    :global(html.parallax) .stop .plate, :global(html.parallax) .stop .about-stop { translate: 0 calc((1 - var(--in, 1)) * 2.5rem); }
+  }
+</style>
