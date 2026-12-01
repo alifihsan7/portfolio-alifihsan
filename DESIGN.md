@@ -103,6 +103,7 @@ Manrope for headings and text, chosen to keep the rounded, friendly shapes of th
 
 - Content is capped at 72rem. The hero wall runs to the edge of the screen.
 - Above 1440px wide the root font size grows with the screen (16px at 1440, about 19px at 1920, 24px at 2560), so the whole page scales instead of leaving a small column in the middle. Sizes are in rem for this reason; the ID card caps at 15rem and also shrinks to fit the height of its frame.
+- Switching language keeps the reader's place: the block at the top of the screen (same markup in both languages) lands in the same spot on the other side, filters and the drifting rows included.
 - Home order: hero, project gallery, experience, about, contact. There is no separate list page: `/work/` and `/id/work/` forward to the projects on the home page, keeping the filters in the address.
 - Section headings are centred.
 - Projects lead with AI and engineering work.

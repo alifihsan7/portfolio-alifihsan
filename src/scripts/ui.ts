@@ -457,7 +457,29 @@ if (dlg && zooms.length) {
   });
 }
 
+/* Switching language keeps the reader's place. Both languages share the same markup, so the n-th block on one page
+   is the same block on the other: remember which block sits at the top of the screen, and how far down, then put
+   that block back in the same spot on the other side. Filters ride along in the address. */
+const SPOT_KEY = "lang-spot";
+const blocks = () => $$<HTMLElement>("main :is(h1, h2, h3, h4, p, li, figure, dt, dd, .plate, [data-lanyard], [data-ring])");
 $<HTMLAnchorElement>("[data-lang-switch]")?.addEventListener("click", (e) => {
   const a = e.currentTarget as HTMLAnchorElement;
   a.search = location.search;
+  const top = ($<HTMLElement>(".top")?.offsetHeight ?? 0) + 8;
+  const list = blocks();
+  const i = list.findIndex((el) => { const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > top; });
+  if (i < 0 || scrollY < 40) return;
+  try { sessionStorage.setItem(SPOT_KEY, JSON.stringify({ path: a.pathname, i, offset: list[i].getBoundingClientRect().top })); } catch { /* storage may be blocked */ }
 });
+(() => {
+  let spot: { path: string; i: number; offset: number } | null = null;
+  try { spot = JSON.parse(sessionStorage.getItem(SPOT_KEY) || "null"); sessionStorage.removeItem(SPOT_KEY); } catch { /* storage may be blocked */ }
+  if (!spot || spot.path.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "")) return;
+  const place = () => {
+    const el = blocks()[spot!.i];
+    if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - spot!.offset, behavior: "instant" });
+  };
+  place();
+  // The web font can change line lengths after the first layout; settle once more when it is in.
+  document.fonts.ready.then(place);
+})();
