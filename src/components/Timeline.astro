@@ -7,7 +7,15 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const projects = getProjects(lang);
 const { orgs } = getExperience(lang);
-// Initials stand in for portraits; no organisation logos are used.
+// Each organisation's own mark, from its website or supplied by the owner. Where there is none, its initials stand in.
+// "fill" marks come on their own coloured ground and fill the circle; the rest sit inside it on white.
+const logos: Record<string, { src: string; fill?: boolean }> = {
+  Telkomsel: { src: "/img/logos/virtuship.webp" },
+  "ASE Lab": { src: "/img/logos/ase-lab.webp" },
+  Metanouva: { src: "/img/logos/metanouva.webp" },
+  "IMK Bandung": { src: "/img/logos/imk-bandung.webp" },
+  "Al-Fath": { src: "/img/logos/al-fath.webp", fill: true },
+};
 const initials: Record<string, string> = { Telkomsel: "T", "ASE Lab": "AS", Metanouva: "M", "IMK Bandung": "IB", "Al-Fath": "AF" };
 // Plate colour and tilt, one pair per card.
 const looks = [
@@ -27,7 +35,11 @@ const written = (bullets: string[]) => bullets.filter((b) => !b.startsWith("TODO
       <div class="plate" aria-hidden="true">
         <span class="back-plate"></span>
         <span class="paper">
-          <span class="avatar">{initials[o.short] ?? o.short[0]}</span>
+          {logos[o.short] ? (
+            <span class:list={["avatar", "logo", { fill: logos[o.short].fill }]}><img src={logos[o.short].src} alt="" width="96" height="96" loading="lazy" decoding="async" /></span>
+          ) : (
+            <span class="avatar">{initials[o.short] ?? o.short[0]}</span>
+          )}
           <strong>{o.short}</strong>
         </span>
       </div>
@@ -61,6 +73,11 @@ const written = (bullets: string[]) => bullets.filter((b) => !b.startsWith("TODO
   /* The white card keeps dark text in both themes. */
   .paper { position: absolute; inset: 9% 10%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: .35rem; border-radius: 17px; background: #ffffff; color: #141417; text-align: center; box-shadow: 0 8px 18px rgb(20 20 28 / .1); }
   .avatar { display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--plate); font-weight: 800; font-size: 1.1rem; }
+  /* A logo sits on white inside a hairline ring, so marks of any colour read the same way. */
+  .avatar.logo { width: 52%; background: #ffffff; box-shadow: inset 0 0 0 1px #e2e2e6; }
+  .avatar.logo img { display: block; width: 70%; height: 70%; object-fit: contain; }
+  .avatar.logo.fill { overflow: hidden; }
+  .avatar.logo.fill img { width: 100%; height: 100%; object-fit: cover; }
   .paper strong { font-size: .86rem; line-height: 1.3; }
   @media (hover: hover) { .stop:hover .back-plate { rotate: calc(var(--tilt) * -1); } }
 

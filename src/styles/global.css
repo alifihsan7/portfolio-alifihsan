@@ -16,6 +16,10 @@ html.switching::view-transition-old(root), html.switching::view-transition-new(r
    the header stays still, and the rest of the page swaps quickly instead of showing both pages on top of each other. */
 ::view-transition-group(*.hero) { z-index: 5; animation-duration: .55s; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
 ::view-transition-old(*.hero), ::view-transition-new(*.hero) { height: 100%; object-fit: cover; }
+/* Back to a page where the project's card is not on screen (or a browser without the Navigation API):
+   the picture shrinks and fades away rather than vanishing. */
+::view-transition-old(*.hero):only-child { animation: hero-away .32s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes hero-away { to { opacity: 0; scale: .9; } }
 html:not(.switching)::view-transition-old(root) { animation: vt-out .18s ease-out both; }
 html:not(.switching)::view-transition-new(root) { animation: vt-in .4s .12s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes vt-out { to { opacity: 0; } }

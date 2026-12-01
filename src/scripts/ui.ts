@@ -87,7 +87,12 @@ if (gallery && motionBtn && !reduced) {
     for (const t of tracks()) {
       const period = (t.lane.firstElementChild as HTMLElement).offsetWidth;
       if (!period) continue;
-      if (t.pos < 0) { t.pos = t.dir > 0 ? 0 : period; t.lane.scrollLeft = t.pos; }
+      if (t.pos < 0) {
+        // A row put back where it was (see restoreRows) carries on from there.
+        const start = t.lane.dataset.start;
+        t.pos = start ? Number(start) % period : t.dir > 0 ? 0 : period;
+        t.lane.scrollLeft = t.pos;
+      }
       // A scroll the loop did not make came from the visitor: follow it, then wait.
       if (Math.abs(t.lane.scrollLeft - t.pos) > 2) { t.pos = t.lane.scrollLeft; t.resumeAt = now + 1500; }
       if (now < t.resumeAt || onCard || gallery.matches(":focus-within")) continue;
@@ -313,6 +318,27 @@ if (homeFacets && board) {
   const cards = $$<HTMLElement>(".group:not(.copy) li", board).map((li) => ({ li, id: li.dataset.id!, ...readItem(li) }));
   const DRIFT_FROM = 7;
   let showing = cards.map((c) => c.id).join();
+  /* The drifting rows remember where they were when a project is opened, so coming back (Back button or "All work")
+     finds the same card in the same place and it can shrink back into it. */
+  const ROWS_KEY = "gallery-rows";
+  const saveRows = () => {
+    const lanes = $$<HTMLElement>(".lane-strip", board);
+    if (!lanes.length) return;
+    try { sessionStorage.setItem(ROWS_KEY, JSON.stringify({ ids: showing, pos: lanes.map((l) => Math.round(l.scrollLeft)) })); } catch { /* storage may be blocked */ }
+  };
+  const restoreRows = () => {
+    let saved: { ids: string; pos: number[] } | null = null;
+    try { saved = JSON.parse(sessionStorage.getItem(ROWS_KEY) || "null"); } catch { /* storage may be blocked */ }
+    if (!saved || saved.ids !== showing) return;
+    $$<HTMLElement>(".lane-strip", board).forEach((lane, i) => {
+      const pos = saved!.pos[i];
+      if (typeof pos !== "number") return;
+      lane.scrollLeft = pos;
+      lane.dataset.start = String(pos);
+    });
+  };
+  board.addEventListener("click", (e) => { if ((e.target as Element).closest("a[href]")) saveRows(); });
+  addEventListener("pagehide", saveRows);
   const build = (list: typeof cards) => {
     const drifts = list.length >= DRIFT_FROM;
     const shell = $<HTMLTemplateElement>(`template[data-shell="${drifts ? "drift" : "still"}"]`)!;
@@ -339,6 +365,7 @@ if (homeFacets && board) {
       }
     });
     board.replaceChildren(set);
+    restoreRows();
   };
   const facets = makeFacets(homeFacets, cards, $("[data-quick-status]"), (state) => {
     const list = cards.filter((card) => matches(card, state));
@@ -350,6 +377,9 @@ if (homeFacets && board) {
     syncPause();
   });
   if (facets.fromAddress) homeFacets.scrollIntoView({ behavior: "auto" });
+  restoreRows();
+  // Used once: a later change of filters starts its rows fresh.
+  try { sessionStorage.removeItem(ROWS_KEY); } catch { /* storage may be blocked */ }
 }
 
 startParallax();
