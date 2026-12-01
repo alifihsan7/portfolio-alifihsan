@@ -3,27 +3,27 @@ version: "2.0"
 name: Alif Ihsan Portfolio Design System
 description: Design tokens and rules for portfolio.alifihsan.my.id. Light by default, with a dark variant.
 colors:
-  primary: "#b93c27"
-  background: "#fffefd"
+  primary: "#bd420b"
+  background: "#fbfbfb"
   surface: "#ffffff"
-  surface-soft: "#f5f2fc"
-  outline: "#e5e2ef"
-  foreground: "#1b2139"
-  muted: "#565568"
-  accent: "#b93c27"
+  surface-soft: "#f0f0f2"
+  outline: "#e2e2e6"
+  foreground: "#141417"
+  muted: "#54555c"
+  accent: "#bd420b"
   accent-ink: "#ffffff"
-  blue: "#3658cc"
-  focus-ring: "#344dcc"
-  dark-background: "#151521"
-  dark-surface: "#201f30"
-  dark-surface-soft: "#1d1c2b"
-  dark-outline: "#343044"
-  dark-foreground: "#f6f3ff"
-  dark-muted: "#b5b0c6"
-  dark-accent: "#ff927e"
-  dark-accent-ink: "#2d1510"
-  dark-blue: "#a8b5ff"
-  dark-focus-ring: "#a8b5ff"
+  blue: "#1f4fe0"
+  focus-ring: "#1f4fe0"
+  dark-background: "#121214"
+  dark-surface: "#1d1d21"
+  dark-surface-soft: "#19191c"
+  dark-outline: "#2f2f35"
+  dark-foreground: "#f4f4f6"
+  dark-muted: "#a9aab2"
+  dark-accent: "#ff9a66"
+  dark-accent-ink: "#2a1306"
+  dark-blue: "#9db4ff"
+  dark-focus-ring: "#9db4ff"
 typography:
   headline-display:
     fontFamily: "Manrope"
@@ -82,14 +82,16 @@ components:
 
 A light, open page where the project screenshots carry the colour. The direction takes its feel from the "Daytake" landing page component on 21st.dev (tilted wall of pictures, two drifting rows, wave-line cards and two-tone headlines). Only the feel is borrowed: layout and code are rebuilt in Astro with this site's own content.
 
-Dials: ENERGY 2, RHYTHM 2, MOTION 1. Motion is limited to the hero wall on scroll, the home gallery and short reveals.
+Dials: ENERGY 2, RHYTHM 2, MOTION 1. Motion is limited to the hero wall on scroll, the ID card on its lanyard, the home gallery and short reveals.
 
 ## Colors
 
 - **Blue** (`--blue`) is the engineering half of the headline, the AI skills rule and text links.
-- **Coral** (`--accent`) is the design half of the headline, the primary action, the primary action elsewhere and the current-page marker.
+- **Orange** (`--accent`) is the design half of the headline, the primary action, the primary action elsewhere and the current-page marker.
 - Both roles get equal weight: one colour each.
-- Neutrals do the rest, so screenshots in any colour sit well on the page.
+- Neutrals do the rest. They are plain greys with no tint, so screenshots in any colour sit well on the page.
+- Decorative plates (Experience, About) use light tints of the same blue and orange, plus grey.
+- The page background carries a faint wash of the two headline colours: 7% blue fading down from the top, 7% orange rising from the bottom. Both mix with `--bg`, so dark mode follows on its own. No pattern sits behind text.
 - Light is the default. Dark follows the system setting, and the header toggle overrides both. Every colour change must work in both.
 - Text must reach 4.5:1 against its background (3:1 for large text).
 
@@ -100,11 +102,12 @@ Manrope for headings and text, chosen to keep the rounded, friendly shapes of th
 ## Layout
 
 - Content is capped at 72rem. The hero wall runs to the edge of the screen.
+- Above 1440px wide the root font size grows with the screen (16px at 1440, about 19px at 1920, 24px at 2560), so the whole page scales instead of leaving a small column in the middle. Sizes are in rem for this reason; the ID card caps at 15rem and also shrinks to fit the height of its frame.
 - Home order: hero, project gallery, experience, about, contact. There is no separate list page: `/work/` and `/id/work/` forward to the projects on the home page, keeping the filters in the address.
 - Section headings are centred.
 - Projects lead with AI and engineering work.
 - Experience is a vertical list, newest first. Several roles in one organisation share a plate.
-- Below 64rem the hero wall moves under the text.
+- Below 64rem the hero wall and the ID card move under the text.
 
 ## Motion
 
@@ -124,7 +127,8 @@ Shadows are soft and tinted, and only on the hero tiles, which sit above the pag
 
 ## Components
 
-- **Hero wall:** three columns of real screenshots, tilted in 3D. It flattens as the page scrolls. It is decorative (`aria-hidden`).
+- **Hero wall:** three columns of real screenshots, tilted in 3D and faded so the ID card reads in front. It flattens as the page scrolls. It is decorative (`aria-hidden`).
+- **ID card:** hangs in front of the hero wall from a blue lanyard printed with the name and both roles (ported from the "Lanyard Badge" component on 21st.dev to plain TypeScript, no React). Drag to swing, flick to spin, tap or Enter to flip. Front: photo, name, the two roles in blue and orange, school on a blue band. Back: portfolio, email, GitHub, LinkedIn. Both faces keep fixed printed colours in either theme. The photo is the owner's own (`/img/alif-ihsan.webp`); without it the front falls back to initials, never a stock face. The loop pauses off screen; with reduced motion the card hangs still and flips without spinning.
 - **Project gallery (home):** a filter (All, AI, Full-Stack, Front-end, UI/UX) and an icon-only view switch (with accessible names), remembered per visitor. It never pins the page.
   - **Two rows** (default): compact cards (picture, name, role, first three tools), tilted 2 degrees and drifting in opposite directions. They wait while the mouse is on a card, on keyboard focus inside them and manual swiping, and have a pause button. With reduced motion or without JavaScript each row is a plain swipeable list.
   - **3D:** small cards standing in a circle with the front one enlarged. With fewer than eight cards they form an arc at a fixed angle, so the neighbours stay visible without repeating a project. It turns only on drag, arrow buttons, arrow keys or a click on a side card.
@@ -134,7 +138,7 @@ Shadows are soft and tinted, and only on the hero tiles, which sit above the pag
 - Two filters work together: kind of work and project type (all types, internship, academic and competition, personal). Each button shows how many projects it would leave, and a choice that would leave none is disabled.
 - The Work menu item scrolls to this section.
 - **Project page:** picture on the left and words on the right, all the way down. Order: main picture with title, links and facts; problem, what I built and result; the written story; screens one per row with a numbered caption; phone screens; previous and next. Anything not written yet is left out. Opening a project from a home card grows the card into the main picture where the browser supports it.
-- **About:** two-tone heading; a collage of three project screens on a tilted pastel plate beside the bio and education; then three skill columns marked by a coloured rule (blue AI / Data, neutral Web, coral Design). No portrait until the owner supplies a photo.
+- **About:** two-tone heading; a collage of three project screens on a tilted pastel plate beside the bio and education; then three skill columns marked by a coloured rule (blue AI / Data, neutral Web, orange Design). No portrait until the owner supplies a photo.
 - **Contact:** one centred gradient block closing the page: a two-tone invitation open to jobs and projects alike, then logo buttons (LinkedIn, GitHub, Instagram, email, each with its name underneath). The email address in words sits in the footer.
 - **Experience:** one organisation per row, tilted pastel plate with initials on the left, every role with its full description on the right. Nothing is hidden behind a click. A thin wave runs down through the plates on wide screens. Notes not written yet are left out.
 - **Images:** every thumbnail needs a 640px copy in `public/img/small/`.

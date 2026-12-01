@@ -11,11 +11,11 @@ const { orgs } = getExperience(lang);
 const initials: Record<string, string> = { Telkomsel: "T", "ASE Lab": "AS", Metanouva: "M", "IMK Bandung": "IB", "Al-Fath": "AF" };
 // Plate colour and tilt, one pair per card.
 const looks = [
-  ["-8deg", "repeating-linear-gradient(35deg, #e7dff7 0 9px, #dcd2f0 9px 11px)"],
-  ["6deg", "#f4d9e0"],
-  ["-5deg", "#f1e6d1"],
-  ["8deg", "repeating-linear-gradient(-35deg, #f4ecbf 0 9px, #eae0a9 9px 11px)"],
-  ["-6deg", "#d8e6f8"],
+  ["-8deg", "repeating-linear-gradient(35deg, #e4eafc 0 9px, #d5defa 9px 11px)"],
+  ["6deg", "#f9e2d5"],
+  ["-5deg", "#e9e9ed"],
+  ["8deg", "repeating-linear-gradient(-35deg, #f8e6db 0 9px, #f1d6c6 9px 11px)"],
+  ["-6deg", "#dae3fb"],
 ];
 // Notes still marked TODO in the data are not published.
 const written = (bullets: string[]) => bullets.filter((b) => !b.startsWith("TODO"));
@@ -59,7 +59,7 @@ const written = (bullets: string[]) => bullets.filter((b) => !b.startsWith("TODO
   .plate { position: relative; width: min(11rem, 55%); aspect-ratio: 1; justify-self: center; }
   .back-plate { position: absolute; inset: 0; border-radius: 28%; rotate: var(--tilt); background: var(--plate); transition: rotate .35s var(--ease); }
   /* The white card keeps dark text in both themes. */
-  .paper { position: absolute; inset: 9% 10%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: .35rem; border-radius: 17px; background: #fffefa; color: #252336; text-align: center; box-shadow: 0 8px 18px rgb(54 40 56 / .1); }
+  .paper { position: absolute; inset: 9% 10%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: .35rem; border-radius: 17px; background: #ffffff; color: #141417; text-align: center; box-shadow: 0 8px 18px rgb(20 20 28 / .1); }
   .avatar { display: grid; place-items: center; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--plate); font-weight: 800; font-size: 1.1rem; }
   .paper strong { font-size: .86rem; line-height: 1.3; }
   @media (hover: hover) { .stop:hover .back-plate { rotate: calc(var(--tilt) * -1); } }

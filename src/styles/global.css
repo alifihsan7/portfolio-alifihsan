@@ -2,8 +2,8 @@
 @view-transition { navigation: auto; }
 
 /* The window bar on project cards, shared by both home views. */
-.window-bar { display: flex; align-items: center; gap: 6px; height: 1.75rem; padding-inline: .75rem; background: #14141c; }
-.window-bar i { width: 9px; height: 9px; border-radius: 50%; background: #5a5d6e; }
+.window-bar { display: flex; align-items: center; gap: 6px; height: 1.75rem; padding-inline: .75rem; background: #141417; }
+.window-bar i { width: 9px; height: 9px; border-radius: 50%; background: #5b5c64; }
 
 /* Switching between the two project views. The header keeps its own layer so moving pictures pass under it. */
 html.switching .top { view-transition-name: site-header; }
@@ -13,9 +13,9 @@ html.switching::view-transition-old(root), html.switching::view-transition-new(r
 html.switching::view-transition-group(site-header) { z-index: 10; }
 
 :root {
-  --bg: #fffefd; --bg-raised: #ffffff; --bg-soft: #f5f2fc; --fg: #1b2139; --muted: #565568;
-    --line: #e5e2ef; --accent: #b93c27; --accent-ink: #ffffff; --accent-soft: rgba(185, 60, 39, .10);
-    --blue: #3658cc; --blue-ink: #ffffff; --bar-org: #6d7fc4; --focus: #344dcc; color-scheme: light;
+  --bg: #fbfbfb; --bg-raised: #ffffff; --bg-soft: #f0f0f2; --fg: #141417; --muted: #54555c;
+    --line: #e2e2e6; --accent: #bd420b; --accent-ink: #ffffff; --accent-soft: rgba(189, 66, 11, .10);
+    --blue: #1f4fe0; --blue-ink: #ffffff; --bar-org: #6f86d6; --focus: #1f4fe0; color-scheme: light;
   --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -23,21 +23,29 @@ html.switching::view-transition-group(site-header) { z-index: 10; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #151521; --bg-raised: #201f30; --bg-soft: #1d1c2b; --fg: #f6f3ff; --muted: #b5b0c6;
-    --line: #343044; --accent: #ff927e; --accent-ink: #2d1510; --accent-soft: rgba(255, 146, 126, .14);
-    --blue: #a8b5ff; --blue-ink: #14172e; --bar-org: #6b77ad; --focus: #a8b5ff; color-scheme: dark;
+    --bg: #121214; --bg-raised: #1d1d21; --bg-soft: #19191c; --fg: #f4f4f6; --muted: #a9aab2;
+    --line: #2f2f35; --accent: #ff9a66; --accent-ink: #2a1306; --accent-soft: rgba(255, 154, 102, .14);
+    --blue: #9db4ff; --blue-ink: #0f1530; --bar-org: #6a78ab; --focus: #9db4ff; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #151521; --bg-raised: #201f30; --bg-soft: #1d1c2b; --fg: #f6f3ff; --muted: #b5b0c6;
-    --line: #343044; --accent: #ff927e; --accent-ink: #2d1510; --accent-soft: rgba(255, 146, 126, .14);
-    --blue: #a8b5ff; --blue-ink: #14172e; --bar-org: #6b77ad; --focus: #a8b5ff; color-scheme: dark;
+  --bg: #121214; --bg-raised: #1d1d21; --bg-soft: #19191c; --fg: #f4f4f6; --muted: #a9aab2;
+    --line: #2f2f35; --accent: #ff9a66; --accent-ink: #2a1306; --accent-soft: rgba(255, 154, 102, .14);
+    --blue: #9db4ff; --blue-ink: #0f1530; --bar-org: #6a78ab; --focus: #9db4ff; color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-x: clip; }
+/* Large monitors: everything is sized in rem, so growing the root size scales the whole page with the screen
+   instead of leaving a small column in the middle. Nothing changes up to 1440px wide. */
+@media (min-width: 90rem) { html { font-size: clamp(16px, calc(6px + .7vw), 24px); } }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
+  margin: 0; color: var(--fg);
+  /* A faint wash of the two headline colours: blue under the hero, orange under the contact block. Text sits on plain colour either way. */
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--blue) 7%, var(--bg)), var(--bg)) top / 100% 46rem no-repeat,
+    linear-gradient(0deg, color-mix(in srgb, var(--accent) 7%, var(--bg)), var(--bg)) bottom / 100% 40rem no-repeat,
+    var(--bg);
   font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
   padding-inline: 1.25rem; padding-block: 0 3rem;
   overflow-x: clip; -webkit-font-smoothing: antialiased;
@@ -133,9 +141,12 @@ h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.035em
 .hero h1 .des { color: var(--accent); }
 .accent-blue { display: block; color: var(--blue); }
 .lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 34rem; margin: 0; color: var(--muted); }
+/* The art side: the wall of screens, faded, with the ID card hanging in front of it. */
+.hero-art { position: relative; order: 2; height: 28rem; }
 @media (min-width: 64rem) {
   .hero { min-height: clamp(32rem, 76svh, 42rem); align-items: center; }
   .hero-copy { max-width: 35rem; padding-block: 3rem; }
+  .hero-art { position: absolute; inset: 0 0 0 46%; height: auto; }
 }
 
 .todo-tag { display: inline-block; font: 500 .72rem "JetBrains Mono", ui-monospace, monospace; padding: .05rem .4rem; border: 1px dashed var(--muted); border-radius: 4px; color: var(--muted); }

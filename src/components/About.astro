@@ -54,8 +54,8 @@ const skills = [
 
   .intro { display: grid; gap: 2.5rem; align-items: center; }
   .collage { position: relative; isolation: isolate; width: min(30rem, 100%); aspect-ratio: 1.15; justify-self: center; }
-  .back-plate { position: absolute; z-index: -1; inset: 6% 8%; border-radius: 28%; rotate: -7deg; background: repeating-linear-gradient(35deg, #e7dff7 0 9px, #dcd2f0 9px 11px); }
-  .shot { position: absolute; width: 66%; overflow: hidden; border-radius: 12px; background: var(--bg-raised); border: 1px solid var(--line); box-shadow: 0 20px 36px -22px rgb(35 27 60 / .55); }
+  .back-plate { position: absolute; z-index: -1; inset: 6% 8%; border-radius: 28%; rotate: -7deg; background: repeating-linear-gradient(35deg, #e4eafc 0 9px, #d5defa 9px 11px); }
+  .shot { position: absolute; width: 66%; overflow: hidden; border-radius: 12px; background: var(--bg-raised); border: 1px solid var(--line); box-shadow: 0 20px 36px -22px rgb(20 20 28 / .5); }
   .shot:nth-of-type(2) { left: 0; top: 6%; rotate: -4deg; }
   .shot:nth-of-type(3) { right: 0; top: 29%; rotate: 5deg; }
   .shot:nth-of-type(4) { left: 11%; bottom: 3%; rotate: -1deg; }
@@ -69,7 +69,7 @@ const skills = [
   .muted { color: var(--muted); font-size: .94rem; }
 
   .skills { display: grid; gap: 2rem 2.5rem; margin-top: 3.5rem; }
-  /* Blue and coral match the two entry buttons in the hero. Web sits between them in the neutral tone. */
+  /* Blue for AI and data, orange for design, the neutral tone for web in between. */
   .group { min-width: 0; padding-top: 1.25rem; border-top: 3px solid var(--tone); }
   .ai { --tone: var(--blue); }
   .web { --tone: var(--fg); }

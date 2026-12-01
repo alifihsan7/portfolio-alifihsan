@@ -30,6 +30,8 @@ export const dict = {
     toTop: "Back to top ↑",
     lightbox: { label: "Image viewer", close: "Close", prev: "Previous image", next: "Next image" },
 
+    badgeLabel: "Alif Ihsan's ID card. Drag to swing it, press to flip it.",
+    badgeSchool: "Informatics, Telkom University",
     lede: "Informatics student at Telkom University. On the engineering side, I work with LLMs, multi-agent systems and web apps. On the design side, I take interfaces from research to prototype in Figma.",
     details: "Details",
     openProject: "Open project: ",
@@ -129,6 +131,8 @@ export const dict = {
     toTop: "Kembali ke atas ↑",
     lightbox: { label: "Penampil gambar", close: "Tutup", prev: "Gambar sebelumnya", next: "Gambar berikutnya" },
 
+    badgeLabel: "Kartu identitas Alif Ihsan. Seret untuk mengayunkan, tekan untuk membalik.",
+    badgeSchool: "Informatika, Telkom University",
     lede: "Mahasiswa Informatika Telkom University. Di sisi engineering, saya mengerjakan LLM, sistem multi-agent, dan aplikasi web. Di sisi desain, saya menggarap antarmuka dari riset sampai prototype di Figma.",
     details: "Detail",
     openProject: "Buka proyek: ",

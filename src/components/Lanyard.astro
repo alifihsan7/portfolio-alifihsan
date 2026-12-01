@@ -1,0 +1,84 @@
+---
+import { useT, type Lang } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+// The owner's own photo. Without one the front shows initials, never a stand-in face.
+const photo: string | undefined = "/img/alif-ihsan.webp";
+---
+
+<div class="lanyard" data-lanyard data-strap="#1f4fe0" data-ink="#ffffff" data-text="Alif Ihsan  ·  AI & Software Engineer  ·  UI/UX Designer">
+  <canvas aria-hidden="true"></canvas>
+  <div class="card" data-card role="button" tabindex="0" aria-pressed="false" aria-label={t.badgeLabel}>
+    <span class="clip" aria-hidden="true"></span>
+    <div class="inner" data-card-inner aria-hidden="true">
+      <div class="face front">
+        <span class="slot"></span>
+        {photo ? (
+          <img class="photo" src={photo} alt="" width="400" height="400" loading="eager" decoding="async" draggable="false" />
+        ) : (
+          <span class="photo monogram">AI</span>
+        )}
+        <strong class="name">Alif Ihsan</strong>
+        <span class="role"><span class="eng">AI &amp; Software Engineer</span><span class="des">UI/UX Designer</span></span>
+        <span class="band">{t.badgeSchool}</span>
+        <span class="shade"></span>
+      </div>
+      <div class="face back">
+        <span class="slot"></span>
+        <dl>
+          <div><dt>Portfolio</dt><dd>portfolio.alifihsan.my.id</dd></div>
+          <div><dt>Email</dt><dd>alifihsan077@gmail.com</dd></div>
+          <div><dt>GitHub</dt><dd>alifihsan7</dd></div>
+          <div><dt>LinkedIn</dt><dd>alifihsan7</dd></div>
+        </dl>
+        <span class="mark">AI</span>
+        <span class="shade"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { startLanyard } from "../scripts/lanyard";
+  const root = document.querySelector<HTMLElement>("[data-lanyard]");
+  if (root) startLanyard(root);
+</script>
+
+<style>
+  /* Above the headline, so a card pulled over it stays on top. The box itself lets clicks through. */
+  .lanyard { position: relative; z-index: 3; height: 100%; min-height: 27rem; user-select: none; -webkit-user-select: none; pointer-events: none; }
+  canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; display: block; }
+  /* Hidden until the script has placed it, so it never flashes in the corner. */
+  .card { position: absolute; left: 0; top: 0; transform-origin: 50% 0; cursor: grab; touch-action: none; will-change: transform; pointer-events: auto; visibility: hidden; border-radius: 6%; font-size: calc(var(--cw, 240px) / 15); }
+  .lanyard:global(.ready) .card { visibility: visible; }
+  .card:global(.grabbing) { cursor: grabbing; }
+  .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+  .clip { position: absolute; z-index: 2; left: 50%; top: 0; width: 7.5%; height: 1.9em; translate: -50% 0; border-radius: .3em; background: linear-gradient(90deg, #f2f2f4, #a4a5ad 50%, #e6e6ea); box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+  .inner { position: absolute; left: 0; right: 0; transform-style: preserve-3d; }
+
+  .face {
+    position: absolute; inset: 0; overflow: hidden; border-radius: .9em; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; padding: 2.1em 1.1em 0;
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / .45), 0 2px 6px rgb(0 0 0 / .2);
+  }
+  .slot { position: absolute; top: .75em; left: 50%; width: 20%; height: .5em; translate: -50% 0; border-radius: 99px; background: rgb(0 0 0 / .28); box-shadow: inset 0 1px 2px rgb(0 0 0 / .5); }
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%) var(--shine, 50%) 0 / 250% 100% no-repeat, rgb(0 0 0 / var(--dim, 0)); }
+
+  /* Both faces keep their own fixed colours, like a printed card, in either theme. */
+  .front { background: #ffffff; color: #141417; }
+  .photo { display: block; flex: none; -webkit-user-drag: none; width: 100%; height: auto; aspect-ratio: 1.12; border-radius: .6em; object-fit: cover; object-position: 50% 30%; }
+  .monogram { display: grid; place-items: center; background: repeating-linear-gradient(35deg, #e4eafc 0 9px, #d5defa 9px 11px); color: #1f4fe0; font-size: 3.4em; font-weight: 800; letter-spacing: -.04em; }
+  .name { margin-top: .75em; font-size: 1.35em; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .role { display: grid; margin-top: .35em; font-size: .72em; font-weight: 700; line-height: 1.35; }
+  .role .eng { color: #1f4fe0; }
+  .role .des { color: #bd420b; }
+  .band { margin: auto -1.55em 0; padding: .7em 1.55em; background: #1f4fe0; color: #ffffff; font-size: .7em; font-weight: 700; }
+
+  .back { transform: rotateY(180deg); background: #141417; color: #f4f4f6; }
+  dl { display: grid; gap: .8em; margin: .4em 0 0; }
+  dt { font-size: .62em; font-weight: 700; color: #a9aab2; }
+  dd { margin: .1em 0 0; font-size: .74em; font-weight: 700; overflow-wrap: anywhere; }
+  .mark { margin: auto -.06em -.24em auto; font-size: 5.2em; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: #ff9a66; }
+</style>

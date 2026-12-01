@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Mosaic from "../components/Mosaic.astro";
+import Lanyard from "../components/Lanyard.astro";
 import ProjectGallery from "../components/ProjectGallery.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
@@ -16,7 +17,10 @@ const projects = getProjects(lang);
 
 <Base>
   <div class="hero" id="home" data-hero>
-    <Mosaic lang={lang} />
+    <div class="hero-art">
+      <Mosaic lang={lang} />
+      <Lanyard lang={lang} />
+    </div>
     <div class="hero-copy">
       <p class="intro">Alif Ihsan</p>
       <h1><span class="eng">AI &amp; Software Engineer,</span> <span class="des">UI/UX Designer</span></h1>
