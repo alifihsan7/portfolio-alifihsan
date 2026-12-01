@@ -15,8 +15,8 @@
     },
     "id": {
       "problem": null,
-      "built": "Saya mengusulkan sistem kolaborasi manusia dan AI untuk HR analytics (pengembangan dan retensi karyawan) dan merancang pipeline empat agent: Data Enrichment, Validation, Knowledge Transformation, dan Analytics, dengan checkpoint human-in-the-loop.",
-      "role": "Mengusulkan sistem dan merancang pipeline agent"
+      "built": "Saya mengusulkan sistem kolaborasi manusia dan AI untuk HR analytics (pengembangan dan retensi karyawan), lalu merancang pipeline empat agent: Data Enrichment, Validation, Knowledge Transformation, dan Analytics, dengan checkpoint human-in-the-loop.",
+      "role": "Mengusulkan sistem dan merancang pipeline agent-nya"
     },
     "designOnly": true
   },
@@ -44,7 +44,7 @@
     },
     "id": {
       "problem": null,
-      "built": "Aplikasi web yang menyaring dan mengurutkan pelamar dengan aturan penilaian yang sama untuk setiap kandidat. Data pribadi dihapus sebelum diproses AI, dan setiap keputusan tahap dibuat oleh manusia.",
+      "built": "Aplikasi web yang menyaring dan mengurutkan pelamar dengan aturan penilaian yang sama untuk semua kandidat. Data pribadi dihapus sebelum diproses AI, dan setiap keputusan tahap diambil oleh manusia.",
       "role": "Developer"
     }
   },
@@ -68,7 +68,7 @@
     },
     "id": {
       "problem": null,
-      "built": "Pencatat keuangan: satu pesan chat ke bot Telegram mencatat transaksi, dan dashboard web menampilkan anggaran, arus kas, dan batas belanja harian yang aman.",
+      "built": "Pencatat keuangan: cukup satu pesan chat ke bot Telegram untuk mencatat transaksi, lalu dashboard web menampilkan anggaran, arus kas, dan batas belanja harian yang aman.",
       "role": "Developer: bot Telegram, back end, dan dashboard web"
     }
   },
@@ -92,10 +92,10 @@
       "result": "In use at the company."
     },
     "id": {
-      "problem": "Reimbursement dan keuangan proyek berjalan lewat pesan WhatsApp dan spreadsheet: data tersebar dan persetujuan sulit dilacak.",
+      "problem": "Reimbursement dan keuangan proyek masih diurus lewat WhatsApp dan spreadsheet: data tercecer dan persetujuan susah dilacak.",
       "built": "Sistem keuangan proyek dengan satu alur persetujuan untuk lima peran pengguna.",
-      "role": "UI/UX designer dan programmer: semua layar di Figma saya kerjakan sendiri, ditambah modul front end dan endpoint pendukung bersama tim",
-      "result": "Dipakai di perusahaan."
+      "role": "UI/UX designer dan programmer: mendesain seluruh layar di Figma, serta membangun modul front end dan endpoint pendukung bersama tim",
+      "result": "Sudah dipakai di perusahaan."
     }
   },
   "wealthwise": {
@@ -119,8 +119,8 @@
     },
     "id": {
       "problem": null,
-      "built": "Aplikasi web keuangan pribadi yang membaca struk dari foto, menjawab pertanyaan tentang keuangan sendiri, dan memberi skor kesehatan keuangan.",
-      "role": "Desainer dan developer dalam tim enam orang: desain UI/UX, front end, back end, dan fitur AI, dikerjakan bersama tim"
+      "built": "Aplikasi web keuangan pribadi yang membaca struk dari foto, menjawab pertanyaan seputar keuangan pengguna, dan memberi skor kesehatan finansial.",
+      "role": "Desainer dan developer di tim enam orang: desain UI/UX, front end, back end, dan fitur AI, dikerjakan bersama tim"
     }
   },
   "caliber-dashboard": {
@@ -140,9 +140,9 @@
       "role": "UI/UX designer and front-end developer. Teammates did the data preparation and analysis logic"
     },
     "id": {
-      "problem": "Kerugian dan downtime, kesehatan peralatan, insiden serupa di masa lalu, dan tindakan yang belum selesai biasanya ada di dashboard terpisah.",
-      "built": "Prototipe awal satu dashboard empat halaman untuk kompetisi manufaktur. Tidak dikirimkan.",
-      "role": "UI/UX designer dan front-end developer. Persiapan data dan logika analisis dikerjakan rekan tim"
+      "problem": "Data kerugian dan downtime, kesehatan peralatan, insiden serupa di masa lalu, dan tindakan yang belum selesai biasanya tersebar di dashboard yang berbeda.",
+      "built": "Prototype awal dashboard empat halaman untuk kompetisi manufaktur. Tidak jadi dikirim.",
+      "role": "UI/UX designer dan front-end developer. Persiapan data dan logika analisis dikerjakan rekan setim"
     }
   },
   "cyclefy": {
@@ -160,10 +160,10 @@
       "result": "SUS average of 83 from 10 students. Best Project of the ASE Lab Internship Program."
     },
     "id": {
-      "problem": "Dari riset survei saya, donatur tidak tahu harus menyalurkan barang ke mana, pemilik barang rusak tidak tahu tempat memperbaikinya, dan mahasiswa tidak punya tempat bersama untuk bertukar atau meminjamkan barang.",
+      "problem": "Dari survei saya: calon donatur tidak tahu harus menyalurkan barang ke mana, pemilik barang rusak tidak tahu tempat memperbaikinya, dan mahasiswa belum punya tempat bersama untuk bertukar atau meminjamkan barang.",
       "built": "UI/UX untuk platform ekonomi sirkular: survei, persona, user flow, wireframe, prototype, dan usability testing.",
-      "role": "Satu-satunya UI/UX designer dalam tim lima orang",
-      "result": "Rata-rata SUS 83 dari 10 mahasiswa. Best Project di ASE Lab Internship Program."
+      "role": "Satu-satunya UI/UX designer di tim lima orang",
+      "result": "Rata-rata skor SUS 83 dari 10 mahasiswa. Best Project di ASE Lab Internship Program."
     }
   },
   "zenula": {

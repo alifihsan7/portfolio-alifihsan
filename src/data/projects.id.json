@@ -1,22 +1,22 @@
 {
   "digi-money-manager": {
-    "description": "Sistem keuangan proyek berbasis web yang memusatkan reimbursement dan catatan keuangan proyek untuk PT Metanouva Informatika.",
+    "description": "Sistem keuangan proyek berbasis web untuk PT Metanouva Informatika. Semua reimbursement dan catatan keuangan proyek ada di satu tempat.",
     "role": "UI/UX Designer dan Programmer",
     "team": "Tim 7 mahasiswa, Rapid Application Development (RAD)",
     "platform": "Web",
-    "problem": "Reimbursement dan keuangan proyek berjalan lewat pesan WhatsApp dan spreadsheet: data tersebar, status persetujuan sulit dilacak, pencatatan manual lambat, dan laporan memakan waktu.",
-    "goal": "Satu sistem yang mencatat pengajuan, persetujuan, dan pencairan, dengan alur persetujuan yang jelas untuk setiap peran.",
-    "myContribution": "Mendesain semua layar di Figma sendiri. Membangun modul front-end dan endpoint pendukung bersama anggota tim lain. Memperbaiki temuan QA di modul saya dan menulis buku panduan pengguna bersama tim.",
-    "result": "Dipakai di perusahaan.",
-    "lede": "Sistem keuangan yang menggantikan reimbursement lewat WhatsApp dan spreadsheet dengan satu alur persetujuan yang terlacak untuk lima peran pengguna. Saya mendesain setiap layar di Figma dan membangun sebagian front end.",
+    "problem": "Reimbursement dan keuangan proyek masih diurus lewat WhatsApp dan spreadsheet: data tercecer, status persetujuan susah dilacak, pencatatan manual lambat, dan laporan makan waktu.",
+    "goal": "Satu sistem untuk mencatat pengajuan, persetujuan, dan pencairan, dengan alur persetujuan yang jelas di tiap peran.",
+    "myContribution": "Mendesain seluruh layar di Figma. Bersama anggota tim lain, membangun modul front end dan endpoint pendukungnya. Memperbaiki temuan QA di modul saya dan ikut menulis buku panduan pengguna.",
+    "result": "Sudah dipakai di perusahaan.",
+    "lede": "Sistem keuangan yang menggantikan reimbursement lewat WhatsApp dan spreadsheet dengan satu alur persetujuan yang bisa dilacak, untuk lima peran pengguna. Saya mendesain seluruh layarnya di Figma dan ikut membangun front end-nya.",
     "gallery": [
       {
         "alt": "Layar masuk dengan panel hijau berisi tiga fitur di kiri dan formulir email dan kata sandi di kanan.",
-        "caption": "Masuk: panel kiri memperkenalkan tiga gagasan, kuitansi yang diisi AI, jurnal debit dan kredit otomatis, dan anggaran real-time."
+        "caption": "Masuk: panel kiri memperkenalkan tiga ide utama, yaitu kuitansi yang diisi AI, jurnal debit-kredit otomatis, dan anggaran real-time."
       },
       {
         "alt": "Layar karyawan untuk mengajukan reimbursement: bilah kemajuan empat langkah dan area unggah foto kuitansi.",
-        "caption": "Karyawan: mengajukan reimbursement dengan mengunggah kuitansi. Empat langkah: unggah, AI membaca data, tinjau dan kirim, terkirim."
+        "caption": "Karyawan: mengajukan reimbursement dengan mengunggah kuitansi, dalam empat langkah: unggah, AI membaca data, tinjau dan kirim, selesai."
       },
       {
         "alt": "Panel detail riwayat pengajuan yang menampilkan status, jumlah, level pos anggaran, status anti-fraud, dan linimasa persetujuan.",
@@ -24,7 +24,7 @@
       },
       {
         "alt": "Antrean persetujuan project manager dengan daftar permintaan dan panel detail yang menampilkan realisasi anggaran serta tombol Reject dan Forward.",
-        "caption": "Project manager: antrean persetujuan dengan realisasi anggaran di samping setiap permintaan, dan aksi untuk menolak atau meneruskan ke finance."
+        "caption": "Project manager: antrean persetujuan, dengan realisasi anggaran di samping tiap permintaan dan tombol untuk menolak atau meneruskannya ke finance."
       },
       {
         "alt": "Antrean pencairan finance dengan panel detail dan pratinjau jurnal akuntansi yang dibuat otomatis.",
@@ -43,32 +43,32 @@
       {
         "h": "Gambaran umum",
         "p": [
-          "Digi Money Manager adalah sistem keuangan proyek berbasis web untuk PT Metanouva Informatika yang memusatkan reimbursement dan catatan keuangan proyek. Sebelumnya, reimbursement berjalan lewat pesan WhatsApp dan spreadsheet, sehingga data tersebar, status persetujuan sulit dilacak, serta pencatatan dan pelaporan lambat.",
-          "Sistem ini melayani lima peran: Superadmin, Direktur, Project Manager, Finance, dan Karyawan. Karyawan mengajukan reimbursement, project manager menyetujuinya, dan finance mencairkannya. Direktur menyetujui permintaan pos anggaran dari project manager, dan superadmin mengelola akun serta Chart of Accounts. Sistem ini juga membaca kuitansi dengan vision language model, mengekspor ke Excel, dan menyertakan Smart Chat, asisten AI yang menjawab pertanyaan keuangan sesuai peran yang sedang masuk."
+          "Digi Money Manager adalah sistem keuangan proyek berbasis web untuk PT Metanouva Informatika. Semua reimbursement dan catatan keuangan proyek dikumpulkan di satu tempat. Sebelumnya, reimbursement diurus lewat WhatsApp dan spreadsheet, akibatnya data tercecer, status persetujuan susah dilacak, serta pencatatan dan pelaporan lambat.",
+          "Ada lima peran: Superadmin, Direktur, Project Manager, Finance, dan Karyawan. Karyawan mengajukan reimbursement, project manager menyetujui, lalu finance mencairkan. Direktur menyetujui permintaan pos anggaran dari project manager, sedangkan superadmin mengelola akun dan Chart of Accounts. Sistem ini juga membaca kuitansi dengan vision language model, bisa mengekspor ke Excel, dan punya Smart Chat, asisten AI yang menjawab pertanyaan keuangan sesuai peran pengguna yang sedang masuk."
         ]
       },
       {
         "h": "Konteks",
         "p": [
-          "Aplikasi ini bermula dari mata kuliah Proyek Komputasi bersama mitra yang sama. Saya melanjutkannya selama magang dari Juni sampai Agustus 2026, dalam tim beranggotakan tujuh orang dengan metode Rapid Application Development (RAD)."
+          "Aplikasi ini berawal dari mata kuliah Proyek Komputasi dengan mitra yang sama. Saya melanjutkannya saat magang pada Juni sampai Agustus 2026, bersama tim tujuh orang, dengan metode Rapid Application Development (RAD)."
         ]
       },
       {
         "h": "Alur persetujuan",
         "p": [
-          "Setiap reimbursement ditampilkan kepada pengguna dalam empat langkah: diajukan, divalidasi project manager, diverifikasi finance, dan dicairkan. Layar-layar di bawah mengikuti jalur itu, dan layar finance menampilkan pratinjau jurnal akuntansi yang dibuat saat permintaan dicairkan."
+          "Setiap reimbursement melewati empat tahap yang terlihat oleh pengguna: diajukan, divalidasi project manager, diverifikasi finance, lalu dicairkan. Layar-layar di bawah mengikuti urutan itu. Di layar finance, ada pratinjau jurnal akuntansi yang dibuat otomatis saat dana dicairkan."
         ]
       },
       {
         "h": "Kontribusi saya",
         "p": [
-          "Saya mendesain semua layar di Figma sendiri, untuk kelima peran. Saya juga membangun modul front-end dan endpoint pendukung bersama anggota tim lain, memperbaiki temuan QA di modul saya, dan menulis buku panduan pengguna bersama tim."
+          "Saya mendesain seluruh layar di Figma untuk kelima peran. Bersama anggota tim lain, saya juga membangun modul front end dan endpoint pendukungnya, memperbaiki temuan QA di modul saya, dan ikut menulis buku panduan pengguna."
         ]
       },
       {
         "h": "Status",
         "p": [
-          "Aplikasi ini dipakai di perusahaan."
+          "Aplikasi ini sudah dipakai di perusahaan."
         ]
       }
     ],
@@ -80,15 +80,15 @@
     ]
   },
   "cyclefy": {
-    "description": "Platform web yang mendukung ekonomi sirkular di kalangan mahasiswa lewat layanan donasi, barter, peminjaman, daur ulang, dan perbaikan.",
+    "description": "Platform web untuk mendukung ekonomi sirkular di kalangan mahasiswa, lewat layanan donasi, barter, peminjaman, daur ulang, dan perbaikan barang.",
     "role": "UI/UX Designer",
     "team": "Byte4Aura, 5 anggota (Backend, System Analyst dan Project Manager, UI/UX, Frontend, QA)",
     "platform": "Web",
-    "goal": "Memudahkan berbagi dan bertukar barang antarpengguna; mengurangi sampah lewat daur ulang dan perbaikan; membangun komunitas yang peduli lingkungan; menyediakan platform aman untuk transaksi non-uang.",
-    "process": "Design Thinking. Survei Google Form (10 responden), tiga persona, user flow Sign Up dan Sign In, wireframe, desain UI, prototipe, usability test dengan SUS.",
-    "myContribution": "Seluruh pekerjaan UI/UX: survei, persona, user flow, wireframe, desain UI, prototipe, usability testing. Serah terima desain ke front-end developer.",
-    "result": "Rata-rata SUS 83 dari 10 mahasiswa Telkom University (8 laki-laki, 2 perempuan, usia 19 sampai 21), dinilai Excellent, Grade A dalam dokumentasi proyek. Meraih Best Project di ASE Lab Internship Program.",
-    "lede": "Platform web untuk mendonasikan, membarter, meminjam, mendaur ulang, dan memperbaiki barang di lingkungan kampus, dirancang dari awal sampai akhir oleh satu UI/UX designer dalam tim beranggotakan lima orang.",
+    "goal": "Memudahkan pengguna berbagi dan bertukar barang, mengurangi sampah lewat daur ulang dan perbaikan, membangun komunitas yang peduli lingkungan, dan menyediakan tempat yang aman untuk transaksi tanpa uang.",
+    "process": "Design Thinking. Survei Google Form (10 responden), tiga persona, user flow Sign Up dan Sign In, wireframe, desain UI, prototype, dan usability test dengan SUS.",
+    "myContribution": "Seluruh pekerjaan UI/UX: survei, persona, user flow, wireframe, desain UI, prototype, dan usability testing, lalu menyerahkan desain ke front-end developer.",
+    "result": "Rata-rata skor SUS 83 dari 10 mahasiswa Telkom University (8 laki-laki dan 2 perempuan, usia 19 sampai 21 tahun), berpredikat Excellent (Grade A) di dokumentasi proyek. Cyclefy meraih Best Project di ASE Lab Internship Program.",
+    "lede": "Platform web untuk mendonasikan, membarter, meminjam, mendaur ulang, dan memperbaiki barang di lingkungan kampus. Di tim lima orang, saya satu-satunya UI/UX designer dan memegang desainnya dari riset sampai prototype.",
     "links": [
       {
         "label": "Kunjungi situsnya"
@@ -112,7 +112,7 @@
       },
       {
         "alt": "Halaman Search for Items to Barter dengan pencarian, filter, pengurutan, dan kisi kartu barang.",
-        "caption": "Barter: pencarian, filter, dan pengurutan atas kartu barang yang menampilkan jarak dan pemilik."
+        "caption": "Barter: pencarian, filter, dan pengurutan untuk kartu barang yang menampilkan jarak dan pemiliknya."
       },
       {
         "alt": "Halaman peminjaman dengan tiga pilihan: memasang barang, mencari barang untuk dipinjam, melihat riwayat peminjaman.",
@@ -124,40 +124,40 @@
       },
       {
         "alt": "Halaman riwayat yang menampilkan permintaan daur ulang dengan linimasa status: Submitted, Confirmed, Completed.",
-        "caption": "Riwayat: setiap permintaan punya linimasa status, di sini Submitted, Confirmed, Completed."
+        "caption": "Riwayat: tiap permintaan punya linimasa status, misalnya Submitted, Confirmed, lalu Completed."
       }
     ],
     "sections": [
       {
         "h": "Gambaran umum",
         "p": [
-          "Cyclefy mendukung ekonomi sirkular di kalangan mahasiswa lewat lima layanan: donasi, barter, peminjaman, daur ulang, dan perbaikan. Platform ini dibangun oleh tim Byte4Aura di Advanced Software Engineering Laboratory, Telkom University, sebagai bagian dari ASE Lab Internship Program.",
-          "Sistem ini bertujuan memudahkan berbagi dan bertukar barang, mengurangi sampah lewat daur ulang dan perbaikan, membangun komunitas yang peduli lingkungan, dan menyediakan tempat yang aman untuk transaksi non-uang."
+          "Cyclefy mendukung ekonomi sirkular di kalangan mahasiswa lewat lima layanan: donasi, barter, peminjaman, daur ulang, dan perbaikan. Platform ini dibuat tim Byte4Aura di Advanced Software Engineering Laboratory, Telkom University, dalam ASE Lab Internship Program.",
+          "Tujuannya: memudahkan orang berbagi dan bertukar barang, mengurangi sampah lewat daur ulang dan perbaikan, membangun komunitas yang peduli lingkungan, dan menyediakan tempat yang aman untuk transaksi tanpa uang."
         ]
       },
       {
         "h": "Riset",
         "p": [
-          "Saya menjalankan survei Google Form dengan 10 responden dan menulis tiga persona darinya: M. Sholeh, yang ingin mendonasikan barang; Bagus Hardianto, yang butuh layanan perbaikan; dan Imanuel Christian S., yang ingin membarter dan meminjam.",
-          "Kesulitan mereka membentuk layanan yang ada. Pendonor tidak tahu ke mana atau bagaimana memberikan barang. Orang dengan barang rusak tidak tahu cara memperbaikinya atau ke mana membawanya. Mahasiswa tidak punya tempat bersama untuk bertukar atau meminjamkan barang."
+          "Saya menyebar survei Google Form ke 10 responden, lalu menyusun tiga persona dari hasilnya: M. Sholeh, yang ingin mendonasikan barang; Bagus Hardianto, yang butuh jasa perbaikan; dan Imanuel Christian S., yang ingin barter dan meminjam barang.",
+          "Dari kesulitan merekalah layanan-layanan ini lahir. Calon donatur tidak tahu harus menyalurkan barang ke mana dan bagaimana caranya. Pemilik barang rusak tidak tahu cara memperbaikinya atau harus dibawa ke mana. Mahasiswa juga belum punya tempat bersama untuk bertukar atau meminjamkan barang."
         ]
       },
       {
         "h": "Proses",
         "p": [
-          "Tim mengikuti Design Thinking. Saya memetakan alur Sign Up dan Sign In lebih dulu: tamu melihat halaman utama, menekan Get Started, lalu mendaftar manual dengan verifikasi email atau dengan akun sosial. Dari situ saya lanjut ke wireframe, layar high-fidelity, dan prototipe interaktif."
+          "Tim memakai pendekatan Design Thinking. Saya memulai dengan memetakan alur Sign Up dan Sign In: tamu membuka halaman utama, menekan Get Started, lalu mendaftar manual dengan verifikasi email atau memakai akun media sosial. Setelah itu saya lanjut ke wireframe, desain high-fidelity, dan prototype interaktif."
         ]
       },
       {
         "h": "Usability test",
         "p": [
-          "Saya menguji prototipe dengan 10 mahasiswa aktif Telkom University berusia 19 sampai 21 tahun (8 laki-laki, 2 perempuan) memakai System Usability Scale. Setiap responden sudah mencoba prototipe sebelumnya."
+          "Saya menguji prototype dengan 10 mahasiswa aktif Telkom University berusia 19 sampai 21 tahun (8 laki-laki dan 2 perempuan) memakai System Usability Scale. Semua responden sudah mencoba prototype-nya terlebih dahulu."
         ]
       },
       {
         "h": "Kontribusi saya",
         "p": [
-          "Saya mengerjakan seluruh pekerjaan UI/UX: survei, persona, user flow, wireframe, desain UI, prototipe, dan usability test. Desain saya serahkan ke front-end developer. Backend, analisis sistem, front-end, dan QA dikerjakan anggota tim lain."
+          "Saya memegang seluruh pekerjaan UI/UX: survei, persona, user flow, wireframe, desain UI, prototype, dan usability test, lalu menyerahkan desainnya ke front-end developer. Backend, analisis sistem, front end, dan QA dikerjakan anggota tim lainnya."
         ]
       }
     ],
@@ -168,7 +168,7 @@
       },
       {
         "k": "Tim",
-        "n": "Byte4Aura, saya UI/UX designer-nya"
+        "n": "Byte4Aura, saya sebagai UI/UX designer"
       },
       {
         "k": "Penghargaan",
@@ -179,16 +179,16 @@
     "thumbAlt": "Halaman utama Cyclefy dengan bilah navigasi hijau dan banner sambutan bergambar tempat sampah daur ulang."
   },
   "myuu7ikku": {
-    "description": "Antarmuka pemutar musik yang saya desain sebagai latihan mandiri, terinspirasi dari Spotify, untuk desktop dan mobile.",
+    "description": "Desain antarmuka pemutar musik untuk desktop dan mobile, latihan mandiri yang terinspirasi dari Spotify.",
     "role": "UI Designer",
     "team": "Individu",
     "platform": "Desktop dan mobile",
-    "myContribution": "Seluruh desain, desktop dan mobile. Hanya desain, tanpa kode.",
-    "lede": "Antarmuka pemutar musik yang saya desain untuk latihan, terinspirasi dari Spotify. Satu layar desktop dan versi mobile.",
+    "myContribution": "Seluruh desain untuk desktop dan mobile. Hanya desain, tanpa kode.",
+    "lede": "Desain antarmuka pemutar musik yang saya buat untuk latihan, terinspirasi dari Spotify. Satu layar desktop dan beberapa layar mobile.",
     "gallery": [
       {
         "alt": "Layar pemutar musik desktop bertema biru navy gelap: sidebar, banner trending, playlist, hits hari ini, serta panel now playing dan lirik.",
-        "caption": "Desktop: sidebar untuk menu, pustaka, dan playlist; banner trending, playlist, dan hits harian; panel samping untuk lagu yang sedang diputar dan lirik."
+        "caption": "Desktop: sidebar untuk menu, pustaka, dan playlist; banner trending, playlist, dan hits harian di tengah; panel samping untuk lagu yang sedang diputar dan liriknya."
       },
       {
         "alt": "Layar splash mobile dengan logo MYUU7IKKU dan tombol Get Started.",
@@ -219,20 +219,20 @@
       {
         "h": "Tentang proyek ini",
         "p": [
-          "Saya mendesain pemutar ini sebagai latihan. Tata letak desktop memakai tema biru navy gelap dengan sidebar untuk menu, pustaka, dan playlist, area utama untuk musik trending, playlist, dan hits harian, serta panel samping untuk lagu yang sedang diputar dan lirik. Versi mobile mencakup layar splash, onboarding, register, beranda, pencarian, dan pustaka.",
-          "Merek, lagu, dan artisnya fiktif, dan fotonya adalah gambar stok."
+          "Saya mendesain pemutar musik ini sebagai latihan. Versi desktop memakai tema biru navy gelap, dengan sidebar untuk menu, pustaka, dan playlist, area utama untuk musik trending, playlist, dan hits harian, serta panel samping untuk lagu yang sedang diputar dan liriknya. Versi mobile terdiri dari layar splash, onboarding, register, beranda, pencarian, dan pustaka.",
+          "Merek, lagu, dan artisnya fiktif, sedangkan fotonya memakai gambar stok."
         ]
       }
     ],
     "thumbAlt": "Layar utama streaming musik Myuu7ikku bertema gelap berisi banner trending, playlist, lagu hits hari ini, dan panel now playing."
   },
   "laundryapp": {
-    "description": "Antarmuka aplikasi mobile untuk mencari dan memesan layanan laundry, dibuat sebagai latihan dan eksplorasi desain.",
+    "description": "Desain antarmuka aplikasi mobile untuk mencari dan memesan jasa laundry, dibuat sebagai latihan dan eksplorasi desain.",
     "role": "UI Designer",
     "team": "Individu",
     "platform": "Mobile",
     "myContribution": "Seluruh desain, tiga layar mobile. Hanya desain, tanpa kode.",
-    "lede": "Antarmuka aplikasi mobile untuk mencari dan memesan layanan laundry, didesain untuk latihan. Tiga layar di Figma.",
+    "lede": "Desain antarmuka aplikasi mobile untuk mencari dan memesan jasa laundry, dibuat untuk latihan. Tiga layar di Figma.",
     "gallery": [
       {
         "alt": "Layar beranda mobile dengan banner sambutan, kolom pencarian, pintasan layanan, penyedia layanan terdekat, dan riwayat pesanan.",
@@ -240,7 +240,7 @@
       },
       {
         "alt": "Daftar penyedia layanan laundry di dekat pengguna dengan rating, jarak, dan tombol View.",
-        "caption": "Penyedia di dekat Anda"
+        "caption": "Penyedia jasa terdekat"
       },
       {
         "alt": "Halaman penyedia dengan tab dan kisi layanan seperti Wash and Iron, Express, Ironing, Standard Wash, Dry Clean, dan Self Service, serta tombol Book Service Now.",
@@ -251,21 +251,21 @@
       {
         "h": "Tentang proyek ini",
         "p": [
-          "Saya mendesain aplikasi ini sebagai latihan dan eksplorasi desain di Figma. Layar beranda menampilkan pintasan layanan, penyedia terdekat, dan riwayat pesanan. Layar kedua menampilkan daftar penyedia di dekat pengguna, dan halaman penyedia memungkinkan pengguna memilih layanan, seperti Wash & Iron, Express, Ironing, Standard Wash, Dry Clean, atau Self Service, lalu memesannya.",
-          "Nama dan rating penyedia bersifat fiktif."
+          "Saya mendesain aplikasi ini sebagai latihan dan eksplorasi desain di Figma. Layar beranda menampilkan pintasan layanan, penyedia terdekat, dan riwayat pesanan. Layar kedua berisi daftar penyedia di sekitar pengguna. Di halaman penyedia, pengguna bisa memilih layanan seperti Wash & Iron, Express, Ironing, Standard Wash, Dry Clean, atau Self Service, lalu langsung memesannya.",
+          "Nama dan rating penyedianya fiktif."
         ]
       }
     ],
     "thumbAlt": "Tiga layar mobile LaundryApp: daftar penyedia laundry terdekat, layar utama, dan pemilihan layanan di satu penyedia."
   },
   "moneytime": {
-    "description": "Aplikasi web yang menyatukan pencatatan uang dan pengelolaan jadwal dalam satu dashboard, dibuat sebagai proyek kelompok untuk mata kuliah implementasi dan pengujian perangkat lunak.",
+    "description": "Aplikasi web yang menggabungkan pencatatan keuangan dan pengelolaan jadwal dalam satu dashboard. Proyek kelompok untuk mata kuliah Implementasi dan Pengujian Perangkat Lunak.",
     "role": "Desainer dan Developer",
     "team": "Tim 5 mahasiswa",
     "platform": "Web",
-    "myContribution": "Desain dan kode, bersama kelompok saya. Pembagian kerja yang tepat belum tersedia.",
-    "result": "Semua fitur berfungsi kecuali sinkronisasi Google Calendar, yang belum berfungsi.",
-    "lede": "Aplikasi web yang menaruh uang dan jadwal di satu dashboard. Proyek kelompok untuk mata kuliah Implementasi dan Pengujian Perangkat Lunak, tempat saya mengerjakan desain sekaligus kode.",
+    "myContribution": "Desain dan kode, bersama kelompok. Rincian pembagian tugasnya belum tersedia.",
+    "result": "Semua fitur berjalan, kecuali sinkronisasi Google Calendar.",
+    "lede": "Aplikasi web yang menyatukan catatan keuangan dan jadwal dalam satu dashboard. Proyek kelompok untuk mata kuliah Implementasi dan Pengujian Perangkat Lunak; saya mengerjakan desain sekaligus kodenya.",
     "gallery": [
       {
         "alt": "Halaman dashboard dengan kartu pemasukan, pengeluaran, saldo, dan jadwal mendatang, daftar transaksi per hari, daftar jadwal, dan jendela obrolan asisten.",
@@ -284,58 +284,58 @@
       {
         "h": "Gambaran umum",
         "p": [
-          "MoneyTime adalah aplikasi web yang menggabungkan pencatatan uang dan pengelolaan jadwal. Aplikasi ini punya tiga halaman utama: Dashboard yang merangkum keduanya, halaman Money untuk transaksi dan diagram pengeluaran, dan halaman Time untuk jadwal. Dashboard juga punya asisten obrolan. Kami membangunnya sebagai proyek kelompok untuk mata kuliah Implementasi dan Pengujian Perangkat Lunak."
+          "MoneyTime adalah aplikasi web untuk mencatat keuangan sekaligus mengatur jadwal. Ada tiga halaman utama: Dashboard yang merangkum keduanya, halaman Money untuk transaksi dan grafik pengeluaran, dan halaman Time untuk jadwal. Di Dashboard juga ada asisten chat. Kami membuatnya sebagai proyek kelompok untuk mata kuliah Implementasi dan Pengujian Perangkat Lunak."
         ]
       },
       {
         "h": "Tech stack",
         "p": [
-          "Front end memakai HTML, CSS, dan JavaScript. Back end memakai Python (Flask), Supabase, dan Groq. Groq menjalankan obrolan MoneyTime Assistant di Dashboard."
+          "Front end dibuat dengan HTML, CSS, dan JavaScript. Back end memakai Python (Flask), Supabase, dan Groq. Groq dipakai untuk menjalankan chat MoneyTime Assistant di Dashboard."
         ]
       },
       {
         "h": "Kontribusi saya",
         "p": [
-          "Saya mengerjakan desain sekaligus kode, dalam tim lima orang. Pembagian kerja yang tepat antaranggota tim belum tersedia."
+          "Saya mengerjakan desain sekaligus kode, dalam tim lima orang. Rincian pembagian tugas antaranggota belum tersedia."
         ]
       },
       {
         "h": "Status",
         "p": [
-          "Semua fitur berfungsi kecuali sinkronisasi Google Calendar, yang belum berfungsi. Transaksi dan jumlah di tangkapan layar adalah data contoh."
+          "Semua fitur berjalan, kecuali sinkronisasi Google Calendar. Transaksi dan nominal di tangkapan layar adalah data contoh."
         ]
       }
     ],
     "thumbAlt": "Dashboard MoneyTime berisi kartu pemasukan bulanan, pengeluaran, saldo, dan jadwal mendatang di atas daftar transaksi dan jadwal tugas."
   },
   "wealthwise": {
-    "description": "Aplikasi web keuangan pribadi dengan AI: membaca kuitansi dari foto, menjawab pertanyaan tentang keuangan Anda sendiri, dan memberi skor kesehatan finansial.",
+    "description": "Aplikasi web keuangan pribadi dengan fitur AI: membaca struk dari foto, menjawab pertanyaan seputar keuangan pengguna, dan memberi skor kesehatan finansial.",
     "role": "Desainer dan Developer",
     "team": "Tim 6 mahasiswa",
     "platform": "Web",
-    "myContribution": "Desain UI/UX, front end React, back end Laravel, dan fitur AI, bersama tim saya. Pembagian kerja yang tepat belum tersedia.",
-    "lede": "Aplikasi web keuangan pribadi yang mencatat rekening, transaksi, dan anggaran, lalu menambahkan AI di atasnya: membaca kuitansi dari foto, menjawab pertanyaan tentang uang Anda sendiri, dan menilai kesehatan finansial. Proyek kelompok untuk mata kuliah Aplikasi Berbasis Platform.",
+    "myContribution": "Desain UI/UX, front end React, back end Laravel, dan fitur AI, dikerjakan bersama tim. Rincian pembagian tugasnya belum tersedia.",
+    "lede": "Aplikasi web keuangan pribadi untuk mencatat rekening, transaksi, dan anggaran, dilengkapi fitur AI: membaca struk dari foto, menjawab pertanyaan seputar keuangan pengguna, dan menilai kesehatan finansial. Proyek kelompok untuk mata kuliah Aplikasi Berbasis Platform.",
     "links": [
       {
-        "label": "Lihat kodenya di GitHub"
+        "label": "Lihat kode di GitHub"
       }
     ],
     "gallery": [
       {
-        "alt": "Dashboard dengan kartu hijau berisi total kekayaan bersih, total pemasukan dan pengeluaran, dan diagram donat per kategori, aksi cepat untuk memindai kuitansi dan bertanya ke perencana AI, serta tabel transaksi terbaru.",
+        "alt": "Dashboard dengan kartu hijau berisi total kekayaan bersih, total pemasukan dan pengeluaran, dan diagram donat per kategori, aksi cepat untuk memindai struk dan bertanya ke perencana AI, serta tabel transaksi terbaru.",
         "caption": "Dashboard: total kekayaan bersih, pemasukan dan pengeluaran, pengeluaran per kategori, dan transaksi terbaru."
       },
       {
         "alt": "Halaman transaksi dengan filter rentang tanggal, rekening, dan kategori, kartu total pemasukan dan pengeluaran, serta tabel transaksi dengan tombol ubah dan hapus.",
-        "caption": "Transaksi: saring berdasarkan tanggal, rekening, dan kategori, dengan total serta aksi ubah dan hapus."
+        "caption": "Transaksi: filter berdasarkan tanggal, rekening, dan kategori, lengkap dengan total serta tombol ubah dan hapus."
       },
       {
         "alt": "Halaman kategori dengan ringkasan anggaran bulanan dan kartu untuk setiap kategori pengeluaran yang menunjukkan berapa anggaran yang sudah terpakai.",
-        "caption": "Kategori: anggaran bulanan untuk setiap kategori pengeluaran, dengan progres jumlah yang sudah terpakai."
+        "caption": "Kategori: anggaran bulanan untuk tiap kategori pengeluaran, dengan progres pemakaiannya."
       },
       {
         "alt": "Halaman Smart Planning dengan cincin progres tabungan keseluruhan dan kartu untuk setiap target tabungan yang menunjukkan jumlah terkumpul, target, dan bilah progres.",
-        "caption": "Smart Planning: target tabungan dengan jumlah terkumpul, targetnya, dan jumlah yang perlu disisihkan per periode."
+        "caption": "Smart Planning: target tabungan dengan jumlah yang sudah terkumpul, targetnya, dan berapa yang perlu disisihkan tiap periode."
       },
       {
         "alt": "Halaman statistik dengan total pengeluaran, tabungan bersih, daftar kategori teratas, diagram donat komposisi pengeluaran, dan diagram batang aktivitas mingguan.",
@@ -354,111 +354,111 @@
       {
         "h": "Gambaran umum",
         "p": [
-          "WealthWise adalah aplikasi web keuangan pribadi. Aplikasi ini mencatat rekening, pemasukan, dan pengeluaran, menetapkan anggaran untuk setiap kategori, dan melacak target tabungan. Di atasnya ada AI: membaca kuitansi dari foto, menjawab pertanyaan lewat chatbot, menulis insight harian, dan memberi skor kesehatan finansial dari 0 sampai 100."
+          "WealthWise adalah aplikasi web keuangan pribadi. Pengguna bisa mencatat rekening, pemasukan, dan pengeluaran, menetapkan anggaran per kategori, dan memantau target tabungan. Fitur AI-nya membaca struk dari foto, menjawab pertanyaan lewat chatbot, menulis insight harian, dan memberi skor kesehatan finansial dari 0 sampai 100."
         ]
       },
       {
         "h": "Konteks",
         "p": [
-          "Kami membangunnya sebagai proyek kelompok untuk mata kuliah Aplikasi Berbasis Platform di semester 6, dalam tim enam mahasiswa."
+          "Kami membuatnya sebagai proyek kelompok untuk mata kuliah Aplikasi Berbasis Platform di semester 6, dalam tim enam mahasiswa."
         ]
       },
       {
         "h": "Fitur AI",
         "p": [
-          "Pemindai kuitansi: unggah foto kuitansi dan vision model mengisi nama toko, jumlah, dan tanggal transaksi.",
-          "Chatbot keuangan: menjawab dari data pengguna sendiri, seperti rasio tabungan, rasio pengeluaran, berapa bulan dana darurat, dan skor kesehatan.",
-          "Insight harian: AI melihat profil keuangan pengguna dan menyarankan rekomendasi yang diprioritaskan. Skor kesehatannya sendiri dihitung dari rasio tabungan, rasio pengeluaran, dan dana darurat."
+          "Pemindai struk: unggah foto struk, lalu vision model mengisi nama toko, nominal, dan tanggal transaksi.",
+          "Chatbot keuangan: menjawab berdasarkan data pengguna sendiri, misalnya rasio tabungan, rasio pengeluaran, dana darurat cukup untuk berapa bulan, dan skor kesehatan.",
+          "Insight harian: AI membaca profil keuangan pengguna lalu memberi rekomendasi, diurutkan dari yang paling penting. Skor kesehatannya sendiri dihitung dari rasio tabungan, rasio pengeluaran, dan dana darurat."
         ]
       },
       {
         "h": "Tech stack",
         "p": [
-          "Front end memakai React, Vite, Tailwind CSS, React Router, dan Recharts. Back end adalah REST API Laravel dengan autentikasi token (Laravel Sanctum) dan verifikasi email dengan kode enam digit. Basis datanya SQLite atau PostgreSQL. Fitur AI memanggil Groq API dengan model Llama, dan back end bisa dijalankan di Docker."
+          "Front end dibuat dengan React, Vite, Tailwind CSS, React Router, dan Recharts. Back end berupa REST API Laravel dengan autentikasi token (Laravel Sanctum) dan verifikasi email lewat kode enam digit. Database-nya SQLite atau PostgreSQL. Fitur AI memanggil Groq API dengan model Llama, dan back end bisa dijalankan di Docker."
         ]
       },
       {
         "h": "Kontribusi saya",
         "p": [
-          "Saya mengerjakan desain UI/UX, front end React, back end Laravel, dan fitur AI, bersama tim saya. Pembagian kerja yang tepat belum tersedia."
+          "Saya mengerjakan desain UI/UX, front end React, back end Laravel, dan fitur AI bersama tim. Rincian pembagian tugasnya belum tersedia."
         ]
       },
       {
         "h": "Status",
         "p": [
-          "Basis data aslinya sudah tidak aktif, jadi tangkapan layar berasal dari salinan lokal proyek. Rekening, transaksi, dan jumlah di dalamnya adalah data contoh. Fitur AI membutuhkan API key, jadi hanya dijelaskan di sini dan tidak ditampilkan."
+          "Database aslinya sudah tidak aktif, jadi tangkapan layar diambil dari salinan lokal proyek. Rekening, transaksi, dan nominal di dalamnya adalah data contoh. Fitur AI butuh API key, jadi hanya dijelaskan di sini tanpa tangkapan layar."
         ]
       }
     ],
     "stats": [
       {
         "k": "Tim",
-        "n": "mahasiswa, saya mengerjakan desain dan kode"
+        "n": "mahasiswa; saya mengerjakan desain dan kode"
       },
       {
         "k": "Fitur AI",
-        "n": "pemindai kuitansi, chatbot, dan insight harian"
+        "n": "pemindai struk, chatbot, dan insight harian"
       }
     ],
     "thumbAlt": "Dashboard WealthWise bertema gelap berisi total kekayaan bersih, grafik pengeluaran, aksi cepat, dan tabel transaksi."
   },
   "caliber-dashboard": {
-    "description": "Prototipe awal dashboard terpadu untuk kompetisi manufaktur: kerugian, kesehatan peralatan, dan antrean aksi dalam empat halaman. Tidak dikirim.",
+    "description": "Prototype awal dashboard terpadu untuk kompetisi manufaktur: kerugian, kesehatan peralatan, dan antrean tindakan dalam empat halaman. Tidak jadi dikirim.",
     "role": "UI/UX Designer dan Front-end Developer",
     "team": "Tim 3 mahasiswa",
     "platform": "Web",
-    "myContribution": "Desain UI/UX dashboard dan front end-nya dengan Streamlit dan Plotly: empat halaman, gaya visual, dan grafik. Persiapan data dan logika analisis dikerjakan rekan satu tim.",
-    "lede": "Prototipe awal dashboard untuk kompetisi manufaktur, dengan angka kunci ditampilkan lebih dulu: berapa minggu sebelum kegagalan peringatan pertama muncul. Prototipe ini tidak dikirim ke kompetisi.",
+    "myContribution": "Desain UI/UX dashboard dan front end-nya dengan Streamlit dan Plotly: empat halaman, gaya visual, dan grafik. Persiapan data dan logika analisis dikerjakan rekan setim.",
+    "lede": "Prototype awal dashboard untuk kompetisi manufaktur. Angka terpenting ditampilkan paling depan: berapa minggu jarak antara peringatan pertama dan kegagalan. Prototype ini tidak jadi dikirim ke kompetisi.",
     "gallery": [
       {
         "alt": "Halaman Executive Overview dengan empat kartu angka besar untuk total kerugian, total downtime, insiden, dan RCA terbuka, diagram batang kerugian per pabrik, dan tabel sepuluh bad actor teratas.",
-        "caption": "Executive Overview: empat angka besar lebih dulu, lalu kerugian per pabrik dan komponen penyebab kerugian terbesar."
+        "caption": "Executive Overview: empat angka utama di depan, disusul kerugian per pabrik dan komponen penyumbang kerugian terbesar."
       },
       {
         "alt": "Halaman Asset Health Monitoring dengan deretan tab peralatan, garis tren mingguan dengan ambang alarm dan trip putus-putus, tanda silang merah di minggu kegagalan, dan kartu besar untuk minggu alarm pertama, minggu kegagalan, waktu peringatan, dan seberapa lebih awal model mendeteksi.",
-        "caption": "Asset Health: tren mingguan dengan garis alarm dan trip, kegagalan ditandai, dan waktu peringatan sebagai angka terbesar."
+        "caption": "Asset Health: tren mingguan dengan garis alarm dan trip, titik kegagalan ditandai, dan jarak waktu peringatan sebagai angka terbesar."
       },
       {
         "alt": "Halaman Incident Explorer dengan tombol filter pabrik, komponen, dan mekanisme kegagalan, kotak pencarian insiden serupa, dan tabel insiden dengan skor risiko berwarna.",
-        "caption": "Incident Explorer: filter pabrik, komponen, dan mekanisme kegagalan, tempat mencari kasus serupa di masa lalu, dan tabel dengan skor risiko berkode warna."
+        "caption": "Incident Explorer: filter pabrik, komponen, dan mekanisme kegagalan, pencarian kasus serupa di masa lalu, dan tabel dengan skor risiko berkode warna."
       },
       {
         "alt": "Halaman Problem Tank dengan tiga kartu ringkasan dan daftar kartu aksi, masing-masing dengan blok skor risiko berwarna, tag peralatan, aksi, penanggung jawab, tanggal rencana, dan label status.",
-        "caption": "Problem Tank: antrean aksi yang diurutkan berdasarkan skor risiko, dengan penanggung jawab, tanggal rencana, dan status setiap aksi."
+        "caption": "Problem Tank: antrean tindakan yang diurutkan menurut skor risiko, lengkap dengan penanggung jawab, tanggal rencana, dan status tiap tindakan."
       }
     ],
     "sections": [
       {
         "h": "Gambaran umum",
         "p": [
-          "Ini adalah prototipe awal dashboard untuk kompetisi CALIBER 2026. Idenya adalah membawa angka-angka yang biasanya tersebar di dashboard terpisah ke satu tempat: seberapa besar kerugian dan downtime, peralatan mana yang makin memburuk, insiden masa lalu mana yang mirip, dan aksi mana yang masih terbuka."
+          "Ini prototype awal dashboard untuk kompetisi CALIBER 2026. Idenya, angka-angka yang biasanya tersebar di beberapa dashboard dikumpulkan di satu tempat: seberapa besar kerugian dan downtime, peralatan mana yang kondisinya makin buruk, insiden lama mana yang mirip, dan tindakan mana yang belum selesai."
         ]
       },
       {
         "h": "Konteks",
         "p": [
-          "CALIBER 2026 adalah kompetisi yang diselenggarakan PT Chandra Asri Pacific Tbk. Tim kami yang terdiri dari tiga mahasiswa memilih Case 2, Intelligent Manufacturing, yang meminta dashboard terpadu dengan insight AI dan aksi tindak lanjut."
+          "CALIBER 2026 adalah kompetisi yang diadakan PT Chandra Asri Pacific Tbk. Tim kami, tiga mahasiswa, memilih Case 2, Intelligent Manufacturing, yang meminta dashboard terpadu dengan insight AI dan tindak lanjut."
         ]
       },
       {
         "h": "Keputusan desain",
         "p": [
-          "Angka besar didahulukan. Setiap halaman dibuka dengan deretan kartu besar yang sama, sehingga jawaban utamanya terlihat tanpa menggulir atau membaca grafik.",
-          "Di halaman Asset Health, angka terpenting adalah waktu peringatan: berapa minggu antara alarm pertama dan kegagalan. Garis alarm berwarna kuning, garis trip merah, dan tanda silang merah menandai kegagalan, sehingga ceritanya terbaca sekilas.",
-          "Gayanya tegas dan datar, dengan garis tepi tebal, blok warna kuat, dan tata letak yang sama di setiap halaman, sehingga orang yang sudah paham satu halaman bisa membaca yang lain."
+          "Angka utama didahulukan. Setiap halaman dibuka dengan deretan kartu besar yang sama, jadi jawaban utamanya langsung terlihat tanpa perlu menggulir atau membaca grafik.",
+          "Di halaman Asset Health, angka terpenting adalah jarak waktu peringatan: berapa minggu antara alarm pertama dan kegagalan. Garis alarm berwarna kuning, garis trip merah, dan tanda silang merah menandai kegagalan, jadi ceritanya bisa dipahami sekilas.",
+          "Gayanya tegas dan flat: garis tepi tebal, blok warna yang kuat, dan tata letak yang sama di semua halaman. Siapa pun yang sudah paham satu halaman bisa langsung membaca halaman lainnya."
         ]
       },
       {
         "h": "Kontribusi saya",
         "p": [
-          "Saya mendesain dashboard dan membangun front end-nya dengan Streamlit dan Plotly: empat halaman, gaya visual, dan grafik. Persiapan data dan logika analisis dikerjakan rekan satu tim."
+          "Saya mendesain dashboard ini dan membangun front end-nya dengan Streamlit dan Plotly: empat halaman, gaya visual, dan grafik. Persiapan data dan logika analisis dikerjakan rekan setim."
         ]
       },
       {
         "h": "Status",
         "p": [
-          "Ini tetap menjadi prototipe awal. Prototipe ini tidak dikirim ke kompetisi, jadi tidak pernah dinilai, dan tidak dikembangkan lebih lanjut.",
-          "Data kompetisi milik penyelenggara, jadi tangkapan layar memakai data contoh yang dianonimkan dengan nama peralatan dan pabrik generik. Banner di bagian atas setiap halaman menyebutkannya."
+          "Proyek ini berhenti di tahap prototype awal. Prototype-nya tidak jadi dikirim ke kompetisi, sehingga tidak pernah dinilai dan tidak dilanjutkan.",
+          "Data kompetisi adalah milik penyelenggara, jadi tangkapan layar memakai data contoh yang sudah dianonimkan, dengan nama peralatan dan pabrik yang generik. Hal ini juga disebutkan di banner bagian atas tiap halaman."
         ]
       }
     ],
@@ -470,42 +470,42 @@
       {
         "k": "Status",
         "v": "Tidak dikirim",
-        "n": "prototipe awal, tidak dikembangkan lebih lanjut"
+        "n": "prototype awal, tidak dilanjutkan"
       }
     ],
     "thumbAlt": "Ringkasan dashboard manufaktur dengan data contoh: kartu total kerugian, downtime, dan insiden, kerugian per pabrik, dan tabel penyebab teratas."
   },
   "tillfold": {
-    "description": "Pencatat keuangan pribadi: catat transaksi lewat chat ke bot Telegram, lalu pantau anggaran dan arus kas di dashboard web.",
+    "description": "Aplikasi pencatat keuangan pribadi: catat transaksi lewat chat ke bot Telegram, lalu pantau anggaran dan arus kas di dashboard web.",
     "role": "Developer",
     "team": "Proyek pribadi",
     "platform": "Web dan Telegram",
-    "myContribution": "Saya membangunnya sebagai proyek pribadi, mencakup bot Telegram, back end, dan dashboard web.",
-    "lede": "Aplikasi keuangan pribadi untuk mencatat transaksi lewat satu pesan chat. Bot Telegram mencatatnya, dan dashboard web menunjukkan batas belanja harian yang aman sampai siklus gaji berakhir.",
+    "myContribution": "Proyek pribadi: saya membuat bot Telegram, back end, dan dashboard web-nya.",
+    "lede": "Aplikasi keuangan pribadi yang mencatat transaksi cukup dari satu pesan chat. Bot Telegram mencatatnya, lalu dashboard web menunjukkan batas belanja harian yang aman sampai gajian berikutnya.",
     "sections": [
       {
         "h": "Gambaran umum",
         "p": [
-          "Tillfold mencatat pemasukan dan pengeluaran pribadi. Pesan seperti \"kopi 25k mandiri\" ke bot dibaca sebagai pengeluaran Rp25.000 dari rekening Mandiri, lengkap dengan kategorinya. Dashboard web memakai data yang sama."
+          "Tillfold mencatat pemasukan dan pengeluaran pribadi. Kirim pesan seperti \"kopi 25k mandiri\" ke bot, dan pesan itu dibaca sebagai pengeluaran Rp25.000 dari rekening Mandiri, lengkap dengan kategorinya. Dashboard web memakai data yang sama."
         ]
       },
       {
         "h": "Fitur",
         "p": [
-          "Aplikasi menampilkan batas belanja harian yang aman berdasarkan sisa hari pada siklus gaji 7, 14, atau 30 hari, beserta apakah laju belanja masih sesuai.",
-          "Ada juga Telegram Mini App dengan masuk otomatis, kalender transaksi bulanan, pencarian lintas periode, rekonsiliasi saldo, pengingat tagihan, serta cadangan dan pemulihan JSON."
+          "Aplikasi ini menghitung batas belanja harian yang aman dari sisa hari dalam siklus gaji 7, 14, atau 30 hari, dan menunjukkan apakah pengeluaran masih sesuai jalur.",
+          "Ada juga Telegram Mini App dengan login otomatis, kalender transaksi bulanan, pencarian lintas periode, rekonsiliasi saldo, pengingat tagihan, serta backup dan restore dalam format JSON."
         ]
       },
       {
         "h": "Teknologi",
         "p": [
-          "Front end memakai Next.js 14, TypeScript, dan Tailwind CSS. Back end berupa server FastAPI dengan SQLAlchemy dan PostgreSQL. Kodenya terbuka dengan lisensi MIT."
+          "Front end dibuat dengan Next.js 14, TypeScript, dan Tailwind CSS. Back end berupa server FastAPI dengan SQLAlchemy dan PostgreSQL. Kodenya open source dengan lisensi MIT."
         ]
       },
       {
-        "h": "Tentang gambar",
+        "h": "Tentang tangkapan layar",
         "p": [
-          "Gambar menampilkan aplikasi setelah login, dijalankan lokal dari repositori dengan akun demo. Semua rekening, transaksi, dan angka adalah karangan."
+          "Tangkapan layar menampilkan aplikasi setelah login, dijalankan secara lokal dari repositori dengan akun demo. Semua rekening, transaksi, dan angkanya fiktif."
         ]
       }
     ],
@@ -520,16 +520,16 @@
       },
       {
         "alt": "Halaman rencana berisi progres total tabungan dan satu kartu dengan bar progres untuk tiap target.",
-        "caption": "Rencana: target tabungan beserta progresnya, dengan tab tagihan."
+        "caption": "Rencana: target tabungan beserta progresnya, ditambah tab tagihan."
       },
       {
         "alt": "Halaman laporan berisi selisih pemasukan dan pengeluaran periode ini serta diagram batang arus kas harian.",
-        "caption": "Laporan: hasil periode dan arus kas harian."
+        "caption": "Laporan: ringkasan periode dan arus kas harian."
       }
     ],
     "links": [
       {
-        "label": "Buka situsnya"
+        "label": "Kunjungi situsnya"
       },
       {
         "label": "Lihat kode di GitHub"
@@ -538,36 +538,36 @@
     "thumbAlt": "Halaman ringkasan Tillfold berisi total saldo kas, penunjuk batas belanja harian, arus kas, dan transaksi terbaru."
   },
   "zenula": {
-    "description": "Dynamic island untuk Windows: titik kecil di atas layar yang melebar saat musik atau timer berjalan dan membuka panel saat disorot.",
+    "description": "Dynamic island untuk Windows: titik kecil di bagian atas layar yang melebar saat musik atau timer berjalan, dan membuka panel saat kursor diarahkan ke sana.",
     "role": "Developer",
     "team": "Proyek pribadi",
     "platform": "Windows (x64)",
-    "myContribution": "Saya membangunnya sebagai proyek pribadi dan merilis versi 1.0.0 di GitHub.",
-    "lede": "Dynamic island untuk Windows. Posisinya di tengah atas layar sebagai titik kecil, melebar menjadi pil saat musik atau timer berjalan, dan membuka panel saat kursor diarahkan ke sana.",
+    "myContribution": "Proyek pribadi yang saya buat dan rilis sebagai versi 1.0.0 di GitHub.",
+    "lede": "Dynamic island untuk Windows. Bentuknya titik kecil di tengah atas layar, melebar jadi pil saat musik atau timer berjalan, dan membuka panel saat kursor diarahkan ke sana.",
     "sections": [
       {
         "h": "Gambaran umum",
         "p": [
-          "Zenula punya tujuh panel: Home, Now Playing dengan lirik tersinkron, Timers dengan sesi Fokus, Scratchpad, Drop Zone untuk file dan teks, System, serta jadwal salat SIHAT Kemenag RI untuk 517 kabupaten dan kota.",
-          "Pemberitahuan singkat seperti teks tersalin, pengisi daya, baterai lemah, dan Caps Lock muncul sebagai gelembung di samping pil."
+          "Zenula punya tujuh panel: Home, Now Playing dengan lirik yang tersinkron, Timers dengan sesi Fokus, Scratchpad, Drop Zone untuk file dan teks, System, serta jadwal salat dari SIHAT Kemenag RI untuk 517 kabupaten dan kota.",
+          "Notifikasi singkat, misalnya teks tersalin, status pengisian daya, baterai lemah, dan Caps Lock, muncul sebagai gelembung di samping pil."
         ]
       },
       {
-        "h": "Cara dibangun",
+        "h": "Cara pembuatannya",
         "p": [
-          "Aplikasinya satu proses native yang ditulis dengan C++20, Win32, Direct2D, dan C++/WinRT. Saat island diam, tidak ada animasi atau polling. README proyek menyebut pemakaiannya sekitar 15 MB memori dan CPU mendekati nol."
+          "Aplikasinya berjalan sebagai satu proses native, ditulis dengan C++20, Win32, Direct2D, dan C++/WinRT. Saat island sedang diam, tidak ada animasi maupun polling. Menurut README proyek, pemakaiannya sekitar 15 MB memori dengan CPU hampir nol."
         ]
       },
       {
         "h": "Data dan privasi",
         "p": [
-          "Catatan, tugas, dan riwayat Fokus disimpan di PC. Aplikasi hanya online untuk lirik dari LRCLIB dan jadwal salat."
+          "Catatan, tugas, dan riwayat Fokus disimpan di PC. Aplikasi hanya terhubung ke internet untuk mengambil lirik dari LRCLIB dan jadwal salat."
         ]
       },
       {
-        "h": "Tentang gambar",
+        "h": "Tentang tangkapan layar",
         "p": [
-          "Gambar diambil dari website proyek, yang meniru tata letak aplikasi dengan data karangan. Aplikasi belum ditandatangani secara digital, jadi Windows bisa menampilkan peringatan saat pertama dibuka."
+          "Gambarnya diambil dari website proyek, yang meniru tampilan aplikasi dengan data fiktif. Aplikasinya belum punya tanda tangan digital, jadi Windows bisa memunculkan peringatan saat pertama kali dibuka."
         ]
       }
     ],
@@ -582,12 +582,12 @@
       },
       {
         "alt": "Dua kartu tentang gelembung notifikasi dan warna aksen dari sampul album, di atas empat angka soal memori, CPU, panel, dan lokasi jadwal salat.",
-        "caption": "Gelembung notifikasi, warna aksen dari sampul album, dan angka yang tertulis di website."
+        "caption": "Gelembung notifikasi, warna aksen dari sampul album, dan angka-angka yang dicantumkan di website."
       }
     ],
     "links": [
       {
-        "label": "Buka website"
+        "label": "Kunjungi situsnya"
       },
       {
         "label": "Lihat kode di GitHub"
@@ -596,36 +596,36 @@
     "thumbAlt": "Situs Zenula dengan judul “Your screen's top edge, finally useful”, tombol unduh, dan pratinjau panel timer."
   },
   "ai-candidate-screening": {
-    "description": "Aplikasi web yang membantu recruiter menyaring dan meranking pelamar dengan aturan penilaian yang sama untuk semua kandidat.",
+    "description": "Aplikasi web yang membantu recruiter menyaring dan mengurutkan pelamar dengan aturan penilaian yang sama untuk semua kandidat.",
     "role": "Developer",
     "team": "",
     "platform": "Web",
-    "myContribution": "Saya mengembangkan aplikasi webnya. Repositorinya privat.",
-    "lede": "Aplikasi web yang membantu recruiter menyaring dan meranking pelamar. Pelamar mengecek data hasil bacaan CV sebelum mengirim, AI menilai tiap pelamar terhadap lowongan, dan keputusan tetap di tangan recruiter.",
+    "myContribution": "Saya mengembangkan aplikasi web ini. Repositorinya privat.",
+    "lede": "Aplikasi web yang membantu recruiter menyaring dan mengurutkan pelamar. Pelamar memeriksa data hasil pembacaan CV sebelum mengirim, AI menilai setiap pelamar berdasarkan lowongan, dan keputusan akhir tetap di tangan recruiter.",
     "sections": [
       {
         "h": "Cara kerja",
         "p": [
-          "Recruiter membuat lowongan dan mengatur bobot penilaian. Pelamar mengunggah CV, sistem mengisi formulir dari CV tersebut, lalu pelamar memperbaiki dan mengirimnya. Kolom yang tidak ditemukan di CV dibiarkan kosong.",
-          "Setelah itu kandidat diurutkan per lowongan. Recruiter membuka detail kandidat untuk membaca ringkasan dan jawaban tiap kriteria, lalu memindahkan kandidat antar tahap."
+          "Recruiter membuat lowongan dan mengatur bobot penilaian. Pelamar mengunggah CV, sistem mengisi formulir dari CV itu, lalu pelamar memeriksa, memperbaiki, dan mengirimnya. Kolom yang tidak ada di CV dibiarkan kosong.",
+          "Setelah itu, kandidat diurutkan per lowongan. Recruiter bisa membuka detail kandidat untuk membaca ringkasan dan jawaban tiap kriteria, lalu memindahkan kandidat ke tahap berikutnya."
         ]
       },
       {
         "h": "Keadilan dan privasi",
         "p": [
-          "Nama, kontak, alamat, dan usia dibuang sebelum diproses AI. Data kontak dienkripsi di database, dan setiap kali recruiter membukanya tercatat. AI tidak menolak siapa pun: perpindahan tahap dilakukan oleh orang."
+          "Nama, kontak, alamat, dan usia dihapus sebelum data diproses AI. Data kontak dienkripsi di database, dan setiap kali recruiter membukanya, aksesnya tercatat. AI tidak menolak siapa pun: perpindahan tahap selalu dilakukan manusia."
         ]
       },
       {
         "h": "Teknologi",
         "p": [
-          "Back end memakai Python dan FastAPI dengan PostgreSQL, front end memakai React, TypeScript, dan Tailwind CSS. Docling membaca file CV, Gemini menyusun isian dan menulis penjelasan, dan Jev dari TypeSafe memberi skor."
+          "Back end memakai Python dan FastAPI dengan PostgreSQL, sedangkan front end memakai React, TypeScript, dan Tailwind CSS. Docling membaca file CV, Gemini menyusun isian formulir dan menulis penjelasan, dan Jev dari TypeSafe memberi skor."
         ]
       },
       {
-        "h": "Tentang gambar",
+        "h": "Tentang tangkapan layar",
         "p": [
-          "Gambar diambil dari salinan lokal dengan pelamar dan lowongan karangan. AI diganti penilai tiruan, jadi skor dan hasil yang tampil hanya contoh, dan ringkasannya memakai teks bawaan sistem. Nama perusahaan dihilangkan."
+          "Tangkapan layar diambil dari salinan lokal dengan data pelamar dan lowongan fiktif. AI diganti dengan penilai tiruan, jadi skor dan hasilnya hanya contoh, dan ringkasannya memakai teks bawaan sistem. Nama perusahaan sengaja dihilangkan."
         ]
       }
     ],
@@ -640,11 +640,11 @@
       },
       {
         "alt": "Tabel kandidat berurut skor, menampilkan kode lamaran, skor, kategori, tier kampus, tahap, dan kelebihan tanpa nama.",
-        "caption": "Ranking: diurutkan menurut skor, memakai kode lamaran sebagai pengganti nama."
+        "caption": "Ranking: diurutkan berdasarkan skor, dengan kode lamaran sebagai pengganti nama."
       },
       {
         "alt": "Halaman detail kandidat dengan skor 90, tahap saat ini, ringkasan, kelebihan, kekurangan, dan formulir ubah tahap.",
-        "caption": "Detail kandidat: skor, ringkasan, kelebihan, kekurangan, dan perubahan tahap oleh recruiter."
+        "caption": "Detail kandidat: skor, ringkasan, kelebihan, kekurangan, dan formulir bagi recruiter untuk memindahkan tahap."
       }
     ],
     "links": [
@@ -655,8 +655,8 @@
     "thumbAlt": "Daftar kandidat untuk recruiter berisi jumlah kandidat per tingkat skor, bilah sebaran kategori, dan filter."
   },
   "agentic-data-scientist": {
-    "description": "Sistem kolaborasi manusia dan AI untuk HR analytics dengan pipeline empat agent.",
-    "lede": "Tugas akhir saya: sistem multi-agent berbasis kolaborasi manusia dan AI untuk HR analytics, mencakup pengembangan dan retensi karyawan.",
+    "description": "Sistem kolaborasi manusia dan AI untuk HR analytics, dengan pipeline empat agent.",
+    "lede": "Tugas akhir saya: sistem multi-agent yang menggabungkan kerja manusia dan AI untuk HR analytics, khususnya pengembangan dan retensi karyawan.",
     "sections": [
       {
         "h": "Rancangan pipeline",
@@ -671,7 +671,7 @@
         ]
       }
     ],
-    "role": "Mengusulkan sistem dan merancang pipeline agent",
+    "role": "Mengusulkan sistem dan merancang pipeline agent-nya",
     "thumbAlt": "Diagram pipeline empat agent untuk HR analytics: Data Enrichment, Validation, Knowledge Transformation, dan Analytics, dengan checkpoint human-in-the-loop."
   }
 }

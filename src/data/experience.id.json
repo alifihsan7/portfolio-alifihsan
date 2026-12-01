@@ -7,8 +7,8 @@
         "kind": "Anggota lab",
         "dates": "Okt 2025 – Sekarang",
         "bullets": [
-          "Mendesain pengalaman pengguna dari awal sampai akhir untuk platform web.",
-          "Mengelola design system agar kerja tim efisien dan konsisten."
+          "Mendesain alur dan antarmuka platform web secara end-to-end.",
+          "Mengelola design system supaya kerja tim lebih efisien dan konsisten."
         ]
       },
       {
@@ -17,11 +17,11 @@
         "dates": "Jul 2025 – Okt 2025",
         "bullets": [
           "Mendesain Cyclefy, platform web untuk ekonomi sirkular di kalangan mahasiswa.",
-          "Menjalankan survei (10 responden), menyusun tiga persona, dan memetakan user flow sebelum membuat wireframe dan prototype interaktif.",
-          "Menguji usability bersama 10 mahasiswa: rata-rata SUS 83, predikat Excellent (Grade A).",
+          "Menyebar survei (10 responden), menyusun tiga persona, dan memetakan user flow sebelum membuat wireframe dan prototype interaktif.",
+          "Menguji usability dengan 10 mahasiswa: rata-rata skor SUS 83, berpredikat Excellent (Grade A).",
           "Menyerahkan desain ke front-end developer."
         ],
-        "honor": "Meraih Best Project di ASE Lab Internship Program untuk Cyclefy."
+        "honor": "Cyclefy meraih Best Project di ASE Lab Internship Program."
       }
     ]
   },
@@ -33,11 +33,11 @@
         "kind": "Magang · Hybrid",
         "dates": "Jun 2026 – Agu 2026",
         "bullets": [
-          "Mendesain sendiri semua layar Digi Money Manager di Figma, sistem keuangan proyek dengan lima peran pengguna yang menggantikan reimbursement lewat WhatsApp dan spreadsheet.",
-          "Membangun modul front-end dan endpoint pendukung bersama anggota tim lain dengan Next.js, TypeScript, dan Tailwind CSS.",
-          "Memperbaiki temuan QA di modul saya dan menulis buku panduan pengguna bersama tim.",
-          "Sistem ini dibangun tim berisi tujuh orang dan dipakai di perusahaan.",
-          "Bekerja dalam sprint Scrum dan melakukan QA manual pada fitur sebelum rilis."
+          "Mendesain seluruh layar Digi Money Manager di Figma, sistem keuangan proyek dengan lima peran pengguna yang menggantikan reimbursement lewat WhatsApp dan spreadsheet.",
+          "Bersama anggota tim lain, membangun modul front end dan endpoint pendukungnya dengan Next.js, TypeScript, dan Tailwind CSS.",
+          "Memperbaiki temuan QA di modul saya dan ikut menulis buku panduan pengguna.",
+          "Sistem ini dikerjakan tim tujuh orang dan sudah dipakai di perusahaan.",
+          "Bekerja dalam sprint Scrum dan menjalankan QA manual sebelum fitur dirilis."
         ]
       }
     ]
@@ -50,8 +50,8 @@
         "kind": "Organisasi · Hybrid",
         "dates": "Des 2024 – Sep 2026",
         "bullets": [
-          "Mengelola komunikasi, media, dan hubungan masyarakat.",
-          "Mengawasi tim media dan mengoordinasikan kerja sama antardivisi.",
+          "Mengelola komunikasi, media, dan hubungan masyarakat organisasi.",
+          "Membawahi tim media dan mengoordinasikan kerja sama antardivisi.",
           "Mengelola akun media sosial organisasi, termasuk perencanaan, penjadwalan, dan publikasi konten."
         ]
       }
@@ -65,8 +65,8 @@
         "kind": "Organisasi",
         "dates": "Feb 2025 – Des 2025",
         "bullets": [
-          "Mendesain media promosi (feed, story, banner) dari awal sampai jadi untuk acara besar organisasi.",
-          "Bekerja sama dengan divisi acara untuk menerjemahkan konsep acara menjadi visual."
+          "Mendesain materi promosi (feed, story, banner) dari konsep sampai jadi untuk acara-acara besar organisasi.",
+          "Bekerja sama dengan divisi acara untuk mengubah konsep acara menjadi visual."
         ]
       },
       {
@@ -74,7 +74,7 @@
         "kind": "Organisasi",
         "dates": "Jan 2024 – Jan 2025",
         "bullets": [
-          "Membuat konten visual untuk mendukung branding komunitas.",
+          "Membuat konten visual untuk memperkuat branding komunitas.",
           "Menjalankan rencana komunikasi digital yang meningkatkan partisipasi acara."
         ]
       }
