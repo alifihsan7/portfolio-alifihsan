@@ -123,28 +123,6 @@
       "role": "Desainer dan developer di tim enam orang: desain UI/UX, front end, back end, dan fitur AI, dikerjakan bersama tim"
     }
   },
-  "caliber-dashboard": {
-    "tracks": [
-      "frontend",
-      "uiux"
-    ],
-    "featured": true,
-    "stack": [
-      "Python",
-      "Streamlit",
-      "Plotly"
-    ],
-    "en": {
-      "problem": "Loss and downtime, equipment health, similar past incidents and open actions normally sit in separate dashboards.",
-      "built": "An early prototype of one four-page dashboard for a manufacturing competition. Not submitted.",
-      "role": "UI/UX designer and front-end developer. Teammates did the data preparation and analysis logic"
-    },
-    "id": {
-      "problem": "Data kerugian dan downtime, kesehatan peralatan, insiden serupa di masa lalu, dan tindakan yang belum selesai biasanya tersebar di dashboard yang berbeda.",
-      "built": "Prototype awal dashboard empat halaman untuk kompetisi manufaktur. Tidak jadi dikirim.",
-      "role": "UI/UX designer dan front-end developer. Persiapan data dan logika analisis dikerjakan rekan setim"
-    }
-  },
   "cyclefy": {
     "tracks": [
       "uiux"

@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
+  "redirects": [
+    { "source": "/work/caliber-dashboard", "destination": "/#work", "permanent": true },
+    { "source": "/id/work/caliber-dashboard", "destination": "/id/#work", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
