@@ -6,6 +6,7 @@ export const TRACKS = [
   { key: "fullstack", label: "Full-Stack" },
   { key: "frontend", label: "Front-end" },
   { key: "uiux", label: "UI/UX" },
+  { key: "desktop", label: "Desktop" },
 ];
 
 export const tracksOf = (id: string): string[] => (cards as unknown as Record<string, { tracks: string[] }>)[id].tracks;

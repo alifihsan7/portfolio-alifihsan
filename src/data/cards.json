@@ -167,7 +167,9 @@
     }
   },
   "zenula": {
-    "tracks": []
+    "tracks": [
+      "desktop"
+    ]
   },
   "myuu7ikku": {
     "tracks": [
