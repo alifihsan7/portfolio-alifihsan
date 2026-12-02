@@ -538,51 +538,52 @@
     "thumbAlt": "Halaman ringkasan Tillfold berisi total saldo kas, penunjuk batas belanja harian, arus kas, dan transaksi terbaru."
   },
   "zenula": {
-    "description": "Dynamic island untuk Windows: titik kecil di bagian atas layar yang melebar saat musik atau timer berjalan, dan membuka panel saat kursor diarahkan ke sana.",
+    "description": "Dynamic island untuk Windows: titik kecil di bagian atas layar yang melebar saat musik, timer, atau alarm berjalan, dan membuka panel saat kursor diarahkan ke sana.",
     "role": "Developer",
     "team": "Proyek pribadi",
     "platform": "Windows (x64)",
-    "myContribution": "Proyek pribadi yang saya buat dan rilis sebagai versi 1.0.0 di GitHub.",
-    "lede": "Dynamic island untuk Windows. Bentuknya titik kecil di tengah atas layar, melebar jadi pil saat musik atau timer berjalan, dan membuka panel saat kursor diarahkan ke sana.",
+    "myContribution": "Proyek pribadi yang saya buat dan rilis sebagai versi 1.1.0 di GitHub.",
+    "lede": "Dynamic island untuk Windows. Bentuknya titik kecil di tengah atas layar, melebar jadi pil saat musik, timer, atau alarm berjalan, dan membuka panel saat kursor diarahkan ke sana.",
     "sections": [
       {
         "h": "Gambaran umum",
         "p": [
-          "Zenula punya tujuh panel: Home, Now Playing dengan lirik yang tersinkron, Timers dengan sesi Fokus, Scratchpad, Drop Zone untuk file dan teks, System, serta jadwal salat dari SIHAT Kemenag RI untuk 517 kabupaten dan kota.",
-          "Notifikasi singkat, misalnya teks tersalin, status pengisian daya, baterai lemah, dan Caps Lock, muncul sebagai gelembung di samping pil."
+          "Zenula punya tujuh panel yang masing-masing bisa disembunyikan atau diatur urutannya: Home, Now Playing dengan seek bar berbentuk spektrum dan lirik yang tersinkron, Timers dengan Quick Timer, sesi Fokus, dan Alarm, Scratchpad untuk catatan dan daftar tugas, Drop Zone untuk file, teks, dan tangkapan layar, System, serta jadwal salat dari SIHAT Kemenag RI untuk 517 kabupaten dan kota.",
+          "Notifikasi singkat, misalnya teks tersalin, status pengisian daya, Caps Lock, dan Bluetooth, muncul sebagai gelembung yang memisah dari pil. Warna aksennya bisa mengikuti sampul album, tetap biru Zenula, memakai warna pilihan sendiri, atau berbeda di tiap panel.",
+          "Musik yang diputar di Spotify, Chrome, Edge, Brave, dan aplikasi lain yang membagikan media ke Windows ikut terbaca."
         ]
       },
       {
         "h": "Cara pembuatannya",
         "p": [
-          "Aplikasinya berjalan sebagai satu proses native, ditulis dengan C++20, Win32, Direct2D, dan C++/WinRT. Saat island sedang diam, tidak ada animasi maupun polling. Menurut README proyek, pemakaiannya sekitar 15 MB memori dengan CPU hampir nol."
+          "Aplikasinya berjalan sebagai satu proses native, ditulis dengan C++20, Win32, Direct2D, dan C++/WinRT. Saat island sedang diam, tidak ada animasi maupun polling. Menurut website-nya, pemakaian saat diam sekitar 20 MB memori dan 0,2% CPU (diukur di Windows 11), dengan ukuran unduhan di bawah 1 MB."
         ]
       },
       {
         "h": "Data dan privasi",
         "p": [
-          "Catatan, tugas, dan riwayat Fokus disimpan di PC. Aplikasi hanya terhubung ke internet untuk mengambil lirik dari LRCLIB dan jadwal salat."
+          "Catatan dan daftar tugas disimpan di PC. Aplikasi hanya terhubung ke internet untuk mengambil lirik dari LRCLIB dan jadwal salat dari Kemenag."
         ]
       },
       {
         "h": "Tentang tangkapan layar",
         "p": [
-          "Gambarnya diambil dari website proyek, yang meniru tampilan aplikasi dengan data fiktif. Aplikasinya belum punya tanda tangan digital, jadi Windows bisa memunculkan peringatan saat pertama kali dibuka."
+          "Gambarnya diambil dari website proyek, yang meniru setiap panel dalam ukuran aslinya dengan data fiktif. Aplikasinya belum punya tanda tangan digital, jadi Windows bisa memunculkan peringatan saat pertama kali dibuka."
         ]
       }
     ],
     "gallery": [
       {
-        "alt": "Lima kartu panel: Now Playing dengan gelombang suara, Prayer dengan busur waktu salat, Home dengan jam, Timers dengan hitung mundur, dan Scratchpad berisi catatan.",
+        "alt": "Lima kartu panel: Now Playing dengan seek bar berbentuk spektrum, Prayer dengan busur waktu salat, Home dengan jam, Timers dengan hitung mundur yang berjalan, dan Scratchpad berisi catatan.",
         "caption": "Now Playing, Prayer, Home, Timers, dan Scratchpad."
       },
       {
-        "alt": "Panel System berisi kecerahan, volume, dan pemakaian PC, di samping panel Drop Zone berisi file dan teks.",
+        "alt": "Panel System berisi kecerahan, speaker, volume per aplikasi, dan pemakaian PC, di samping panel Drop Zone berisi gambar, PDF, catatan teks, dan file zip.",
         "caption": "System dan Drop Zone."
       },
       {
-        "alt": "Dua kartu tentang gelembung notifikasi dan warna aksen dari sampul album, di atas empat angka soal memori, CPU, panel, dan lokasi jadwal salat.",
-        "caption": "Gelembung notifikasi, warna aksen dari sampul album, dan angka-angka yang dicantumkan di website."
+        "alt": "Dua kartu tentang gelembung status pengisian daya di samping pil musik dan warna aksen dari sampul album, di atas empat angka: memori 20 MB, CPU 0,2%, 7 panel, dan 517 lokasi jadwal salat.",
+        "caption": "Gelembung notifikasi, warna aksen, dan angka-angka yang dicantumkan di website."
       }
     ],
     "links": [
@@ -593,7 +594,7 @@
         "label": "Lihat kode di GitHub"
       }
     ],
-    "thumbAlt": "Situs Zenula dengan judul “Your screen's top edge, finally useful”, tombol unduh, dan pratinjau panel timer."
+    "thumbAlt": "Situs Zenula dengan judul “Turn the top edge on”, tombol unduh, dan kartu Now Playing."
   },
   "ai-candidate-screening": {
     "description": "Aplikasi web yang membantu recruiter menyaring dan mengurutkan pelamar dengan aturan penilaian yang sama untuk semua kandidat.",
