@@ -78,11 +78,11 @@ if (gallery && motionBtn && !reduced) {
     if (!track) known.set(lane, (track = { lane, dir: i % 2 ? -1 : 1, pos: -1, resumeAt: 0 }));
     return track;
   });
-  let paused = false, visible = false, last = 0, raf = 0, touching = false, touchEnd = 0;
-  /* While a finger is on the rows the loop must not write scrollLeft: on phones that fights the swipe and the page
-     will not scroll up or down. Hold until the finger lifts, then give a fling time to settle. */
+  let paused = false, visible = false, last = 0, raf = 0, touching = false;
+  /* While a finger is on the rows the loop must not write scrollLeft, or it fights a sideways swipe. A fling after
+     the finger lifts moves scrollLeft itself, which the short wait below already covers. */
   gallery.addEventListener("touchstart", () => { touching = true; }, { passive: true });
-  const lift = () => { touching = false; touchEnd = performance.now(); };
+  const lift = () => { touching = false; };
   gallery.addEventListener("touchend", lift, { passive: true });
   gallery.addEventListener("touchcancel", lift, { passive: true });
   const tick = (now: number) => {
@@ -90,7 +90,7 @@ if (gallery && motionBtn && !reduced) {
     last = now;
     // Only a card under the mouse holds the rows. The gaps around the cards do not.
     const onCard = finePointer && !!gallery.querySelector(".group a:hover");
-    const held = touching || now - touchEnd < 1200;
+    const held = touching;
     for (const t of tracks()) {
       const period = (t.lane.firstElementChild as HTMLElement).offsetWidth;
       if (!period) continue;
@@ -101,7 +101,7 @@ if (gallery && motionBtn && !reduced) {
         t.lane.scrollLeft = t.pos;
       }
       // A scroll the loop did not make came from the visitor: follow it, then wait.
-      if (Math.abs(t.lane.scrollLeft - t.pos) > 2) { t.pos = t.lane.scrollLeft; t.resumeAt = now + 1500; }
+      if (Math.abs(t.lane.scrollLeft - t.pos) > 2) { t.pos = t.lane.scrollLeft; t.resumeAt = now + 500; }
       if (held || now < t.resumeAt || onCard || gallery.matches(":focus-within")) continue;
       t.pos = (t.pos + t.dir * elapsed * 0.03 + period) % period;
       t.lane.scrollLeft = t.pos;
