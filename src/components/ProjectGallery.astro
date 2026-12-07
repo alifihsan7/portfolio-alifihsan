@@ -84,6 +84,11 @@ const rows = [projects.slice(0, half), projects.slice(half)];
   .tilt { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; rotate: 2deg; margin-inline: -2rem; }
   .lane-strip { display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-block: .9rem; }
   .lane-strip::-webkit-scrollbar { display: none; }
+  /* On touch screens a row that can be swiped sideways swallows the swipes meant for the page, so there the rows
+     only drift: every swipe on them scrolls the page. scrollLeft still moves an overflow-hidden box from script. */
+  @media (hover: none), (pointer: coarse) {
+    .lane-strip { overflow-x: hidden; touch-action: pan-y; }
+  }
   .group { display: flex; flex: none; gap: 1rem; margin: 0; padding: 0 1rem 0 0; list-style: none; }
   /* The copies only exist so the drift can loop; without it each lane is one plain swipeable row. */
   .copy { display: none; }
