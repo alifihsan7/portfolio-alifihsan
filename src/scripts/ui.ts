@@ -122,6 +122,67 @@ if (gallery && motionBtn && !reduced) {
 }
 
 
+/* Touch screens: the rows are not native scrollers there (see ProjectGallery.astro), so the browser keeps every
+   up/down swipe for the page. A sideways swipe is handled here: the row follows the finger and keeps a little
+   momentum. While the copies are shown the row wraps, so it never runs out. */
+if (gallery) {
+  let swipe: { lane: HTMLElement; id: number; x: number; y: number; base: number; on: boolean; lx: number; lt: number; v: number } | null = null;
+  let fling = 0, justSwiped = false;
+  const wrap = (lane: HTMLElement, v: number) => {
+    const groups = lane.children;
+    const period = (groups[0] as HTMLElement | undefined)?.offsetWidth || 0;
+    const loops = groups.length > 1 && (groups[1] as HTMLElement).offsetWidth > 0;
+    lane.scrollLeft = loops && period ? ((v % period) + period) % period : v;
+  };
+  gallery.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch" || swipe) return;
+    const lane = (e.target as Element).closest<HTMLElement>(".lane-strip");
+    if (!lane || getComputedStyle(lane).overflowX !== "hidden") return;
+    cancelAnimationFrame(fling);
+    swipe = { lane, id: e.pointerId, x: e.clientX, y: e.clientY, base: lane.scrollLeft, on: false, lx: e.clientX, lt: e.timeStamp, v: 0 };
+  });
+  gallery.addEventListener("pointermove", (e) => {
+    if (!swipe || e.pointerId !== swipe.id) return;
+    const dx = e.clientX - swipe.x;
+    if (!swipe.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - swipe.y)) return;
+      swipe.on = true;
+      swipe.x = e.clientX;
+      swipe.base = swipe.lane.scrollLeft;
+      return;
+    }
+    const dt = e.timeStamp - swipe.lt;
+    if (dt > 0) swipe.v = 0.7 * ((swipe.lx - e.clientX) / dt) + 0.3 * swipe.v;
+    swipe.lx = e.clientX;
+    swipe.lt = e.timeStamp;
+    wrap(swipe.lane, swipe.base - dx);
+  });
+  const end = (e: PointerEvent) => {
+    if (!swipe || e.pointerId !== swipe.id) return;
+    const { lane, on } = swipe;
+    let v = e.type === "pointerup" && on ? swipe.v : 0;
+    swipe = null;
+    if (!on) return;
+    justSwiped = true;
+    setTimeout(() => { justSwiped = false; }, 50);
+    let last = performance.now();
+    const glide = (now: number) => {
+      const dt = Math.min(now - last, 48);
+      last = now;
+      v *= Math.pow(0.995, dt);
+      if (Math.abs(v) < 0.02) return;
+      wrap(lane, lane.scrollLeft + v * dt);
+      fling = requestAnimationFrame(glide);
+    };
+    fling = requestAnimationFrame(glide);
+  };
+  gallery.addEventListener("pointerup", end);
+  gallery.addEventListener("pointercancel", end);
+  // A swipe that ends on a card must not open it.
+  gallery.addEventListener("click", (e) => { if (justSwiped) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
+
+
 /* 3D view: the projects stand in a circle. Nothing turns until the visitor drags, presses an arrow or picks a card. */
 const ringRoot = $<HTMLElement>("[data-ring]");
 const makeRing = (root: HTMLElement) => {
